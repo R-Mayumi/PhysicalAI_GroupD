@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Go2 自然言語アクション共有版 v0.2.0。
+"""Go2 自然言語アクション共有版 v0.3.0。
 
 このファイル1つに、アクション台帳・数値設定・プロンプト・Schema・処理を収録。
 Python 3.10以上。文字入力の計画・模擬実行は標準ライブラリのみ。
 音声入力は追加ライブラリと保存済みWhisper、AI解釈はローカルOllamaが必要。
-実機への指令送信は未実装。原本はreference/とGitのbaseline-originalに保持。
+実機送信は --mode real を明示。Unitree SDK2とGo2接続が必要。実機未検証。
 """
 
 import argparse
@@ -22,13 +22,18 @@ import urllib.request
 import uuid
 import copy
 import os
+import threading
+import ipaddress
+import subprocess
+import shlex
+from contextlib import redirect_stdout
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 SCHEMA_VERSION = "1.0"
 
 # ── 1. アクション台帳：名前・引数・受理状態 ──
-ACTION_CATALOG = {'registry_version': '0.2.0',
- 'note': '受理可能は計画と模擬実行のみ。実機有効のactionはない。',
+ACTION_CATALOG = {'registry_version': '0.3.0',
+ 'note': '8動作の実機送信を実装。実機での動作確認は未実施。realは明示指定。',
  'actions': [{'action': 'stop',
               'label': '停止',
               'family': 'control',
@@ -37,7 +42,7 @@ ACTION_CATALOG = {'registry_version': '0.2.0',
               'example': '止まって',
               'sdk_mapping': 'StopMove',
               'status': 'mock_available',
-              'real_enabled': False},
+              'real_enabled': True},
              {'action': 'forward',
               'label': '前進',
               'family': 'linear',
@@ -46,7 +51,7 @@ ACTION_CATALOG = {'registry_version': '0.2.0',
               'example': '10cmを1秒で前に進んで',
               'sdk_mapping': 'Move(+x,0,0)',
               'status': 'mock_available',
-              'real_enabled': False},
+              'real_enabled': True},
              {'action': 'backward',
               'label': '後退',
               'family': 'linear',
@@ -55,7 +60,7 @@ ACTION_CATALOG = {'registry_version': '0.2.0',
               'example': '秒速10cmで1秒後ろに下がって',
               'sdk_mapping': 'Move(-x,0,0)',
               'status': 'mock_available',
-              'real_enabled': False},
+              'real_enabled': True},
              {'action': 'left',
               'label': '左旋回',
               'family': 'turn',
@@ -64,7 +69,7 @@ ACTION_CATALOG = {'registry_version': '0.2.0',
               'example': '左に5度曲がって',
               'sdk_mapping': 'Move(0,0,+yaw)',
               'status': 'mock_available',
-              'real_enabled': False},
+              'real_enabled': True},
              {'action': 'right',
               'label': '右旋回',
               'family': 'turn',
@@ -73,7 +78,7 @@ ACTION_CATALOG = {'registry_version': '0.2.0',
               'example': '右に0.1rad曲がって',
               'sdk_mapping': 'Move(0,0,-yaw)',
               'status': 'mock_available',
-              'real_enabled': False},
+              'real_enabled': True},
              {'action': 'stand',
               'label': '立ち上がる',
               'family': 'posture',
@@ -82,7 +87,7 @@ ACTION_CATALOG = {'registry_version': '0.2.0',
               'example': '立ち上がって',
               'sdk_mapping': 'StandUp / BalanceStand',
               'status': 'mock_available',
-              'real_enabled': False},
+              'real_enabled': True},
              {'action': 'sit',
               'label': '伏せる',
               'family': 'posture',
@@ -91,7 +96,7 @@ ACTION_CATALOG = {'registry_version': '0.2.0',
               'example': '伏せて',
               'sdk_mapping': 'StandDown（お座り専用動作ではない）',
               'status': 'mock_available',
-              'real_enabled': False},
+              'real_enabled': True},
              {'action': 'wait',
               'label': '待機',
               'family': 'wait',
@@ -100,7 +105,7 @@ ACTION_CATALOG = {'registry_version': '0.2.0',
               'example': '2秒待って',
               'sdk_mapping': '停止保持を新規実装する必要あり',
               'status': 'mock_available',
-              'real_enabled': False},
+              'real_enabled': True},
              {'action': 'come',
               'label': '呼び戻し',
               'family': 'future',
@@ -228,9 +233,9 @@ ACTION_CATALOG = {'registry_version': '0.2.0',
               'status': 'excluded',
               'real_enabled': False}]}
 
-# ── 2. 数値設定：模擬用。実機の安全基準ではない ──
+# ── 2. 数値設定：暫定上限。実機での安全性は未検証 ──
 NUMERIC_POLICY = {'policy_version': '0.1.0',
- 'scope': 'offline_and_mock_only',
+ 'scope': 'conservative_provisional_limits_not_hardware_validated',
  'max_actions': 5,
  'consistency_rel_tol': 1e-06,
  'consistency_abs_tol': 1e-09,
@@ -246,7 +251,7 @@ NUMERIC_POLICY = {'policy_version': '0.1.0',
                      'duration_s': {'min': 0.05, 'max': 0.5}}},
  'wait': {'default': 1.0, 'limits': {'min': 0.05, 'max': 5.0}},
  'plan_limits': {'distance_m': 0.25, 'angle_rad': 0.2, 'duration_s': 10.0},
- 'note': '模擬用の暫定値。実機の安定性・停止距離・人体への適合は未検証。時間は指令時間の合計で、姿勢変更完了や停止処理時間を含まない。'}
+ 'note': '暫定上限値。実機の安定性・停止距離・人体への適合は未検証。時間は指令時間の合計で、姿勢変更完了や停止処理時間を含まない。'}
 
 # ── 3. Ollamaへ渡すプロンプト ──
 CLASSIFY_PROMPT = r"""あなたはGo2への日本語指示を構造化します。回答は与えられたJSON Schemaに一致するJSONだけです。
@@ -648,23 +653,352 @@ def common_goal(plan):
             "created_at": datetime.now(timezone.utc).isoformat(), "backend": "mock_only"}
 
 
+# ── 安全設定：変更する前に意味を理解してください ──────────────────
+MAX_RANGE_M = 0.30                # 開始位置からの目標範囲：30cm
+STOP_MARGIN_M = 0.05              # 制動のために5cmを残す
+SAFE_RANGE_M = MAX_RANGE_M - STOP_MARGIN_M
+LINEAR_SPEED = 0.15               # 前進・後退の速度：秒速15cm
+LINEAR_SECONDS = 1.0              # 通常の1回の直進：1秒、指令上15cm
+ANGULAR_SPEED = 0.20              # 左右の旋回速度：毎秒0.2ラジアン
+TURN_SECONDS = 0.5               # 旋回は0.5秒
+STATE_MAX_AGE = 0.5              # 0.5秒間状態を受信しなければ停止
+SEND_INTERVAL = 0.05             # 速度指令を約20回/秒送る
+INTENTS = ("forward", "backward", "left", "right", "stop", "stand", "sit")
+LABELS = dict(zip(INTENTS, ("前進", "後退", "左旋回", "右旋回", "停止", "立ち上がる", "伏せる")))
+
+
+class SafetyError(RuntimeError):
+    """安全条件を満たせない場合に処理を中断するための例外です。"""
+
+
+class SafetyGuard:
+    """位置と移動指令の両方を確認します。開始位置は自動リセットしません。"""
+
+    def __init__(self, position, expected_error_code=0):
+        self.origin = tuple(position[:2])
+        self.expected_error_code = expected_error_code
+        self.remaining = SAFE_RANGE_M
+        self.tripped = False
+
+    def check(self, state, now):
+        # 一度安全停止した場合、その起動中は再び動かしません。
+        if self.tripped:
+            raise SafetyError("安全停止済みです。原因を確認してからプログラムを再起動してください。")
+        try:
+            if now - state["received"] > STATE_MAX_AGE:
+                raise SafetyError("Go2の状態受信が途切れたため停止します。")
+            values = (*state["position"], *state["velocity"], state["yaw_speed"])
+            if not all(math.isfinite(v) for v in values):
+                raise SafetyError("Go2の状態に無効な数値があるため停止します。")
+            if state["error_code"] != self.expected_error_code:
+                message = (f"Go2の状態コードが許可した開始時の値と異なります。"
+                           f"コード：{state['error_code']}、開始時の許可値：{self.expected_error_code}。")
+                if state["error_code"] == 100 and self.expected_error_code == 0:
+                    message += "本体の警告を確認し、コード100を許可する場合は --allow-state-code 100 を指定してください。"
+                raise SafetyError(message)
+            distance = math.hypot(state["position"][0] - self.origin[0],
+                                  state["position"][1] - self.origin[1])
+            if distance >= SAFE_RANGE_M:
+                raise SafetyError("開始位置から25cmに達したため停止します。")
+            return distance
+        except SafetyError:
+            self.tripped = True
+            raise
+
+    def reserve_translation(self):
+        # 前後どちらに進んでも距離を消費します。
+        # 同じ指示を繰り返して30cmを超えないよう、起動中の合計を25cmに制限します。
+        if self.remaining < 0.005:
+            raise SafetyError("この起動中の移動指令の合計が上限に達しました。追加の直進は実行しません。")
+        distance = min(LINEAR_SPEED * LINEAR_SECONDS, self.remaining)
+        self.remaining = max(0.0, self.remaining - distance)
+        return distance / LINEAR_SPEED
+
+
+def network_interface(explicit):
+    """指定された網カードを使います。省略時はGo2用サブネットから探します。"""
+    result = subprocess.run(["ip", "-j", "-4", "addr", "show"],
+                            capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError("ネットワーク情報を取得できません。PCの通常の端末から実行してください。")
+    interfaces = json.loads(result.stdout)
+    if explicit:
+        matches = [item for item in interfaces if item["ifname"] == explicit]
+    else:
+        subnet = ipaddress.ip_network("192.168.123.0/24")
+        matches = [item for item in interfaces if any(
+            ipaddress.ip_address(address["local"]) in subnet
+            for address in item.get("addr_info", []) if address.get("family") == "inet")]
+    if len(matches) != 1 or not matches[0].get("addr_info"):
+        raise RuntimeError("Go2用のIPv4アドレスを持つ網カードを特定できません。ip -br -4 addrで確認し、--net-ifで指定してください。")
+    return matches[0]["ifname"]
+
+
+def configured_network_interface():
+    """CLI > 環境変数 > このファイルと同じ場所の.env > 自動検出。"""
+    if "GO2_NET_IF" in os.environ:
+        return os.environ["GO2_NET_IF"].strip() or None
+    config = ROOT / ".env"
+    if not config.is_file():
+        return None
+    value = None
+    for line in config.read_text(encoding="utf-8").splitlines():
+        key, separator, raw = line.partition("=")
+        if separator and key.strip() == "GO2_NET_IF":
+            parts = shlex.split(raw, comments=True)
+            if len(parts) > 1:
+                raise ValueError(".envのGO2_NET_IFには網カード名を1つ指定してください。")
+            value = parts[0] if parts else None
+    return value or None
+
+
+class Robot:
+    """SDKの接続・状態受信・停止処理をまとめたクラスです。"""
+
+    def __init__(self, net_if, monitor_enabled=True, allowed_state_code=None):
+        if allowed_state_code not in (None, 100):
+            raise ValueError("個別に許可できる状態コードは100だけです。")
+        self.io_lock = threading.RLock()
+        self.client = None
+        self.subscribers = []
+        self.lock = threading.Lock()
+        self.states = {}
+        self.topic = None
+        self.guard = None
+        self.watchdog_end = threading.Event()
+        self.watchdog = None
+        self.stop_failed = False
+        try:
+            from unitree_sdk2py.core.channel import ChannelFactoryInitialize, ChannelSubscriber
+            from unitree_sdk2py.idl.unitree_go.msg.dds_ import SportModeState_
+            from unitree_sdk2py.go2.sport.sport_client import SportClient
+            ChannelFactoryInitialize(0, net_if)
+            self.client = SportClient()
+            self.client.SetTimeout(1.0)
+            self.client.Init()
+            for topic in ("rt/sportmodestate", "rt/lf/sportmodestate"):
+                sub = ChannelSubscriber(topic, SportModeState_)
+                self.subscribers.append(sub)
+                sub.Init(lambda message, topic=topic: self.receive(message, topic), 1)
+            time.sleep(1.0)
+            code, version = self.client.GetServerApiVersion()
+            if code != 0:
+                raise RuntimeError(f"Go2の運動APIに接続できません。応答コード：{code}")
+            # 計測座標系の混在を避けるため、接続後は同じトピックだけを使用します。
+            with self.lock:
+                fresh = [topic for topic, state in self.states.items()
+                         if time.monotonic() - state["received"] <= STATE_MAX_AGE]
+            if not fresh:
+                raise SafetyError("Go2の新しい運動状態を受信できません。")
+            self.topic = "rt/sportmodestate" if "rt/sportmodestate" in fresh else fresh[0]
+            state = self.state()
+            # 非ゼロ値を正常とは解釈しません。明示指定された開始時の値だけを固定します。
+            expected_code = 100 if allowed_state_code == 100 and state["error_code"] == 100 else 0
+            self.guard = SafetyGuard(state["position"], expected_error_code=expected_code)
+            self.guard.check(state, time.monotonic())
+            if expected_code:
+                print("注意：意味が未確認の状態コード100を明示指定により許可しています。"
+                      "正常動作を保証するものではありません。コードが変わった場合は停止します。")
+            print(f"Go2に接続しました。網カード：{net_if}、運動API：{version}")
+            print("現在位置を基準にします。移動指令は起動中の合計25cmまでです。")
+            # 音声認識・LLMの処理中にも状態を監視します。
+            # 停止後の自動再開はせず、安全停止を記憶します。
+            if monitor_enabled:
+                self.watchdog = threading.Thread(target=self.monitor, daemon=True)
+                self.watchdog.start()
+        except BaseException:
+            self.close()
+            raise
+
+    def receive(self, message, topic):
+        state = {"received": time.monotonic(), "position": list(message.position),
+                 "velocity": list(message.velocity), "mode": message.mode,
+                 "error_code": message.error_code, "yaw_speed": message.yaw_speed}
+        with self.lock:
+            self.states[topic] = state
+
+    def state(self):
+        with self.lock:
+            state = self.states.get(self.topic)
+        if state is None:
+            raise SafetyError("Go2の状態がありません。")
+        return state
+
+    def request(self, method, *values):
+        # 監視側の停止とMove送信を直列化。停止判定後のMove再送を防ぐ。
+        with self.io_lock:
+            if method.__name__ in ("Move", "BalanceStand", "StandUp", "StandDown"):
+                self.guard.check(self.state(), time.monotonic())
+            code = method(*values)
+            if code != 0:
+                raise RuntimeError(f"Go2の指令が失敗しました。API：{method.__name__}、応答コード：{code}")
+
+    def stop(self):
+        if self.client is not None:
+            self.request(self.client.StopMove)
+
+    def monitor(self):
+        while not self.watchdog_end.wait(0.05):
+            try:
+                self.guard.check(self.state(), time.monotonic())
+            except Exception as exc:
+                self.guard.tripped = True
+                print(f"\n安全監視：{exc}", flush=True)
+                # 通信異常の場合、停止要求自体も届かない可能性があります。
+                # 数回試行した後は自動で動作を再開しません。
+                for _ in range(3):
+                    try:
+                        self.stop()
+                        return
+                    except Exception:
+                        self.stop_failed = True
+                print("停止要求の成功を確認できません。リモコンで停止してください。", flush=True)
+                return
+
+    def confirm_stopped(self, timeout=3.0):
+        """新しい状態値で低速度が0.3秒続くことを確認。停止位置の保証ではない。"""
+        deadline = time.monotonic() + timeout
+        since = None
+        previous = None
+        while time.monotonic() < deadline:
+            state = self.state()
+            self.guard.check(state, time.monotonic())
+            if state["received"] != previous:
+                previous = state["received"]
+                slow = (math.sqrt(sum(v*v for v in state["velocity"])) <= 0.01
+                        and abs(state["yaw_speed"]) <= 0.02)
+                if slow:
+                    since = state["received"] if since is None else since
+                    if state["received"] - since >= 0.3:
+                        return
+                else:
+                    since = None
+            time.sleep(SEND_INTERVAL)
+        raise SafetyError("低速度の継続を確認できません。次の動作は実行しません。")
+
+    def execute_action(self, action):
+        name, params = action["action"], action["params"]
+        if name == "stop":
+            self.stop()
+            self.confirm_stopped()
+            return
+        self.guard.check(self.state(), time.monotonic())
+        try:
+            if name in ("stand", "sit"):
+                self.request(self.client.StandUp if name == "stand" else self.client.StandDown)
+                if name == "stand":
+                    time.sleep(1.0)
+                    self.request(self.client.BalanceStand)
+            elif name == "wait":
+                self.stop()
+                self.confirm_stopped()
+                deadline = time.monotonic() + params["duration_s"]
+                while time.monotonic() < deadline:
+                    self.guard.check(self.state(), time.monotonic())
+                    time.sleep(min(SEND_INTERVAL, max(0.0, deadline-time.monotonic())))
+            elif name in ("forward", "backward", "left", "right"):
+                if name in ("forward", "backward"):
+                    distance = params["distance_m"]
+                    if distance > self.guard.remaining + 1e-9:
+                        raise SafetyError("移動指令の累計が25cmを超えます。")
+                    self.guard.remaining = max(0.0, self.guard.remaining - distance)
+                x = params.get("speed_mps", 0.0) * {"forward": 1, "backward": -1}.get(name, 0)
+                yaw = params.get("angular_speed_rad_s", 0.0) * {"left": 1, "right": -1}.get(name, 0)
+                self.request(self.client.BalanceStand)
+                deadline = time.monotonic() + params["duration_s"]
+                while time.monotonic() < deadline:
+                    self.request(self.client.Move, x, 0.0, yaw)
+                    time.sleep(min(SEND_INTERVAL, max(0.0, deadline-time.monotonic())))
+            else:
+                raise CommandError("実機未対応の動作です。")
+        finally:
+            self.stop()
+        self.confirm_stopped()
+
+    def close(self):
+        self.watchdog_end.set()
+        if self.watchdog is not None:
+            self.watchdog.join(timeout=4.0)
+        for sub in self.subscribers:
+            sub.Close()
+        self.subscribers.clear()
+
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+def prepare_sdk(explicit=None):
+    """SDKは既存環境、または明示フォルダ・隣接vendorから読み込む。"""
+    sdk = Path(explicit).expanduser().resolve() if explicit else ROOT / "vendor" / "unitree_sdk2_python"
+    if explicit and not (sdk / "unitree_sdk2py").is_dir():
+        raise CommandError("--sdk-pathにはunitree_sdk2pyフォルダの親を指定してください。")
+    if sdk.is_dir():
+        sys.path.insert(0, str(sdk))
+
+
+def execute_real(plan, args):
+    # 呼出し元を信頼せず全件を再検査。SDKへの接続より前に完了させる。
+    checked = validate_plan(envelope([
+        {"action": item["action"], "params": item["params"]} for item in plan["actions"]
+    ]))
+    if any(not registry()[a["action"]]["real_enabled"] for a in checked["actions"]):
+        raise CommandError("実機送信に対応していない動作です。")
+    robot = None
+    events = []
+    try:
+        prepare_sdk(args.sdk_path)
+        interface = network_interface(args.net_if if args.net_if is not None else configured_network_interface())
+        robot = Robot(interface, allowed_state_code=args.allow_state_code)
+        for index, action in enumerate(checked["actions"], 1):
+            robot.execute_action(action)
+            events.append({"index": index, "action": action["action"],
+                           "event": "sdk_action_completed_low_velocity_observed"})
+    finally:
+        if robot is not None:
+            try:
+                robot.stop()
+            finally:
+                robot.close()
+    return {**plan, "status": "sdk_commands_completed", "backend": "unitree_sdk2",
+            "real_robot_enabled": True, "events": events,
+            "note": "SDK応答と低速度の継続を確認。目標距離・角度への到達は保証しません。"}
+
+
+def check_connection(args):
+    prepare_sdk(args.sdk_path)
+    robot = Robot(network_interface(args.net_if if args.net_if is not None else configured_network_interface()),
+                  monitor_enabled=False, allowed_state_code=args.allow_state_code)
+    try:
+        return {"status": "connected", "state": robot.state(), "motion_commands_sent": False}
+    finally:
+        robot.close()
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="自然言語→計画検査→模擬実行。実機送信は未実装。")
+    parser = argparse.ArgumentParser(description="自然言語→計画検査→模擬／Go2実機送信。既定は計画のみ。")
     parser.add_argument("--version", action="version", version=VERSION)
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--text", help="日本語の指示")
     source.add_argument("--input-json", type=Path, help="候補命令のJSONファイル")
     source.add_argument("--voice", action="store_true", help="保存済みWhisperで1回録音・文字起こし")
     parser.add_argument("--engine", choices=("rule", "ollama"), default="rule")
-    parser.add_argument("--mode", choices=("plan", "mock"), default="plan")
+    parser.add_argument("--mode", choices=("plan", "mock", "real"), default="plan")
     parser.add_argument("--model", default="qwen2.5:3b")
     parser.add_argument("--list-actions", action="store_true")
     parser.add_argument("--seconds", type=float, default=5.0)
     parser.add_argument("--countdown", type=int, default=3)
     parser.add_argument("--device", help="マイクの番号または名前")
+    parser.add_argument("--net-if", help="Go2接続用の網カード名")
+    parser.add_argument("--sdk-path", help="既存SDKのunitree_sdk2pyフォルダの親")
+    parser.add_argument("--allow-state-code", type=int, choices=(100,), help="本体警告確認後に開始時コード100のみ許可")
+    parser.add_argument("--check", action="store_true", help="接続と状態受信のみ。動作指令は送信しない")
     args = parser.parse_args(argv)
     try:
-        if args.list_actions:
+        if args.check:
+            with redirect_stdout(sys.stderr):
+                result = check_connection(args)
+        elif args.list_actions:
             result = config_data("actions")
         else:
             if args.voice:
@@ -677,7 +1011,6 @@ def main(argv=None):
                     print(f"録音まで{remaining}秒", file=sys.stderr, flush=True)
                     time.sleep(1)
                 # 元コードの録音表示が、標準出力のJSONへ混ざらないようにする。
-                from contextlib import redirect_stdout
                 with redirect_stdout(sys.stderr):
                     audio = record(args.seconds, microphone(args.device))
                 segments, _ = model.transcribe(audio, language="ja", vad_filter=True,
@@ -700,13 +1033,24 @@ def main(argv=None):
             }
             if args.mode == "mock":
                 result = simulate(result)
+            elif args.mode == "real":
+                with redirect_stdout(sys.stderr):
+                    result = execute_real(result, args)
+                result["goal"]["backend"] = "unitree_sdk2"
+                result["goal"]["status"] = "sdk_commands_completed"
         print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
         return 0
-    except (CommandError, OSError, ModuleNotFoundError) as exc:
+    except (CommandError, OSError, RuntimeError, ValueError) as exc:
         print(json.dumps({"status": "rejected", "error": str(exc),
-                          "real_robot_enabled": False}, ensure_ascii=False), file=sys.stderr)
+                          "real_robot_enabled": args.mode == "real",
+                          "motion_may_have_occurred": args.mode == "real",
+                          "note": "実機モードで失敗した場合、停止到達は保証できません。状態を確認してください。" if args.mode == "real" else "送信なし"}, ensure_ascii=False), file=sys.stderr)
         return 2
 
 # ── 7. 実行入口 ──
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except KeyboardInterrupt:
+        print("中断しました。実機の状態を確認してください。", file=sys.stderr)
+        raise SystemExit(130)
