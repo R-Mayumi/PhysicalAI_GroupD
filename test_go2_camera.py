@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 import cv2
 import numpy as np
 
-from make_code import go2_camera as app
+from PhysicalAI_GroupD.make_code.camera import go2_camera as app
 
 
 class CameraTests(unittest.TestCase):
