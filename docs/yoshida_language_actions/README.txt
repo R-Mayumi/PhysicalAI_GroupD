@@ -1,9 +1,13 @@
 Go2 自然言語アクション Yoshida共有版 v0.3.0
-更新日：2026-11-29
+更新日：2026-12-02
 
 対象プログラム：リポジトリ直下の go2_voice_Yoshida.py
+音声認識の変更点・現在の工夫・状態コード100の詳しい説明：
+このフォルダの「音声認識改善と状態コード100の扱い.md」を参照する。
 行番号付き解説：このフォルダの 開発ガイド_v0_3_0.html をブラウザで開く。
 このHTMLはGitHub上ではソース表示になるため、cloneまたはダウンロード後に開く。
+音声認識・状態コード判定の更新によりHTMLと現在のPythonファイルの行番号は異なる。
+状態コードの最新の扱いは、このREADMEとPythonファイルを参照する。
 
 変更範囲
 既存のYoshida版v0.2.0に実機接続・指令送信を追加。
@@ -27,16 +31,88 @@ python go2_voice_Yoshida.py --check --net-if eth0
 python go2_voice_Yoshida.py --text "前に進んでから右に曲がって" --mode real --net-if eth0
 python go2_voice_Yoshida.py --voice --engine ollama --mode real --net-if eth0
 
+音声認識の改善（2026-12-02）
+対象はgo2_voice_Yoshida.py。go2_voice.pyの音声処理は変更していない。
+既定の--whisper-model autoは、プロジェクト内の保存済みsmallを優先する。
+保存先：physical_ai/models/faster-whisper-small
+このPCにはsmallを配置済み。モデルファイルはGit管理の対象外。
+プロジェクト内にない場合は保存済みキャッシュのsmall、次にbaseを探す。
+モデルは起動時に自動ダウンロードしない。
+
+候補数を1から5へ増やし、対応する日本語の操作語を認識のヒントに追加。
+録音のDC成分を除去し、小さい音量を最大4倍まで補正する。
+複数チャンネルで録音した場合は平均せず、音量の大きい側を使う。
+入力音量が小さい場合・音割れがある場合は端末へ表示する。
+聞き取れない文字を推測でアクションに置き換える処理は追加していない。
+smallの認識はbaseより時間がかかる場合がある。
+
+まず実機へ送らず、録音開始の表示後に「前に進んで」と話して確認する。
+.venv/bin/python go2_voice_Yoshida.py --voice --mode plan
+
+マイク一覧を表示し、必要なら番号または名前を指定する。
+.venv/bin/python go2_voice_Yoshida.py --list-devices
+.venv/bin/python go2_voice_Yoshida.py --voice --mode plan --device 3
+3は一覧に出た使用したいマイクの番号に置き換える。
+
+同じ音声で再確認する場合はWAVへ保存して読み直せる。
+WAVは音量補正前の16kHzモノラル音声。
+.venv/bin/python go2_voice_Yoshida.py --voice --mode plan --save-audio /tmp/go2_voice_test.wav
+.venv/bin/python go2_voice_Yoshida.py --audio-file /tmp/go2_voice_test.wav --mode plan
+.venv/bin/python go2_voice_Yoshida.py --audio-file /tmp/go2_voice_test.wav --mode plan --whisper-model base
+--beam-size 1で候補数だけ減らすことも可能。--modelはOllama用であり音声認識モデルではない。
+
+別PCへsmallを配置する場合（初回のみネット接続が必要）
+.venv/bin/python -c 'from huggingface_hub import snapshot_download; snapshot_download("Systran/faster-whisper-small", local_dir="physical_ai/models/faster-whisper-small", allow_patterns=["config.json", "model.bin", "tokenizer.json", "vocabulary.*", "preprocessor_config.json"])'
+このPCに保存したモデルのrevision：536b0662742c02347bc0e980a01041f333bce120
+設定のAPI参照：https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/faster_whisper/transcribe.py
+
 --checkは状態受信とAPI確認のみで、停止を含む動作指令は送らない。
 既定の右旋回は0.1rad（約5.7度）で、90度ではない。
 距離・角度は速度×時間の指令値。目標への到達を保証する位置制御ではない。
 
+状態コード0・100の受け入れ（2026-12-02）
+利用者の指定により、標準でSportModeState.error_codeの0と100を許可する。
+開始時に0でも100でも接続でき、実行中の0→100、100→0でも中断しない。
+以前は標準で0のみ、--allow-state-code 100でも開始時の値に固定していた。
+--allow-state-code 100は互換性のため引き続き使用可能で、現在の既定値と同じ。
+0のみを許可する場合は--allow-state-code 0を付ける。
+
+.venv/bin/python go2_voice_Yoshida.py --check
+.venv/bin/python go2_voice_Yoshida.py --voice --mode real
+.venv/bin/python go2_voice_Yoshida.py --text "立ち上がって" --mode real
+.venv/bin/python go2_voice_Yoshida.py --check --allow-state-code 0
+
+100を正常状態と解釈した変更ではない。100の具体的な意味は確認できていない。
+確認した公式SDKのメッセージ定義ではerror_codeはuint32で、各値の意味の列挙はない。
+100を許可しても、本体やUnitree Goアプリに出ている警告を解消するものではない。
+0・100以外の値は拒否し、実行中なら停止を要求する。一度中断した後は、
+コードが0・100に戻っても自動再開しない。
+通信の鮮度、位置・速度などの数値、25cmの距離枠、動作間の低速度確認は継続する。
+
+本体の状態コードとSDKのAPI応答コードは別物。
+APIが非ゼロを返した場合は、100であっても引き続き失敗として扱う。
+公式SDKでは4201はSPORT_ERR_SERVER_OVERTIME、4202はSPORT_ERR_SERVER_NOT_INIT。
+API_IDの1001はDampを呼ぶための識別番号で、状態コード1001の意味とは別。
+未確認の状態コードを許可すると、本体の異常や動作できない状態を見逃す可能性がある。
+具体的な不都合は、値の定義と対象本体のファームウェアを確認しないと判断できない。
+公式SDKの定義：
+https://github.com/unitreerobotics/unitree_sdk2_python/blob/master/unitree_sdk2py/idl/unitree_go/msg/dds_/_SportModeState_.py
+https://github.com/unitreerobotics/unitree_sdk2_python/blob/master/unitree_sdk2py/go2/sport/sport_api.py
+
 このリポジトリに追加したテスト
 python -m unittest discover -s tests_yoshida -p 'test_*.py' -v
 
-16件。SDKの代替応答を用いた送信引数・動作間停止・異常・中断・CLIなどの検査。
+36件。既存16件の送信引数・動作間停止・異常・中断・CLIなどの検査に加え、
+音声入力11件（無音・無効値、音量補正、逆相ステレオ、WAV再入力、
+モデル選択、聞き取れない場合の実機送信抑止など）、
+状態コード9件（0・100の往復、他コードでの中断、API応答との区別など）を追加。
 実SDKを通す通信試験ではない。マイク・Ollama実モデル・実機を必要としない。
-別途、作成元の数値・命令解釈などの回帰25件も実施し、計41件成功。
+音声入力の検査にはnumpy、scipy、faster-whisperを含む既存.venvを使用する。
+保存済みsmallモデルの読み込みと、ノイズだけの音声を拒否する処理も確認済み。
+利用者から、改善後の音声認識がうまくいったとの報告あり。
+設定ごとの効果や認識率の定量評価は未実施。
+v0.3.0導入時には、別途、作成元の数値・命令解釈などの回帰25件も実施し、
+当時の追加16件と合わせて計41件成功。
 回帰25件のテストファイル自体は、この追加分には含めていない。
 旧ファイルと新ファイルで引数が異なるため、既存の共通READMEのgo2_voice.py用
 コマンドを、そのままYoshida版へ読み替えず、この手順を使用する。
@@ -44,6 +120,7 @@ python -m unittest discover -s tests_yoshida -p 'test_*.py' -v
 変更履歴
 v0.2.0：命令解釈・数値検査・模擬記録のみ。実機送信なし。
 v0.3.0：SDK接続・状態受信・送信・監視を追加。
+2026-12-02：音声認識の改善と、状態コード0・100の標準受け入れを追加。
 各動作後に停止を要求し、低速度が継続することを確認してから次へ進む。
 停止確認できない場合は後続を中止。通信断時の停止到達は保証できない。
 元の分割版や別プロジェクトのGit履歴は、このリポジトリにはコピーしていない。

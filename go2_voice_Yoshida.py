@@ -307,6 +307,35 @@ def config_data(name):
 
 
 # ── 5. 音声入力：--voiceを使う場合だけ追加ライブラリを読み込む ──
+def load_whisper_model(name):
+    """autoはプロジェクト内smallを使用。未配置ならキャッシュsmall→base。"""
+    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    from faster_whisper import WhisperModel
+    bundled = ROOT / "physical_ai" / "models" / "faster-whisper-small"
+    if name == "auto":
+        candidates = [str(bundled)] if (bundled / "model.bin").is_file() else ["small", "base"]
+    else:
+        candidates = [str(Path(name).expanduser())]
+    for index, candidate in enumerate(candidates):
+        try:
+            model = WhisperModel(candidate, device="cpu", compute_type="int8", local_files_only=True)
+        except (OSError, RuntimeError, ValueError) as exc:
+            if index + 1 == len(candidates):
+                raise CommandError(f"保存済みWhisperモデルを読み込めません：{candidate}。モデル名・保存先を確認してください。") from exc
+            print("smallモデルを読み込めないため、保存済みbaseモデルを探します。", file=sys.stderr)
+        else:
+            print(f"音声認識モデル：{candidate}", file=sys.stderr, flush=True)
+            return model
+
+
+def list_microphones():
+    import sounddevice as sd
+    return [{"index": index, "name": device["name"],
+             "input_channels": device["max_input_channels"],
+             "sample_rate": device["default_samplerate"]}
+            for index, device in enumerate(sd.query_devices()) if device["max_input_channels"] > 0]
+
+
 def microphone(explicit):
     import sounddevice as sd
     if explicit is not None:
@@ -342,11 +371,62 @@ def record(seconds, device):
     finally:
         sd.stop()
     # Whisperは16kHzの音声を使うので、マイクの実際の録音周波数から変換します。
-    audio = audio.mean(axis=1)
+    # 複数チャンネルの平均は、無音側の混入や逆相で声を弱めることがあります。
+    # DC成分を除いた音量が最も大きいチャンネルを使用します。
+    audio = audio[:, int(np.argmax(np.var(audio, axis=0)))]
     if rate != 16000:
         common = math.gcd(rate, 16000)
         audio = resample_poly(audio, 16000 // common, rate // common)
     return np.asarray(audio, dtype=np.float32)
+
+
+def prepare_speech_audio(audio):
+    """無音・無効値を検査し、DC除去と最大4倍までの音量補正を行う。"""
+    import numpy as np
+    audio = np.asarray(audio, dtype=np.float32)
+    if audio.ndim != 1 or not audio.size or not np.isfinite(audio).all():
+        raise CommandError("録音データが空、または無効です。マイクを確認してください。")
+    clipped = float(np.mean(np.abs(audio) >= 0.99))
+    audio = audio - audio.mean()
+    peak = float(np.max(np.abs(audio)))
+    rms = float(np.sqrt(np.mean(audio.astype(np.float64) ** 2)))
+    if peak < 0.00001:
+        raise CommandError("録音が無音です。--list-devicesと--deviceで入力マイクを確認してください。")
+    gain = max(1.0, min(4.0, 0.8 / peak))
+    print(f"録音音量：平均 {20 * math.log10(max(rms, 1e-10)):.1f} dBFS、音量補正 {gain:.1f}倍", file=sys.stderr)
+    if rms < 0.003:
+        print("入力音量が小さめです。マイクに近づくか、OSのマイク入力音量を上げてください。", file=sys.stderr)
+    if clipped > 0.01:
+        print("録音に音割れがあります。OSのマイク入力音量を下げてください。", file=sys.stderr)
+    return np.ascontiguousarray(np.clip(audio * gain, -1.0, 1.0), dtype=np.float32)
+
+
+def transcribe_speech(model, audio, beam_size=5):
+    # 対応語を表記のヒントにする。認識後の文字を推測で動作に置き換えない。
+    prompt = ("Go2ロボットへの日本語の操作指示。前に進んで。後ろに下がって。"
+              "右に曲がって。左に曲がって。止まって。立ち上がって。伏せて。待って。"
+              "距離の単位はセンチメートル、時間は秒、角度は度。")
+    segments, _ = model.transcribe(
+        prepare_speech_audio(audio), language="ja", task="transcribe",
+        beam_size=beam_size, temperature=0.0, condition_on_previous_text=False,
+        initial_prompt=prompt, vad_filter=True,
+        vad_parameters={"min_silence_duration_ms": 500, "speech_pad_ms": 400},
+    )
+    text = "".join(segment.text for segment in segments).strip()
+    if not text:
+        raise CommandError("音声を認識できませんでした。録音開始の表示後に話し、マイクと入力音量を確認してください。")
+    return text
+
+
+def save_recording(path, audio):
+    import numpy as np
+    import wave
+    with wave.open(str(path), "wb") as output:
+        output.setnchannels(1)
+        output.setsampwidth(2)
+        output.setframerate(16000)
+        output.writeframes((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
+    print(f"録音を保存しました：{path}", file=sys.stderr)
 
 # ── 6. 指示変換・数値検査・模擬実行 ──
 class CommandError(ValueError):
@@ -674,9 +754,11 @@ class SafetyError(RuntimeError):
 class SafetyGuard:
     """位置と移動指令の両方を確認します。開始位置は自動リセットしません。"""
 
-    def __init__(self, position, expected_error_code=0):
+    def __init__(self, position, allowed_state_codes=(0, 100)):
         self.origin = tuple(position[:2])
-        self.expected_error_code = expected_error_code
+        self.allowed_state_codes = frozenset(allowed_state_codes)
+        if 0 not in self.allowed_state_codes or not self.allowed_state_codes <= {0, 100}:
+            raise ValueError("許可する状態コードは0のみ、または0と100にしてください。")
         self.remaining = SAFE_RANGE_M
         self.tripped = False
 
@@ -690,11 +772,12 @@ class SafetyGuard:
             values = (*state["position"], *state["velocity"], state["yaw_speed"])
             if not all(math.isfinite(v) for v in values):
                 raise SafetyError("Go2の状態に無効な数値があるため停止します。")
-            if state["error_code"] != self.expected_error_code:
-                message = (f"Go2の状態コードが許可した開始時の値と異なります。"
-                           f"コード：{state['error_code']}、開始時の許可値：{self.expected_error_code}。")
-                if state["error_code"] == 100 and self.expected_error_code == 0:
-                    message += "本体の警告を確認し、コード100を許可する場合は --allow-state-code 100 を指定してください。"
+            if state["error_code"] not in self.allowed_state_codes:
+                allowed = ", ".join(str(code) for code in sorted(self.allowed_state_codes))
+                message = (f"Go2の状態コードが許可範囲外です。"
+                           f"コード：{state['error_code']}、許可値：{allowed}。")
+                if state["error_code"] == 100:
+                    message += "コード100も許可する場合は --allow-state-code 100 を指定してください。"
                 raise SafetyError(message)
             distance = math.hypot(state["position"][0] - self.origin[0],
                                   state["position"][1] - self.origin[1])
@@ -755,9 +838,9 @@ def configured_network_interface():
 class Robot:
     """SDKの接続・状態受信・停止処理をまとめたクラスです。"""
 
-    def __init__(self, net_if, monitor_enabled=True, allowed_state_code=None):
-        if allowed_state_code not in (None, 100):
-            raise ValueError("個別に許可できる状態コードは100だけです。")
+    def __init__(self, net_if, monitor_enabled=True, allowed_state_code=100):
+        if allowed_state_code not in (None, 0, 100):
+            raise ValueError("状態コードの設定は0または100にしてください。")
         self.io_lock = threading.RLock()
         self.client = None
         self.subscribers = []
@@ -792,13 +875,14 @@ class Robot:
                 raise SafetyError("Go2の新しい運動状態を受信できません。")
             self.topic = "rt/sportmodestate" if "rt/sportmodestate" in fresh else fresh[0]
             state = self.state()
-            # 非ゼロ値を正常とは解釈しません。明示指定された開始時の値だけを固定します。
-            expected_code = 100 if allowed_state_code == 100 and state["error_code"] == 100 else 0
-            self.guard = SafetyGuard(state["position"], expected_error_code=expected_code)
+            # 利用者の指定により0と100を許可。100の意味や本体の正常性は断定しません。
+            # Noneは以前の呼出しとの互換性のため0のみ。CLIの既定値は100です。
+            allowed_codes = (0, 100) if allowed_state_code == 100 else (0,)
+            self.guard = SafetyGuard(state["position"], allowed_state_codes=allowed_codes)
             self.guard.check(state, time.monotonic())
-            if expected_code:
-                print("注意：意味が未確認の状態コード100を明示指定により許可しています。"
-                      "正常動作を保証するものではありません。コードが変わった場合は停止します。")
+            if 100 in self.guard.allowed_state_codes:
+                print("状態コードは0と100を許可します。100の意味は未確認です。"
+                      "0・100以外を受信した場合は停止を要求します。")
             print(f"Go2に接続しました。網カード：{net_if}、運動API：{version}")
             print("現在位置を基準にします。移動指令は起動中の合計25cmまでです。")
             # 音声認識・LLMの処理中にも状態を監視します。
@@ -982,48 +1066,63 @@ def main(argv=None):
     source.add_argument("--text", help="日本語の指示")
     source.add_argument("--input-json", type=Path, help="候補命令のJSONファイル")
     source.add_argument("--voice", action="store_true", help="保存済みWhisperで1回録音・文字起こし")
+    source.add_argument("--audio-file", type=Path, help="保存済みの音声ファイルを文字起こし")
     parser.add_argument("--engine", choices=("rule", "ollama"), default="rule")
     parser.add_argument("--mode", choices=("plan", "mock", "real"), default="plan")
     parser.add_argument("--model", default="qwen2.5:3b")
+    parser.add_argument("--whisper-model", default="auto", help="音声認識モデル名または保存先。autoは保存済みsmallを優先し、なければbase")
+    parser.add_argument("--beam-size", type=int, default=5, help="音声認識で調べる候補数（1〜10、既定5）")
+    parser.add_argument("--list-devices", action="store_true", help="入力マイクの番号と名前を表示")
+    parser.add_argument("--save-audio", type=Path, help="認識前の録音を16kHzのWAVで指定先に保存")
     parser.add_argument("--list-actions", action="store_true")
     parser.add_argument("--seconds", type=float, default=5.0)
     parser.add_argument("--countdown", type=int, default=3)
     parser.add_argument("--device", help="マイクの番号または名前")
     parser.add_argument("--net-if", help="Go2接続用の網カード名")
     parser.add_argument("--sdk-path", help="既存SDKのunitree_sdk2pyフォルダの親")
-    parser.add_argument("--allow-state-code", type=int, choices=(100,), help="本体警告確認後に開始時コード100のみ許可")
+    parser.add_argument("--allow-state-code", type=int, choices=(0, 100), default=100,
+                        help="100は状態コード0・100を許可（既定）。0は0のみ許可。SDKのAPI応答判定は変更しない")
     parser.add_argument("--check", action="store_true", help="接続と状態受信のみ。動作指令は送信しない")
     args = parser.parse_args(argv)
     try:
         if args.check:
             with redirect_stdout(sys.stderr):
                 result = check_connection(args)
+        elif args.list_devices:
+            result = list_microphones()
         elif args.list_actions:
             result = config_data("actions")
         else:
-            if args.voice:
+            if args.save_audio is not None and not (args.voice or args.audio_file is not None):
+                raise CommandError("--save-audioは--voiceまたは--audio-fileと一緒に指定してください。")
+            if args.voice or args.audio_file is not None:
                 if not 0.5 <= args.seconds <= 10 or not 0 <= args.countdown <= 10:
                     raise CommandError("録音0.5〜10秒、待機0〜10秒で指定してください。")
-                os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
-                from faster_whisper import WhisperModel
-                model = WhisperModel("base", device="cpu", compute_type="int8", local_files_only=True)
-                for remaining in range(args.countdown, 0, -1):
-                    print(f"録音まで{remaining}秒", file=sys.stderr, flush=True)
-                    time.sleep(1)
-                # 元コードの録音表示が、標準出力のJSONへ混ざらないようにする。
-                with redirect_stdout(sys.stderr):
-                    audio = record(args.seconds, microphone(args.device))
-                segments, _ = model.transcribe(audio, language="ja", vad_filter=True,
-                                               beam_size=1, temperature=0.0,
-                                               condition_on_previous_text=False)
-                args.text = "".join(segment.text for segment in segments).strip()
+                if not 1 <= args.beam_size <= 10:
+                    raise CommandError("音声認識の候補数は1〜10で指定してください。")
+                model = load_whisper_model(args.whisper_model)
+                if args.voice:
+                    device = microphone(args.device)
+                    for remaining in range(args.countdown, 0, -1):
+                        print(f"録音まで{remaining}秒", file=sys.stderr, flush=True)
+                        time.sleep(1)
+                    # 録音表示が標準出力のJSONへ混ざらないようにする。
+                    with redirect_stdout(sys.stderr):
+                        audio = record(args.seconds, device)
+                else:
+                    from faster_whisper.audio import decode_audio
+                    audio = decode_audio(str(args.audio_file), sampling_rate=16000)
+                if args.save_audio is not None:
+                    save_recording(args.save_audio, audio)
+                print("文字起こし中…", file=sys.stderr, flush=True)
+                args.text = transcribe_speech(model, audio, args.beam_size)
                 print("文字起こし：" + args.text, file=sys.stderr)
             if args.input_json is not None:
                 document = strict_json(args.input_json.read_text(encoding="utf-8"))
             elif args.text is not None:
                 document = parse_rule(args.text) if args.engine == "rule" else parse_ollama(args.text, args.model)
             else:
-                raise CommandError("--text、--input-json、--voice、--list-actionsのいずれかを指定してください。")
+                raise CommandError("--text、--input-json、--voice、--audio-file、--list-actionsのいずれかを指定してください。")
             result = validate_plan(document)
             result["goal"] = common_goal(result)
             result["provenance"] = {

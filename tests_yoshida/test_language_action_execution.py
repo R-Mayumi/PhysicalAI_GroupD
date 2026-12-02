@@ -99,6 +99,18 @@ class RealTests(unittest.TestCase):
         with self.assertRaises(RuntimeError): bot.execute_action(plan()['actions'][0])
         self.assertEqual(bot.client.calls[-1], ('StopMove',))
 
+    def test_state_100_allows_movement_but_api_100_is_still_failure(self):
+        bot = robot(self.clock)
+        original_state = bot.state
+        bot.state = lambda: {**original_state(), 'error_code': 100}
+        bot.execute_action(plan('前に進んで')['actions'][0])
+        self.assertTrue(any(call[0] == 'Move' for call in bot.client.calls))
+        for code in (100, 4201, 4202):
+            with self.subTest(api_code=code):
+                def Move(*args): return code
+                with self.assertRaises(RuntimeError):
+                    bot.request(Move, .1, 0, 0)
+
     def test_actual_range_and_total_distance_guard(self):
         bot = robot(self.clock)
         bot.guard.remaining = .01
@@ -170,12 +182,118 @@ class RealTests(unittest.TestCase):
             self.assertEqual(app.main(['--text', '前に進んで', '--mode', 'real', '--net-if', 'eth0']), 0)
             self.assertTrue(json.loads(output.getvalue())['real_robot_enabled'])
             self.assertEqual(run.call_args.args[1].net_if, 'eth0')
+            self.assertEqual(run.call_args.args[1].allow_state_code, 100)
 
     def test_cli_check_dispatch(self):
         with patch.object(app, 'check_connection', return_value={'status': 'connected'}) as check, patch.object(sys, 'stdout', new_callable=io.StringIO) as output:
             self.assertEqual(app.main(['--check', '--net-if', 'eth0']), 0)
             self.assertEqual(json.loads(output.getvalue())['status'], 'connected')
             check.assert_called_once()
+            self.assertEqual(check.call_args.args[0].allow_state_code, 100)
+
+
+class StateCodeTests(unittest.TestCase):
+    def state(self, code=0):
+        return {'received': 10.0, 'position': [0.0, 0.0, 0.0],
+                'velocity': [0.0, 0.0, 0.0], 'yaw_speed': 0.0, 'error_code': code}
+
+    def test_default_accepts_zero_and_100_in_both_directions(self):
+        for codes in ((0, 100, 0, 100), (100, 0, 100, 0)):
+            with self.subTest(codes=codes):
+                guard = app.SafetyGuard([0, 0, 0])
+                guard.reserve_translation()
+                remaining = guard.remaining
+                for code in codes:
+                    self.assertEqual(guard.check(self.state(code), 10), 0)
+                self.assertFalse(guard.tripped)
+                self.assertEqual(guard.remaining, remaining)
+                self.assertEqual(guard.origin, (0, 0))
+
+    def test_other_codes_reject_and_latch_even_if_zero_or_100_returns(self):
+        for code in (1, 101, 1001, 1013, 2010, 4201):
+            with self.subTest(code=code):
+                guard = app.SafetyGuard([0, 0, 0])
+                with self.assertRaises(app.SafetyError):
+                    guard.check(self.state(code), 10)
+                for restored in (0, 100):
+                    with self.assertRaises(app.SafetyError):
+                        guard.check(self.state(restored), 10)
+
+    def test_zero_only_mode_still_rejects_100(self):
+        guard = app.SafetyGuard([0, 0, 0], allowed_state_codes=(0,))
+        guard.check(self.state(0), 10)
+        with self.assertRaises(app.SafetyError):
+            guard.check(self.state(100), 10)
+
+    def test_invalid_allow_list_is_rejected(self):
+        for codes in ((), (100,), (0, 1001)):
+            with self.subTest(codes=codes), self.assertRaises(ValueError):
+                app.SafetyGuard([0, 0, 0], allowed_state_codes=codes)
+
+    def test_freshness_distance_and_numeric_checks_apply_to_both_codes(self):
+        for code in (0, 100):
+            for problem in ('stale', 'range', 'nan'):
+                with self.subTest(code=code, problem=problem):
+                    state = self.state(code)
+                    if problem == 'stale':
+                        state['received'] = 9
+                    elif problem == 'range':
+                        state['position'][0] = app.SAFE_RANGE_M
+                    else:
+                        state['velocity'][0] = float('nan')
+                    guard = app.SafetyGuard([0, 0, 0])
+                    with self.assertRaises(app.SafetyError):
+                        guard.check(state, 10)
+                    self.assertTrue(guard.tripped)
+
+    def test_cli_explicit_policy_reaches_check_and_real_execution(self):
+        for code in (0, 100):
+            with self.subTest(code=code), \
+                    patch.object(app, 'check_connection', return_value={'status': 'connected'}) as check, \
+                    patch.object(app, 'execute_real', side_effect=lambda p, a: p) as execute, \
+                    patch.object(sys, 'stdout', new_callable=io.StringIO):
+                self.assertEqual(app.main(['--check', '--allow-state-code', str(code)]), 0)
+                self.assertEqual(check.call_args.args[0].allow_state_code, code)
+                self.assertEqual(app.main(['--text', '立ち上がって', '--mode', 'real',
+                                           '--allow-state-code', str(code)]), 0)
+                self.assertEqual(execute.call_args.args[1].allow_state_code, code)
+
+    def test_cli_cannot_allow_unknown_state_codes(self):
+        for code in ('1001', '1013', '2010'):
+            with self.subTest(code=code), \
+                    patch.object(app, 'check_connection') as check, \
+                    patch.object(sys, 'stderr', new_callable=io.StringIO):
+                with self.assertRaises(SystemExit) as error:
+                    app.main(['--check', '--allow-state-code', code])
+                self.assertEqual(error.exception.code, 2)
+                check.assert_not_called()
+
+    def test_robot_initialization_accepts_zero_and_100_without_motion(self):
+        from unittest.mock import Mock
+        for code in (0, 100):
+            with self.subTest(code=code):
+                message = SimpleNamespace(position=[0, 0, 0], velocity=[0, 0, 0],
+                                          yaw_speed=0, mode=0, error_code=code)
+                client = Mock()
+                client.GetServerApiVersion.return_value = (0, 'test')
+                def subscriber(topic, kind):
+                    return SimpleNamespace(Init=lambda callback, size: callback(message), Close=Mock())
+                modules = {
+                    'unitree_sdk2py.core.channel': SimpleNamespace(
+                        ChannelFactoryInitialize=Mock(), ChannelSubscriber=subscriber),
+                    'unitree_sdk2py.idl.unitree_go.msg.dds_': SimpleNamespace(SportModeState_=object),
+                    'unitree_sdk2py.go2.sport.sport_client': SimpleNamespace(SportClient=lambda: client),
+                }
+                with patch.dict(sys.modules, modules), patch.object(app.time, 'sleep'), \
+                        patch.object(sys, 'stdout', new_callable=io.StringIO):
+                    bot = app.Robot('eth-test', monitor_enabled=False)
+                    try:
+                        self.assertEqual(bot.state()['error_code'], code)
+                        self.assertEqual(bot.guard.allowed_state_codes, {0, 100})
+                    finally:
+                        bot.close()
+                for name in ('Move', 'BalanceStand', 'StandUp', 'StandDown', 'StopMove'):
+                    getattr(client, name).assert_not_called()
 
 
 if __name__ == '__main__':
