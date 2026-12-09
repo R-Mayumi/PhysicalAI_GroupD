@@ -1,0 +1,15 @@
+{
+  "note": "ObjectAvoidanceByLiDAR 356e8b7の参考値。実機での取付・座標・床面の検証が必要。自動では読み込みません。",
+  "calibration_independently_verified": false,
+  "lidar_xyz_m": [
+    0.28945,
+    0.0,
+    -0.046825
+  ],
+  "lidar_rpy_rad": [
+    0.0,
+    2.8782,
+    0.0
+  ],
+  "ground_z_m": -0.32
+}
