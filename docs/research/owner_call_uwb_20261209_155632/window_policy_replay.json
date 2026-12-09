@@ -1,0 +1,51 @@
+{
+  "method": "Offline replay per stationary placement with a new Separation instance; 0.05 s monitoring ticks; recorded receipt timestamps. No DDS connection, movement, terminal notification process or audio playback.",
+  "policy": {
+    "far_m": 3,
+    "near_m": 2,
+    "window_seconds": 5.0,
+    "freshness_seconds": 0.5,
+    "max_missing_ratio": 0.5
+  },
+  "go2_owner_call_py_sha256": "610fa035fa0dd8bce93bb308a14cf298a0c1b3637d8fbae334f6cf32e1e564dd",
+  "motion_commands_sent": false,
+  "audio_played": false,
+  "results": {
+    "1m": {
+      "source": "1m.json",
+      "source_sha256": "6eda1530b473fbbbc59bcffd9670a39a667c9cd8041248488c8e26d0ad13c008",
+      "alert_count": 0,
+      "alerts": []
+    },
+    "3m": {
+      "source": "3m.json",
+      "source_sha256": "faaec6efb0914b8a1fb8bbe5d43f7eb51b7488f3693491ecd750a7c761c6c36e",
+      "alert_count": 1,
+      "alerts": [
+        {
+          "t_seconds": 5.3,
+          "missing_ratio": 0.025959,
+          "latest_sample_age_seconds": 0.335879
+        }
+      ]
+    },
+    "4m": {
+      "source": "4m.json",
+      "source_sha256": "2c69a378477d5389c0c7e70595c14aada5f4efec3e1defc44570408d98609590",
+      "alert_count": 1,
+      "alerts": [
+        {
+          "t_seconds": 5.35,
+          "missing_ratio": 0.043294,
+          "latest_sample_age_seconds": 0.156166
+        }
+      ]
+    },
+    "1m_return": {
+      "source": "1m_return.json",
+      "source_sha256": "e6c5c2ed50532cd057e39cf10f038d86b06b1a35e261202e4abcd55ba27769fc",
+      "alert_count": 0,
+      "alerts": []
+    }
+  }
+}

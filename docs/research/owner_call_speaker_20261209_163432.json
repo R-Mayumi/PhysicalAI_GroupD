@@ -1,0 +1,96 @@
+{
+  "started_at": "2026-12-09T16:34:32.333761+09:00",
+  "text": "ここだよ。",
+  "target_ip": "192.168.123.161",
+  "motion_commands_sent": false,
+  "api_calls": [
+    {
+      "topic": "rt/api/vui/request",
+      "api_id": 1004,
+      "success": true
+    },
+    {
+      "topic": "rt/api/vui/request",
+      "api_id": 1004,
+      "success": true
+    },
+    {
+      "topic": "rt/api/vui/request",
+      "api_id": 1003,
+      "success": true
+    },
+    {
+      "topic": "rt/api/vui/request",
+      "api_id": 1004,
+      "success": true
+    },
+    {
+      "topic": "rt/api/vui/request",
+      "api_id": 1004,
+      "success": true
+    },
+    {
+      "topic": "rt/api/vui/request",
+      "api_id": 1004,
+      "success": true
+    },
+    {
+      "topic": "rt/api/audiohub/request",
+      "api_id": 4001,
+      "success": true
+    },
+    {
+      "topic": "rt/api/audiohub/request",
+      "api_id": 4003,
+      "success": true
+    },
+    {
+      "topic": "rt/api/audiohub/request",
+      "api_id": 4003,
+      "success": true
+    },
+    {
+      "topic": "rt/api/audiohub/request",
+      "api_id": 4003,
+      "success": true
+    },
+    {
+      "topic": "rt/api/audiohub/request",
+      "api_id": 4002,
+      "success": true
+    },
+    {
+      "topic": "rt/api/vui/request",
+      "api_id": 1003,
+      "success": true
+    },
+    {
+      "topic": "rt/api/vui/request",
+      "api_id": 1004,
+      "success": true
+    },
+    {
+      "topic": "rt/api/vui/request",
+      "api_id": 1004,
+      "success": true
+    },
+    {
+      "topic": "rt/api/vui/request",
+      "api_id": 1004,
+      "success": true
+    },
+    {
+      "topic": "rt/api/vui/request",
+      "api_id": 1004,
+      "success": true
+    }
+  ],
+  "audible_confirmation": "confirmed_by_user",
+  "duration_seconds": 0.6369614512471655,
+  "wav_path": "/tmp/go2-owner-call-audio-ousme7fj/koko-dayo.wav",
+  "original_volume": 0,
+  "final_volume": 0,
+  "status": "playback_api_completed",
+  "disconnected": true,
+  "audible_confirmation_recorded_at": "2026-12-09T16:35:46.234307+09:00"
+}

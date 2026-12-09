@@ -1,0 +1,585 @@
+{
+  "started_at": "2026-12-09T16:00:23.746700+09:00",
+  "nic": "eth0",
+  "topic": "rt/uwbstate",
+  "placement": "User confirmed approximately 1 m; height and orientation held by operator.",
+  "summary": {
+    "stage": "distance_check_1m_return",
+    "measured_distance_m": 1.0,
+    "duration_seconds": 10.01,
+    "samples": 55,
+    "valid_samples": 55,
+    "error_state_counts": {
+      "0": 55
+    },
+    "enabled_from_app_counts": {
+      "1": 55
+    },
+    "distance_min_m": 1.549271821975708,
+    "distance_max_m": 1.6515706777572632,
+    "distance_mean_m": 1.600780718976801,
+    "distance_median_m": 1.597495436668396,
+    "samples_per_second": 5.49,
+    "gaps_over_0_5_seconds": 3,
+    "max_gap_seconds": 0.9471,
+    "first_sample_delay_seconds": 0.0856,
+    "last_sample_age_seconds": 0.0577,
+    "valid_samples_at_or_below_2m": 55,
+    "valid_samples_at_or_above_3m": 0,
+    "longest_continuous_valid_far_seconds": 0.0,
+    "motion_commands_sent": false,
+    "audio_played": false
+  },
+  "samples": [
+    {
+      "t_seconds": 0.08563937400322175,
+      "distance_est": 1.5745031833648682,
+      "orientation_est": 2.8398020267486572,
+      "yaw_est": 1.880493402481079,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 0.34898242200142704,
+      "distance_est": 1.647206425666809,
+      "orientation_est": 2.834299087524414,
+      "yaw_est": 1.880266547203064,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 0.4352625980027369,
+      "distance_est": 1.6119887828826904,
+      "orientation_est": 2.7348885536193848,
+      "yaw_est": 1.880258321762085,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 0.6946571670050616,
+      "distance_est": 1.5655518770217896,
+      "orientation_est": 2.762514352798462,
+      "yaw_est": 1.880240559577942,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 1.6417577280008118,
+      "distance_est": 1.607761025428772,
+      "orientation_est": 2.705273389816284,
+      "yaw_est": 1.879936695098877,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 1.901831529001356,
+      "distance_est": 1.587912917137146,
+      "orientation_est": 2.714383602142334,
+      "yaw_est": 1.8794137239456177,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 1.9873364380036946,
+      "distance_est": 1.5816795825958252,
+      "orientation_est": 2.705707550048828,
+      "yaw_est": 1.8789929151535034,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 2.073098534005112,
+      "distance_est": 1.5955487489700317,
+      "orientation_est": 2.76821231842041,
+      "yaw_est": 1.8786202669143677,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 2.3312389660059125,
+      "distance_est": 1.5956038236618042,
+      "orientation_est": 2.7052884101867676,
+      "yaw_est": 1.879016637802124,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 2.416630260006059,
+      "distance_est": 1.6245025396347046,
+      "orientation_est": 2.7173924446105957,
+      "yaw_est": 1.8788038492202759,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 2.5028549609996844,
+      "distance_est": 1.6289598941802979,
+      "orientation_est": 2.705423593521118,
+      "yaw_est": 1.8789331912994385,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 2.676606345004984,
+      "distance_est": 1.5959982872009277,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.8792487382888794,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 2.7624003820019425,
+      "distance_est": 1.5922144651412964,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.8793928623199463,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 2.847504683006264,
+      "distance_est": 1.5657899379730225,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.8796536922454834,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 3.2845350460047484,
+      "distance_est": 1.6099735498428345,
+      "orientation_est": 2.8190650939941406,
+      "yaw_est": 1.879228949546814,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 3.4610040900006425,
+      "distance_est": 1.6125296354293823,
+      "orientation_est": 2.7124502658843994,
+      "yaw_est": 1.878400206565857,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 3.80368432400428,
+      "distance_est": 1.5950250625610352,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.8779155015945435,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 3.975186310999561,
+      "distance_est": 1.636551856994629,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.8776435852050781,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 4.064445079005964,
+      "distance_est": 1.6185979843139648,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.8777539730072021,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 4.150043404006283,
+      "distance_est": 1.6350791454315186,
+      "orientation_est": 2.855867385864258,
+      "yaw_est": 1.8779927492141724,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 4.495589637001103,
+      "distance_est": 1.607560396194458,
+      "orientation_est": 2.917250633239746,
+      "yaw_est": 1.8778982162475586,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 4.583692909000092,
+      "distance_est": 1.6240262985229492,
+      "orientation_est": 2.7761051654815674,
+      "yaw_est": 1.8774802684783936,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 4.669209760002559,
+      "distance_est": 1.6515706777572632,
+      "orientation_est": 2.7067277431488037,
+      "yaw_est": 1.8772752285003662,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 4.75495225800114,
+      "distance_est": 1.6270322799682617,
+      "orientation_est": 2.8247902393341064,
+      "yaw_est": 1.8773260116577148,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 5.0990364530007355,
+      "distance_est": 1.6501151323318481,
+      "orientation_est": 2.876864194869995,
+      "yaw_est": 1.876890778541565,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 5.271513142004551,
+      "distance_est": 1.5847443342208862,
+      "orientation_est": 2.7053120136260986,
+      "yaw_est": 1.8772097826004028,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 5.357118640000408,
+      "distance_est": 1.597495436668396,
+      "orientation_est": 2.7247507572174072,
+      "yaw_est": 1.87700617313385,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 5.443885635002516,
+      "distance_est": 1.6287684440612793,
+      "orientation_est": 2.7056639194488525,
+      "yaw_est": 1.8767409324645996,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 5.616334962003748,
+      "distance_est": 1.6374949216842651,
+      "orientation_est": 2.8840672969818115,
+      "yaw_est": 1.8772861957550049,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 5.702121783004259,
+      "distance_est": 1.5614253282546997,
+      "orientation_est": 2.709216356277466,
+      "yaw_est": 1.8777638673782349,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 5.876420979002432,
+      "distance_est": 1.5793631076812744,
+      "orientation_est": 2.705260992050171,
+      "yaw_est": 1.8780949115753174,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 6.137565918004839,
+      "distance_est": 1.5820534229278564,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.8781559467315674,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 6.310066021003877,
+      "distance_est": 1.5883064270019531,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.8781219720840454,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 6.914894102003018,
+      "distance_est": 1.59257173538208,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.878328561782837,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 7.005448941003124,
+      "distance_est": 1.549271821975708,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.877662181854248,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 7.268945606003399,
+      "distance_est": 1.5647121667861938,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.877335786819458,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 7.440630125005555,
+      "distance_est": 1.579229712486267,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.8775861263275146,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 7.959757687000092,
+      "distance_est": 1.636595606803894,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.8766249418258667,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 8.04790529100137,
+      "distance_est": 1.5545754432678223,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.8770018815994263,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 8.133718340002815,
+      "distance_est": 1.5902708768844604,
+      "orientation_est": 2.7052602767944336,
+      "yaw_est": 1.876688838005066,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 8.477460280999367,
+      "distance_est": 1.5536282062530518,
+      "orientation_est": 2.716592311859131,
+      "yaw_est": 1.8769441843032837,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 8.563063011002669,
+      "distance_est": 1.568311095237732,
+      "orientation_est": 2.7962536811828613,
+      "yaw_est": 1.8770297765731812,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 8.649064946999715,
+      "distance_est": 1.5707086324691772,
+      "orientation_est": 2.86215877532959,
+      "yaw_est": 1.8765003681182861,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 8.735031335003441,
+      "distance_est": 1.6154673099517822,
+      "orientation_est": 2.80606746673584,
+      "yaw_est": 1.8769378662109375,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 8.906666850001784,
+      "distance_est": 1.5892404317855835,
+      "orientation_est": 2.7055063247680664,
+      "yaw_est": 1.8765677213668823,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 8.997578492002503,
+      "distance_est": 1.5775998830795288,
+      "orientation_est": 2.7167742252349854,
+      "yaw_est": 1.876936912536621,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 9.172312336006144,
+      "distance_est": 1.5780991315841675,
+      "orientation_est": 2.7052783966064453,
+      "yaw_est": 1.8764036893844604,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 9.26124104700284,
+      "distance_est": 1.6046355962753296,
+      "orientation_est": 2.7935431003570557,
+      "yaw_est": 1.876051664352417,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 9.346797780002817,
+      "distance_est": 1.5982972383499146,
+      "orientation_est": 2.708073377609253,
+      "yaw_est": 1.8765041828155518,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 9.4325872240006,
+      "distance_est": 1.6243034601211548,
+      "orientation_est": 2.7052981853485107,
+      "yaw_est": 1.8764971494674683,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 9.522572002999368,
+      "distance_est": 1.628743052482605,
+      "orientation_est": 2.705261468887329,
+      "yaw_est": 1.8762738704681396,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 9.60752024500107,
+      "distance_est": 1.6027064323425293,
+      "orientation_est": 2.7235686779022217,
+      "yaw_est": 1.8760054111480713,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 9.78202332300134,
+      "distance_est": 1.6296794414520264,
+      "orientation_est": 2.71349835395813,
+      "yaw_est": 1.8760401010513306,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 9.867234292003559,
+      "distance_est": 1.6325050592422485,
+      "orientation_est": 2.705371141433716,
+      "yaw_est": 1.8758165836334229,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    },
+    {
+      "t_seconds": 9.952815932003432,
+      "distance_est": 1.598852276802063,
+      "orientation_est": 2.70526385307312,
+      "yaw_est": 1.8761862516403198,
+      "error_state": 0,
+      "enabled_from_app": 1,
+      "channel": 0,
+      "joy_mode": 8
+    }
+  ]
+}

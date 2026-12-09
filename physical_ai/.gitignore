@@ -3,3 +3,6 @@ ros_ws/install/
 ros_ws/log/
 runtime/
 model_downloads/
+
+# Whisperなど、ローカルに配置する学習済みモデル
+/models/

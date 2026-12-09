@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-12-09T16:18:05.447988+09:00",
+  "test": "owner_call_speaker_smoke",
+  "transport": "webrtc_audiohub",
+  "text": "ここだよ。ゴーツーの音声テストです。",
+  "tts_engine": "espeak",
+  "wav_duration_seconds": 7.60344671201814,
+  "configured_aes_key_used": true,
+  "motion_commands_sent": false,
+  "audible_confirmation": "pending",
+  "api_calls": [],
+  "status": "failed",
+  "error_type": "NoSdpAnswerError",
+  "disconnected": true
+}

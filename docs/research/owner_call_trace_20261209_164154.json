@@ -1,0 +1,226 @@
+{
+  "test": "go2_owner_call_live_with_api_trace",
+  "started_at": "2026-12-09T16:41:54+09:00",
+  "transport": "webrtc_audiohub",
+  "text": "ここだよ。",
+  "audible_confirmation": "confirmed_by_user",
+  "application_source_modified": false,
+  "motion_commands_sent": false,
+  "events": [
+    {
+      "elapsed_s": 5.967,
+      "event": "play_start"
+    },
+    {
+      "elapsed_s": 5.967,
+      "event": "still_far",
+      "result": true,
+      "last_sample_age_s": 0.098,
+      "missing_ratio": 0.021,
+      "same_far_period": true
+    },
+    {
+      "elapsed_s": 5.967,
+      "event": "api_start",
+      "api_id": 1004
+    },
+    {
+      "elapsed_s": 5.971,
+      "event": "api_success",
+      "api_id": 1004,
+      "volume": 0
+    },
+    {
+      "elapsed_s": 5.971,
+      "event": "api_start",
+      "api_id": 1003
+    },
+    {
+      "elapsed_s": 5.975,
+      "event": "api_success",
+      "api_id": 1003,
+      "volume": 3
+    },
+    {
+      "elapsed_s": 5.975,
+      "event": "api_start",
+      "api_id": 1004
+    },
+    {
+      "elapsed_s": 5.987,
+      "event": "api_success",
+      "api_id": 1004,
+      "volume": 0
+    },
+    {
+      "elapsed_s": 6.09,
+      "event": "api_start",
+      "api_id": 1004
+    },
+    {
+      "elapsed_s": 6.095,
+      "event": "api_success",
+      "api_id": 1004,
+      "volume": 0
+    },
+    {
+      "elapsed_s": 6.196,
+      "event": "api_start",
+      "api_id": 1004
+    },
+    {
+      "elapsed_s": 6.2,
+      "event": "api_success",
+      "api_id": 1004,
+      "volume": 0
+    },
+    {
+      "elapsed_s": 6.3,
+      "event": "api_start",
+      "api_id": 1004
+    },
+    {
+      "elapsed_s": 6.305,
+      "event": "api_success",
+      "api_id": 1004,
+      "volume": 3
+    },
+    {
+      "elapsed_s": 6.305,
+      "event": "still_far",
+      "result": true,
+      "last_sample_age_s": 0.177,
+      "missing_ratio": 0.021,
+      "same_far_period": true
+    },
+    {
+      "elapsed_s": 6.305,
+      "event": "api_start",
+      "api_id": 4001
+    },
+    {
+      "elapsed_s": 6.404,
+      "event": "api_success",
+      "api_id": 4001
+    },
+    {
+      "elapsed_s": 6.404,
+      "event": "still_far",
+      "result": true,
+      "last_sample_age_s": 0.277,
+      "missing_ratio": 0.021,
+      "same_far_period": true
+    },
+    {
+      "elapsed_s": 6.405,
+      "event": "api_start",
+      "api_id": 4003
+    },
+    {
+      "elapsed_s": 6.506,
+      "event": "api_success",
+      "api_id": 4003
+    },
+    {
+      "elapsed_s": 6.507,
+      "event": "still_far",
+      "result": true,
+      "last_sample_age_s": 0.029,
+      "missing_ratio": 0.021,
+      "same_far_period": true
+    },
+    {
+      "elapsed_s": 6.507,
+      "event": "api_start",
+      "api_id": 4003
+    },
+    {
+      "elapsed_s": 6.611,
+      "event": "api_success",
+      "api_id": 4003
+    },
+    {
+      "elapsed_s": 6.611,
+      "event": "still_far",
+      "result": true,
+      "last_sample_age_s": 0.133,
+      "missing_ratio": 0.021,
+      "same_far_period": true
+    },
+    {
+      "elapsed_s": 6.611,
+      "event": "api_start",
+      "api_id": 4003
+    },
+    {
+      "elapsed_s": 6.713,
+      "event": "api_success",
+      "api_id": 4003
+    },
+    {
+      "elapsed_s": 9.351,
+      "event": "api_start",
+      "api_id": 4002
+    },
+    {
+      "elapsed_s": 9.433,
+      "event": "api_success",
+      "api_id": 4002
+    },
+    {
+      "elapsed_s": 9.433,
+      "event": "api_start",
+      "api_id": 1003
+    },
+    {
+      "elapsed_s": 9.436,
+      "event": "api_success",
+      "api_id": 1003,
+      "volume": 0
+    },
+    {
+      "elapsed_s": 9.437,
+      "event": "api_start",
+      "api_id": 1004
+    },
+    {
+      "elapsed_s": 9.461,
+      "event": "api_success",
+      "api_id": 1004,
+      "volume": 3
+    },
+    {
+      "elapsed_s": 9.561,
+      "event": "api_start",
+      "api_id": 1004
+    },
+    {
+      "elapsed_s": 9.565,
+      "event": "api_success",
+      "api_id": 1004,
+      "volume": 3
+    },
+    {
+      "elapsed_s": 9.666,
+      "event": "api_start",
+      "api_id": 1004
+    },
+    {
+      "elapsed_s": 9.671,
+      "event": "api_success",
+      "api_id": 1004,
+      "volume": 0
+    },
+    {
+      "elapsed_s": 9.671,
+      "event": "play_returned"
+    },
+    {
+      "elapsed_s": 25.002,
+      "event": "trace_timeout"
+    }
+  ],
+  "limitations": [
+    "The first integration run logged a notification, but the user heard no audio. Its cause remains undetermined."
+  ]
+}

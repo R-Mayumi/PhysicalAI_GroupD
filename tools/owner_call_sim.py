@@ -13,13 +13,13 @@ from unitree_sdk2py.core.channel import ChannelFactoryInitialize, ChannelPublish
 from unitree_sdk2py.idl.default import unitree_go_msg_dds__UwbState_
 from unitree_sdk2py.idl.unitree_go.msg.dds_ import SportModeState_, UwbState_
 
-from go2_owner_call import STALE_SECONDS, UWB_TOPIC, monitor
+from go2_owner_call import DEFAULT_HOLD_SECONDS, STALE_SECONDS, UWB_TOPIC, monitor
 from make_code.perception.src.tts import save_speech
 
 
 NEAR_M = 2.0
 FAR_M = 3.0
-HOLD_SECONDS = 3.0
+HOLD_SECONDS = DEFAULT_HOLD_SECONDS
 WALK_SPEED = 1.8
 SCALE = 51
 CENTER = pygame.Vector2(300, 370)
@@ -58,7 +58,7 @@ def draw(screen, fonts, origin, robot, owner, distance, alerts, playing):
     elif playing:
         state = f'{distance:.2f} m    Playing "Koko da yo"'
     elif distance >= FAR_M:
-        state = f'{distance:.2f} m    Far zone (hold 3 s to alert)'
+        state = f'{distance:.2f} m    Far zone (hold {HOLD_SECONDS:g} s to alert)'
     elif distance <= NEAR_M:
         state = f'{distance:.2f} m    Near zone (ready to alert again)'
     else:
