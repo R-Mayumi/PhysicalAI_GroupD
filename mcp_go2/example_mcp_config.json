@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "go2": {
+      "command": "/absolute/path/to/project/.venv-mcp/bin/python",
+      "args": ["/absolute/path/to/project/mcp_go2/server.py", "--project-root", "/absolute/path/to/project", "--mode", "mock"]
+    }
+  }
+}
