@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Go2本体の読み上げを単独で確認する。"""
+"""Go2本体の音声出力を単独で確認する（WebRTC / 既存SDKのDDS）。"""
 
 from pathlib import Path
 import sys

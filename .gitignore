@@ -1,3 +1,5 @@
 .env
 .venv/
 __pycache__/
+# ダウンロード済みWhisperモデルはPC上でのみ保持する。
+/physical_ai/models/faster-whisper-*/
