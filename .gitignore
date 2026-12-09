@@ -2,3 +2,7 @@
 .venv/
 __pycache__/
 physical_ai/models/faster-whisper-*/
+
+# Keep downloaded models and generated perception environments local.
+make_code/perception/data/
+make_code/perception/logs/
