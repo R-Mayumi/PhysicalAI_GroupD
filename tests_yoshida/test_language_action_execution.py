@@ -29,6 +29,8 @@ class Client:
     def StopMove(self): self.calls.append(('StopMove',)); return 0
     def StandUp(self): self.calls.append(('StandUp',)); return 0
     def StandDown(self): self.calls.append(('StandDown',)); return 0
+    def Sit(self): self.calls.append(('Sit',)); return 0
+    def Hello(self): self.calls.append(('Hello',)); return 0
 
 
 def robot(clock, moving=False, stale=False):
@@ -156,11 +158,11 @@ class RealTests(unittest.TestCase):
 
     def test_cli_mock_and_plan_without_sdk(self):
         for mode in ['plan', 'mock']:
-            result = subprocess.run([sys.executable, str(FILE), '--text', '前に進んでから右に曲がって', '--mode', mode], capture_output=True, text=True)
+            result = subprocess.run([sys.executable, str(FILE), '--text', '前に進んでから右に曲がって', '--mode', mode, '--engine', 'rule'], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             output = json.loads(result.stdout)
             self.assertFalse(output['real_robot_enabled'])
-            self.assertEqual(output['program_version'], '0.3.0')
+            self.assertEqual(output['program_version'], '0.5.0')
 
     def test_interrupt_stops_and_closes(self):
         from unittest.mock import Mock
@@ -179,14 +181,14 @@ class RealTests(unittest.TestCase):
 
     def test_cli_real_dispatch(self):
         with patch.object(app, 'execute_real', side_effect=lambda p, a: {**p, 'backend': 'unitree_sdk2', 'real_robot_enabled': True}) as run, patch.object(sys, 'stdout', new_callable=io.StringIO) as output:
-            self.assertEqual(app.main(['--text', '前に進んで', '--mode', 'real', '--net-if', 'eth0']), 0)
+            self.assertEqual(app.main(['--text', '前に進んで', '--mode', 'real', '--net-if', 'eth0', '--engine', 'rule']), 0)
             self.assertTrue(json.loads(output.getvalue())['real_robot_enabled'])
             self.assertEqual(run.call_args.args[1].net_if, 'eth0')
             self.assertEqual(run.call_args.args[1].allow_state_code, 100)
 
     def test_cli_check_dispatch(self):
         with patch.object(app, 'check_connection', return_value={'status': 'connected'}) as check, patch.object(sys, 'stdout', new_callable=io.StringIO) as output:
-            self.assertEqual(app.main(['--check', '--net-if', 'eth0']), 0)
+            self.assertEqual(app.main(['--check', '--net-if', 'eth0', '--engine', 'rule']), 0)
             self.assertEqual(json.loads(output.getvalue())['status'], 'connected')
             check.assert_called_once()
             self.assertEqual(check.call_args.args[0].allow_state_code, 100)
@@ -255,7 +257,7 @@ class StateCodeTests(unittest.TestCase):
                 self.assertEqual(app.main(['--check', '--allow-state-code', str(code)]), 0)
                 self.assertEqual(check.call_args.args[0].allow_state_code, code)
                 self.assertEqual(app.main(['--text', '立ち上がって', '--mode', 'real',
-                                           '--allow-state-code', str(code)]), 0)
+                                           '--allow-state-code', str(code), '--engine', 'rule']), 0)
                 self.assertEqual(execute.call_args.args[1].allow_state_code, code)
 
     def test_cli_cannot_allow_unknown_state_codes(self):
@@ -292,7 +294,7 @@ class StateCodeTests(unittest.TestCase):
                         self.assertEqual(bot.guard.allowed_state_codes, {0, 100})
                     finally:
                         bot.close()
-                for name in ('Move', 'BalanceStand', 'StandUp', 'StandDown', 'StopMove'):
+                for name in ('Move', 'BalanceStand', 'StandUp', 'StandDown', 'Sit', 'Hello', 'StopMove'):
                     getattr(client, name).assert_not_called()
 
 

@@ -1,5 +1,6 @@
 """音声入力の回帰検査。マイク・モデルのダウンロード・実機接続は不要。"""
 import io
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -54,7 +55,7 @@ class SpeechTests(unittest.TestCase):
                 patch.object(app, "record", return_value=self.audio) as record, \
                 patch.object(app, "execute_real") as execute, \
                 patch.object(sys, "stdout", new_callable=io.StringIO) as output:
-            result = app.main(["--voice", "--countdown", "0"])
+            result = app.main(["--voice", "--countdown", "0", "--engine", "rule"])
         self.assertEqual(result, 0)
         plan = json.loads(output.getvalue())
         self.assertEqual(plan["actions"][0]["action"], "forward")
@@ -74,7 +75,7 @@ class SpeechTests(unittest.TestCase):
                     patch.object(app, "microphone", return_value=3), \
                     patch.object(app, "record", return_value=self.audio), \
                     patch.object(app, "execute_real") as execute:
-                self.assertEqual(app.main(["--voice", "--countdown", "0", "--mode", "real"]), 2)
+                self.assertEqual(app.main(["--voice", "--countdown", "0", "--mode", "real", "--engine", "rule"]), 2)
                 execute.assert_not_called()
 
     def test_invalid_voice_options_fail_before_recording(self):
@@ -84,6 +85,7 @@ class SpeechTests(unittest.TestCase):
                 self.assertEqual(app.main(["--voice", *options]), 2)
                 load.assert_not_called()
 
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "録音周波数変換の検査にはscipyが必要")
     def test_stereo_opposite_phase_does_not_cancel_voice_and_resamples(self):
         samples = 0.2 * np.sin(2 * np.pi * 440 * np.arange(4800) / 48000)
         sd = Mock()
@@ -117,7 +119,7 @@ class SpeechTests(unittest.TestCase):
                     patch.object(app, "record") as record, \
                     patch.object(app, "execute_real") as execute, \
                     patch.object(sys, "stdout", new_callable=io.StringIO) as output:
-                self.assertEqual(app.main(["--audio-file", str(path)]), 0)
+                self.assertEqual(app.main(["--audio-file", str(path), "--engine", "rule"]), 0)
             self.assertEqual(json.loads(output.getvalue())["actions"][0]["action"], "forward")
             record.assert_not_called()
             execute.assert_not_called()
