@@ -8,7 +8,7 @@ Whisperで音声を日本語のテキストにし、OllamaでGo2への指示に�
 
 ## 小型リモコンとの距離で「ここだよ」と知らせる
 
-Go2とペアリングした小型の **Go2 Companion Remote Control** を利用者が携帯します。Go2の `rt/uwbstate` に届く `distance_est` を使い、既定では **3 m以上が1秒続いたときに、実行したPCのターミナルへ「ここだよ」と距離を一度表示**します。2 m以内に戻ると再通知できるようになります。受信が0.5秒を超えて途切れた場合や無効な距離を受信した場合は、離れていた時間の計測をリセットします。Go2との通信はDDSのUWB状態の購読だけです。
+Go2とペアリングした小型の **Go2 Companion Remote Control** を利用者が携帯します。Go2の `rt/uwbstate` に届く `distance_est` を使い、既定では **3 m以上が3秒続いたときに、Go2本体から「ここだよ」と一度再生**します。2 m以内に戻ると再通知できるようになります。受信が0.5秒を超えて途切れた場合や無効な距離を受信した場合は、離れていた時間の計測をリセットします。
 
 Go2と有線接続したPCで、プロジェクト直下から実行します。個人PCの再現環境では `.venv/bin/python` の代わりに `../envs/sdk2/bin/python` を使えます。NIC名は `ip -br -4 addr` で確認し、下の `enx...` を置き換えてください。
 
@@ -17,13 +17,48 @@ export GO2_NET_IF=enx...
 .venv/bin/python go2_owner_call.py --check
 ```
 
-最初に小型リモコンのペアリングを済ませ、Go2とリモコンを実測で約1 m、約3 m離して `distance_est` がメートル相当で変わるか確認してください。角度の生値 `orientation_est` と `yaw_est`、状態の `error_state` と `enabled_from_app` も表示します。班の過去の調査ではトピックが見つかり、測距値の受信は未確認でした。確認後、`Ctrl+C` で測距確認を終了し、次のコマンドで端末通知を試します。
+最初に小型リモコンのペアリングを済ませ、Go2とリモコンを実測で約1 m、約3 m離して `distance_est` がメートル相当で変わるか確認してください。角度の生値 `orientation_est` と `yaw_est`、状態の `error_state` と `enabled_from_app` も表示します。班の過去の調査ではトピックが見つかり、測距値の受信は未確認でした。`--dry-run` は同じ判定で通知を端末に表示します。
+
+Go2から再生する場合は、[下記の音声合成](#外部pcで文字列から音声を作る)を準備し、Machidaブランチと同じWebRTCドライバーを専用環境に入れます。PyAudioをソースからビルドするUbuntu環境では `portaudio19-dev` が必要です。
 
 ```bash
-.venv/bin/python go2_owner_call.py
+python3 -m venv make_code/perception/data/speaker_env
+make_code/perception/data/speaker_env/bin/python -m pip install -r make_code/perception/src/owner_call_requirements.txt
 ```
 
+本体のIPは `UNITREE_ROBOT_IP` または `--ip` で指定します。WebRTCに鍵が必要な機体では `UNITREE_GO2_AES_KEY` を `.env` または `make_code/perception/.env` に設定します。音声はPCで生成し、WebRTCのAudioHub拡声器経由で送ります。本体音量が0の場合だけ再生中に3へ上げ、終了時に戻します。
+
+```bash
+make_code/perception/data/speaker_env/bin/python go2_owner_call.py
+make_code/perception/data/speaker_env/bin/python go2_owner_call.py --speaker pc
+```
+
+`--speaker pc` では外部PCの既定の音声出力を使います。Linuxでは `pw-play`、`paplay`、`aplay` のいずれか、WSLではPowerShell連携でも再生できます。`--check` と `--dry-run` は音声出力の準備を省略します。
+
 `--far-m`、`--near-m`、`--hold-s` で距離と継続時間を調整できます。処理の終了は `Ctrl+C` です。
+
+### シミュレーションでキーボードから試す
+
+標準シミュレーターを構築済みのPCで、プロジェクト直下から実行します。
+
+```bash
+bash tools/run_owner_call_sim.sh
+```
+
+`Go2 owner-call keyboard test` ウィンドウを選び、矢印キーか `WASD` で青い飼い主を動かします。外側の3 m円を出て3秒待つと、PCから「ここだよ」と鳴ります。内側の2 m円に戻るか `R` でリセットすると再通知を試せます。`Esc` またはウィンドウを閉じるとMuJoCoも終了します。Go2の位置はMuJoCoのオドメーターから読み、飼い主との距離は同じ隔離環境内で模擬UWBとして送ります。
+
+### 外部PCで文字列から音声を作る
+
+`perceptin_machida` の音声合成処理に合わせ、Open JTalkを優先し、見つからない場合は既存のeSpeak NGを選びます。Ubuntuで初回だけ準備スクリプトを実行すると、パッケージのSHA-256を照合し、辞書・音声モデル・実行ファイルを `make_code/perception/data/open_jtalk/` に展開します。 [参照実装](https://github.com/R-Mayumi/PhysicalAI_GroupD/blob/0877f3f9c3b3b2057726c8656d4f9e885aff6ae2/make_code/perception/src/go2_speaker.py)
+
+```bash
+python3 make_code/perception/src/prepare_open_jtalk.py
+python3 -m make_code.perception.src.tts --text 'ここだよ。' --output /tmp/koko-dayo.wav
+```
+
+準備後のWAV生成は外部PC上でオフライン実行できます。Open JTalkでは短文（300文字以内）を渡してください。Pythonからは `make_code.perception.src.tts.save_speech(text, output)` を呼べます。`output` に `Path` を渡すとPCM WAVを保存し、音声の長さを秒で返します。
+
+生成音声の既定の増幅は +6 dBで、ピークが -1 dBFSを超えない範囲で適用します。CLIの `--gain-db` またはPythonの `gain_db` で調整できます。`0` を指定すると合成器の元の音量を使います。
 
 ## カメラ映像を取得・表示する
 

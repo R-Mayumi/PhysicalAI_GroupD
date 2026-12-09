@@ -28,6 +28,15 @@ if [[ "$source_dir" != "$target_dir" ]]; then
     for filename in go2_voice.py go2_owner_call.py requirements.txt dependencies.lock.json README.md setup.sh; do
         cp "$source_dir/$filename" "$target_dir/$filename"
     done
+    mkdir -p "$target_dir/make_code/perception/src"
+    cp "$source_dir/make_code/perception/.gitignore" "$target_dir/make_code/perception/"
+    for filename in tts.py espeak_synth.py prepare_open_jtalk.py owner_call_audio.py owner_call_requirements.txt; do
+        cp "$source_dir/make_code/perception/src/$filename" "$target_dir/make_code/perception/src/$filename"
+    done
+    mkdir -p "$target_dir/tools"
+    for filename in owner_call_sim.py run_owner_call_sim.sh; do
+        cp "$source_dir/tools/$filename" "$target_dir/tools/$filename"
+    done
 fi
 
 # 接続先の個別設定は既存の.envを上書きしません。
