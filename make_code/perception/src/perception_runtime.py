@@ -301,14 +301,16 @@ def main(mode: int, argv: list[str] | None = None) -> int:
         if not prompt:
             raise ValueError(f"{prompt_path.name} を空にできません。")
         env = speaker.read_env(args.env_file)
-        key = (env.get("OPENROUTER_API_KEY") or "").strip()
+        key = (os.environ.get("OPENROUTER_API_KEY", "").strip()
+               or (env.get("OPENROUTER_API_KEY") or "").strip())
         if not key:
-            raise ValueError(".env に OPENROUTER_API_KEY を設定してください。")
+            raise ValueError("環境変数または .env に OPENROUTER_API_KEY を設定してください。")
         robot_ip = os.environ.get("UNITREE_ROBOT_IP") or env.get("UNITREE_ROBOT_IP")
-        aes_key = os.environ.get("UNITREE_GO2_AES_KEY") or env.get("UNITREE_GO2_AES_KEY") or None
+        aes_key = speaker.webrtc_aes_key(env)
         if not robot_ip:
             raise ValueError("UNITREE_ROBOT_IP にGo2のIPv4アドレスを設定してください。")
         robot_ip = str(IPv4Address(robot_ip))
+        tts_engine = speaker.select_tts_engine("auto", speaker.DEFAULT_DICTIONARY, speaker.DEFAULT_VOICE)
 
         interface = args.net_if or os.environ.get("GO2_NET_IF") or env.get("GO2_NET_IF")
         read_frame = live_camera(interface)
@@ -325,18 +327,22 @@ def main(mode: int, argv: list[str] | None = None) -> int:
             return await asyncio.shield(in_flight)
 
         async def output(message):
-            await speaker.speak_text(message, robot_ip=robot_ip, aes_key=aes_key)
+            await speaker.speak_text(message, robot_ip=robot_ip, aes_key=aes_key,
+                                     tts_engine=tts_engine, volume=settings.speech_volume)
 
         if mode == 1:
             return asyncio.run(run_snapshot(profile, read_frame, infer, output))
 
         journal = Journal(HERE / "logs", mode)
         world = WorldState(HERE / "data" / "world_state.json")
-        stream = speaker.Go2AudioStream(robot_ip, aes_key) if settings.speech_connection == "persistent" else None
+        stream = None
+        if settings.speech_connection == "persistent":
+            stream = speaker.Go2AudioStream(robot_ip, aes_key, volume=settings.speech_volume)
 
         async def output_warning(message, expires_at):
             return await speaker.speak_text(message, robot_ip=robot_ip, aes_key=aes_key,
-                                            stream=stream, expires_at=expires_at)
+                                            stream=stream, expires_at=expires_at,
+                                            tts_engine=tts_engine, volume=settings.speech_volume)
 
         async def monitor():
             try:
@@ -354,8 +360,7 @@ def main(mode: int, argv: list[str] | None = None) -> int:
                         if in_flight is not None:
                             await asyncio.gather(in_flight, return_exceptions=True)
                         try:
-                            await speaker.speak_text(cost.announcement(), robot_ip=robot_ip, aes_key=aes_key,
-                                                     stream=stream)
+                            await output_warning(cost.announcement(), None)
                         except Exception as exc:
                             print(f"API使用料の読み上げに失敗しました。{exc}", file=sys.stderr)
                         else:

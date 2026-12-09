@@ -1,5 +1,6 @@
 model: google/gemini-3.1-flash-lite
 speech_connection: persistent
+speech_volume: 3  # 全モード共通。0〜10。null で本体の現在の音量を使用。
 announce_api_cost: true
 
 mode2:

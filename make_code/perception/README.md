@@ -5,7 +5,7 @@ Go2の前方RGB画像を外部PCで取得し、OpenRouterのVLMで周囲を認�
 | モード | 機能 | 現在の設定 |
 | --- | --- | --- |
 | Mode 1 | 周囲の様子を一度説明する | 最新画像1枚で単発推論 |
-| Mode 2 | 路面や通路をふさぐ物など、歩行環境の変化を監視する | 10枚・毎秒1枚取得・推論間隔8秒 |
+| Mode 2 | 路面や通路をふさぐ物など、歩行環境の変化を監視する | 10枚・毎秒1枚取得・推論間隔6秒 |
 | Mode 3 | 自転車や人の接近、通路への進入などを優先して監視する | 4枚・毎秒2枚取得・推論間隔2秒 |
 
 `config.yaml` に共通モデルと監視モードの設定、`prompts/` にモード別の観察・発話基準があります。推論間隔は目安で、前回の応答を待って次の推論を始めます。
@@ -60,7 +60,7 @@ make_code/perception/data/speaker_env/bin/python -B make_code/perception/go2_spe
 
 `eth0` はこのPCで確認した有線NICです。別PCでは接続先に合わせてください。DDSは既存のUnitree SDKからAudioHubの拡声器APIへ音声を送ります。Go2側に追加ソフトを入れず、音声ファイル登録APIも使用しません。このAPI定義は[WebRTCドライバのAudioHub実装](https://github.com/legion1581/unitree_webrtc_connect/blob/v2.3.0/unitree_webrtc_connect/webrtc_audiohub.py)を参考にし、実機でも応答を確認しています。
 
-`--volume 3` はテスト中だけ音量を3/10にします。元の音量を取得しておき、正常終了・送信失敗時に復元します。音量変更の反映には遅延があるため、取得値で反映を確認します。指定しなければ音量を変更しません。監視モードの音量も自動では変更しません。
+`--volume 3` はテスト中だけ音量を3/10にします。元の音量を取得しておき、正常終了・送信失敗時に復元します。音量変更の反映には遅延があるため、取得値で反映を確認します。指定しなければ音量を変更しません。
 
 音声ファイルを使う場合は `--text` の代わりに `--wav` を指定します。例えば、このPCの既存テスト音声は `/usr/share/sounds/alsa/Front_Center.wav` です。
 
@@ -113,6 +113,14 @@ make_code/perception/data/speaker_env/bin/python -B -m unittest discover \
 ```
 
 ## 監視と音声
+
+Mode 1〜3 は、Go2のカメラに接続できるNICとスピーカー用の設定に加え、環境変数または `.env` に `OPENROUTER_API_KEY` が必要です。スピーカー単独テストと同じPython環境で、リポジトリ直下から実行します。
+
+```bash
+make_code/perception/data/speaker_env/bin/python make_code/perception/mode1.py
+```
+
+監視する場合は `mode2.py` または `mode3.py` を指定し、Ctrl+Cで終了します。全モードの音量は `config.yaml` の `speech_volume` に0〜10の整数で指定します。同梱の設定値は `3` です。`null` または項目を省略すると、本体の現在の音量を使います。音量を変更した場合は音声接続を閉じるときに元の音量へ戻します。
 
 Mode 2・3は最新の観測時刻、環境要約、危険候補を `data/world_state.json` で共有します。重要イベントと通知履歴は `logs/` にJSONLで記録します。発話中も画像取得と推論を続け、同じ警告を短時間に繰り返さないようにします。待機中の警告は最大1件です。
 

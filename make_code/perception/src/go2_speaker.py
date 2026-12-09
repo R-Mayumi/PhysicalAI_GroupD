@@ -4,6 +4,7 @@
 import argparse
 import asyncio
 import base64
+from contextlib import suppress
 from datetime import datetime, timezone
 from ipaddress import IPv4Address
 import json
@@ -37,6 +38,11 @@ def read_env(path: Path | None = None) -> dict:
             values.update(dotenv_values(local, encoding="utf-8-sig", interpolate=False))
         return values
     return dotenv_values(path, encoding="utf-8-sig", interpolate=False)
+
+
+def webrtc_aes_key(env: dict) -> str | None:
+    return (os.environ.get("UNITREE_GO2_AES_KEY") or os.environ.get("UNITREE_AES_128_KEY")
+            or env.get("UNITREE_GO2_AES_KEY") or env.get("UNITREE_AES_128_KEY") or None)
 
 
 def open_jtalk_assets(dictionary: Path, voice: Path) -> tuple[str | None, Path, Path]:
@@ -232,10 +238,18 @@ class Go2AudioStream:
             await asyncio.sleep(0.1)
 
     async def play(self, wav_path: Path, expires_at: float | None = None) -> bool:
+        if expires_at is not None and time.monotonic() >= expires_at:
+            return False
         duration = wav_duration(wav_path)
         await self.start()
         if self.playback == "audiohub":
-            return await self._play_audiohub(wav_path, duration, expires_at)
+            try:
+                return await self._play_audiohub(wav_path, duration, expires_at)
+            except Exception:
+                # コマンド経路が切れても、PeerConnectionの状態がすぐには変わらないことがある。
+                with suppress(Exception):
+                    await self.close()
+                raise
         track, ready = self.track, self.ready
         assert track is not None and ready is not None
         deadline = self.warmup_deadline if expires_at is None else min(self.warmup_deadline, expires_at)
@@ -306,18 +320,21 @@ class Go2AudioStream:
 async def play_on_go2(wav_path: Path, *, robot_ip: str | None = None, aes_key: str | None = None,
                       transport: str = "webrtc", net_if: str | None = None,
                       volume: int | None = None, report: dict | None = None,
-                      webrtc_playback: str = "audiohub") -> None:
+                      webrtc_playback: str = "audiohub", expires_at: float | None = None) -> bool:
+    if expires_at is not None and time.monotonic() >= expires_at:
+        return False
     if transport == "dds":
         from .dds_speaker import play_wav
         result = await asyncio.to_thread(play_wav, wav_path, net_if=net_if, volume=volume)
         if report is not None:
             report.update(result)
-        return
+        return True
     if robot_ip is None:
         raise ValueError("WebRTC接続先のIPアドレスが必要です。")
     stream = Go2AudioStream(robot_ip, aes_key, volume=volume, playback=webrtc_playback)
     try:
-        await stream.play(wav_path)
+        if not await stream.play(wav_path, expires_at):
+            return False
         if stream.playback == "stream":
             await asyncio.sleep(1)  # 音声トラックの末尾が届く時間を確保する。
         if report is not None:
@@ -326,6 +343,7 @@ async def play_on_go2(wav_path: Path, *, robot_ip: str | None = None, aes_key: s
                           audible_confirmation="not_confirmed", volume_before=stream.original_volume,
                           volume_during=volume, duration_seconds=wav_duration(wav_path),
                           api_results=list(stream.api_results), file_upload_api_used=False)
+        return True
     finally:
         await stream.close()
         if report is not None and volume is not None:
@@ -338,6 +356,8 @@ async def speak_text(text: str, *, robot_ip: str | None = None, aes_key: str | N
                      tts_engine: str = "auto", transport: str = "webrtc",
                      net_if: str | None = None, volume: int | None = None,
                      report: dict | None = None, webrtc_playback: str = "audiohub") -> bool:
+    if expires_at is not None and time.monotonic() >= expires_at:
+        return False
     with TemporaryDirectory(prefix="go2-speaker-") as directory:
         wav = Path(directory) / "speech.wav"
         if report is not None:
@@ -352,9 +372,9 @@ async def speak_text(text: str, *, robot_ip: str | None = None, aes_key: str | N
             raise
         if stream is not None:
             return await stream.play(wav, expires_at)
-        await play_on_go2(wav, robot_ip=robot_ip, aes_key=aes_key, transport=transport,
-                          net_if=net_if, volume=volume, report=report, webrtc_playback=webrtc_playback)
-        return True
+        return await play_on_go2(wav, robot_ip=robot_ip, aes_key=aes_key, transport=transport,
+                                 net_if=net_if, volume=volume, report=report,
+                                 webrtc_playback=webrtc_playback, expires_at=expires_at)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -388,8 +408,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.transport == "webrtc" and not robot_ip:
             parser.error("実機に接続するには --ip または UNITREE_ROBOT_IP を指定してください。")
         robot_ip = str(IPv4Address(robot_ip)) if robot_ip else None
-        aes_key = (os.environ.get("UNITREE_GO2_AES_KEY") or os.environ.get("UNITREE_AES_128_KEY")
-                   or env.get("UNITREE_GO2_AES_KEY") or env.get("UNITREE_AES_128_KEY") or None)
+        aes_key = webrtc_aes_key(env)
         net_if = args.net_if or os.environ.get("GO2_NET_IF") or env.get("GO2_NET_IF")
         if args.transport == "dds" and not net_if:
             parser.error("DDSには--net-ifまたはGO2_NET_IFを指定してください。")

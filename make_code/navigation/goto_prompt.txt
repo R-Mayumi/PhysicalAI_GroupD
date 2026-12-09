@@ -1,0 +1,14 @@
+【map.json の読み方】
+planner に提供された map.json の内容を参照する。
+- region：移動先の名前と地図上の姿勢。x、y は位置、yaw は向き（ラジアン）。
+- object：観測対象の名前一覧。
+- object_connection：どの region からどの object を観測できるかを示す一覧。各要素の region が観測地点、object が観測対象。
+
+【MCP ツール goto の呼び出しルール】
+1. 移動には MCP ツール goto を使う。必須の文字列引数 region に、地図に登録された移動先の名前をそのまま渡す。
+2. 物体を観測しに行くときは、object_connection で対象の object に対応する region を選び、その名前を渡す。
+3. 移動先が未登録、または対象物の観測地点が未登録なら、goto を呼ばずに地図に情報がないことを伝える。
+4. goto の成功を確認してから次の行動に進む。観測が目的なら、到着後に観測結果を確認する。
+
+【例】
+椅子を観測する場合、object_connection で「位置A」を選び、ツール goto を引数 {"region": "位置A"} で呼び出す。

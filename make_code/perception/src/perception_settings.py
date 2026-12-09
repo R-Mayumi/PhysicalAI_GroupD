@@ -1,4 +1,4 @@
-"""共通のVLMモデルとモード別の画像・推論設定。"""
+"""共通のVLM・音声設定とモード別の画像・推論設定。"""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -31,6 +31,7 @@ class MonitoringSettings(StrictModel):
 class Settings(StrictModel):
     model: str = Field(default=DEFAULT_MODEL, min_length=1)
     speech_connection: Literal["persistent", "per_utterance"] = "persistent"
+    speech_volume: int | None = Field(default=None, ge=0, le=10)
     announce_api_cost: bool = True
     mode2: MonitoringSettings
     mode3: MonitoringSettings

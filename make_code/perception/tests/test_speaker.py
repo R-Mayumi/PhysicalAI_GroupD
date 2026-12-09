@@ -64,7 +64,8 @@ class SpeakerTests(unittest.TestCase):
         source = self.root / 'make_code/perception/src/go2_speaker.py'
         source.parent.mkdir(parents=True)
         (self.root / '.env').write_text('OPENROUTER_API_KEY=test-key\nGO2_NET_IF=root-nic\n')
-        (source.parents[1] / '.env').write_text('\ufeffGO2_NET_IF=local-nic\nUNITREE_GO2_AES_KEY="${literal}"\n')
+        (source.parents[1] / '.env').write_text('\ufeffGO2_NET_IF=local-nic\nUNITREE_GO2_AES_KEY="${literal}"\n',
+                                               encoding='utf-8')
         with patch.object(app, '__file__', str(source)):
             env = app.read_env()
         self.assertEqual(env['OPENROUTER_API_KEY'], 'test-key')
@@ -104,7 +105,9 @@ class SpeakerTests(unittest.TestCase):
         self.assertEqual(voice, self.root / 'custom-voice')
 
     def test_espeak_uses_separate_system_python_and_timeout(self):
-        with patch.object(app.subprocess, 'run', return_value=SimpleNamespace(returncode=0)) as run:
+        is_file = Path.is_file
+        with patch.object(Path, 'is_file', lambda path: path == Path('/usr/bin/python3') or is_file(path)), \
+                patch.object(app.subprocess, 'run', return_value=SimpleNamespace(returncode=0)) as run:
             app.synthesize_espeak('テストです。', self.wav)
         args = run.call_args.args[0]
         self.assertTrue(args[0].endswith('python3'))
@@ -191,10 +194,32 @@ class WebRTCTests(unittest.IsolatedAsyncioTestCase):
     async def test_audiohub_upload_failure_still_exits_mode(self):
         stream = app.Go2AudioStream('192.168.123.161')
         with patch.object(stream, 'start', new_callable=AsyncMock), \
+                patch.object(stream, 'close', new_callable=AsyncMock) as close, \
                 patch.object(stream, '_audiohub_request', side_effect=[None, RuntimeError('upload failed'), None]) as request:
             with self.assertRaisesRegex(RuntimeError, 'upload failed'):
                 await stream.play(self.create_wav())
         self.assertEqual(request.await_args_list[-1].args, (4002, {}))
+        close.assert_awaited_once()
+
+    async def test_per_utterance_warning_expiring_during_connection_is_not_sent(self):
+        stream = app.Go2AudioStream('192.168.123.161')
+        clock = SimpleNamespace(now=1.0)
+        clock.monotonic = lambda: clock.now
+
+        async def connect():
+            clock.now = 3.0
+
+        with patch.object(app, 'Go2AudioStream', return_value=stream), \
+                patch.object(app, 'time', clock), \
+                patch.object(app, 'synthesize_japanese'), \
+                patch.object(app, 'wav_duration', return_value=1.0), \
+                patch.object(Path, 'read_bytes', return_value=b'WAV'), \
+                patch.object(stream, 'start', side_effect=connect), \
+                patch.object(stream, 'close', new_callable=AsyncMock) as close, \
+                patch.object(stream, '_audiohub_request', new_callable=AsyncMock) as request:
+            self.assertFalse(await app.speak_text('warning', robot_ip=stream.ip, expires_at=2.0))
+        request.assert_not_awaited()
+        close.assert_awaited_once()
 
     async def test_audiohub_cancellation_exits_mode(self):
         stream = app.Go2AudioStream('192.168.123.161')
