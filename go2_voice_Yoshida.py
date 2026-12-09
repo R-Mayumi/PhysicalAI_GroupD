@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Go2 自然言語アクション共有版 v0.3.0。
+"""Go2 自然言語アクション共有版 v0.5.0。
 
-このファイル1つに、アクション台帳・数値設定・プロンプト・Schema・処理を収録。
+命令解釈・動作制御は本ファイル。実機の周囲診断は隣接go2_environment_Yoshida.py。
 Python 3.10以上。文字入力の計画・模擬実行は標準ライブラリのみ。
-音声入力は追加ライブラリと保存済みWhisper、AI解釈はローカルOllamaが必要。
+指示解釈は既定でローカルOllamaを使用。--engine ruleで限定ルールへ明示切替。
+音声入力は追加ライブラリと保存済みWhisperが必要。
 実機送信は --mode real を明示。Unitree SDK2とGo2接続が必要。実機未検証。
 """
 
@@ -28,12 +29,12 @@ import subprocess
 import shlex
 from contextlib import redirect_stdout
 
-VERSION = "0.3.0"
+VERSION = "0.5.0"
 SCHEMA_VERSION = "1.0"
 
 # ── 1. アクション台帳：名前・引数・受理状態 ──
-ACTION_CATALOG = {'registry_version': '0.3.0',
- 'note': '8動作の実機送信を実装。実機での動作確認は未実施。realは明示指定。',
+ACTION_CATALOG = {'registry_version': '0.5.0',
+ 'note': '10動作と周囲診断の計11アクション。周囲診断は読み取り専用。実機未検証。realは明示指定。',
  'actions': [{'action': 'stop',
               'label': '停止',
               'family': 'control',
@@ -92,9 +93,28 @@ ACTION_CATALOG = {'registry_version': '0.3.0',
               'label': '伏せる',
               'family': 'posture',
               'params': [],
-              'aliases': ['伏せて', '座って', '伏せる', '座る'],
+              'aliases': ['伏せて', '伏せる', '伏せ', 'ふせて', 'ふせ'],
               'example': '伏せて',
-              'sdk_mapping': 'StandDown（お座り専用動作ではない）',
+              'sdk_mapping': 'StandDown（伏せる。sitというIDは旧版互換のため維持）',
+              'status': 'mock_available',
+              'real_enabled': True},
+             {'action': 'sit_down',
+              'label': 'お座り',
+              'family': 'posture',
+              'params': [],
+              'aliases': ['お座り', 'お座りして', 'お座りしてね', 'おすわり', 'おすわりして',
+                          '座って', '座る', '座ってください'],
+              'example': 'お座り',
+              'sdk_mapping': 'Sit / API 1009',
+              'status': 'mock_available',
+              'real_enabled': True},
+             {'action': 'shake_hand',
+              'label': 'お手',
+              'family': 'gesture',
+              'params': [],
+              'aliases': ['お手', 'お手して', 'お手してね', 'おて', 'おてして', '握手して'],
+              'example': 'お手',
+              'sdk_mapping': 'Hello / API 1016（既定ジェスチャー。実機未検証）',
               'status': 'mock_available',
               'real_enabled': True},
              {'action': 'wait',
@@ -104,6 +124,16 @@ ACTION_CATALOG = {'registry_version': '0.3.0',
               'aliases': ['待って', '待機', '待機して'],
               'example': '2秒待って',
               'sdk_mapping': '停止保持を新規実装する必要あり',
+              'status': 'mock_available',
+              'real_enabled': True},
+             {'action': 'inspect_surroundings',
+              'label': '周囲環境の確認',
+              'family': 'perception',
+              'params': [],
+              'aliases': ['周り見て', '周りを見て', '周囲環境', '周囲環境を確認して',
+                          '周囲を確認して', '周囲を見て', '周りを確認して'],
+              'example': '周り見て',
+              'sdk_mapping': 'LiDAR・機体状態のDDS購読のみ。動作指令なし',
               'status': 'mock_available',
               'real_enabled': True},
              {'action': 'come',
@@ -255,10 +285,12 @@ NUMERIC_POLICY = {'policy_version': '0.1.0',
 
 # ── 3. Ollamaへ渡すプロンプト ──
 CLASSIFY_PROMPT = r"""あなたはGo2への日本語指示を構造化します。回答は与えられたJSON Schemaに一致するJSONだけです。
-受理できるactionはstop, forward, backward, left, right, stand, sit, waitです。
-前進=forward、後退=backward、左旋回=left、右旋回=right、停止=stop、立ち上がる=stand、伏せる・座る=sit、待機=wait。
+受理できるactionはstop, forward, backward, left, right, stand, sit, sit_down, shake_hand, wait, inspect_surroundingsです。
+前進=forward、後退=backward、左旋回=left、右旋回=right、停止=stop、立ち上がる=stand、伏せる=sit（旧版互換のID）、お座り・座って=sit_down、お手・握手=shake_hand、待機=wait。
 複数の動作は発話順の配列にし、最大5個にします。動作間の停止はPythonが行うのでstopを追加しません。
-stop, stand, sitのparamsは空のオブジェクトです。standとsitは単独で指定します。
+stop, stand, sit, sit_down, shake_hand, inspect_surroundingsのparamsは空のオブジェクトです。stand, sit, sit_down, shake_hand, inspect_surroundingsは単独で指定します。
+お手はshake_handのみ。standやsit_downを自動追加しません。おかわり・右手・左手・回数指定は未対応なのでactionsを空配列にします。
+「周り見て」「周囲環境」「周囲環境を確認して」はinspect_surroundingsです。移動や旋回を追加しません。カメラで物体名を判定する機能ではありません。
 forward/backwardのparamsはdistance_m,speed_mps,duration_sです。left/rightはangle_rad,angular_speed_rad_s,duration_sです。waitはduration_sだけです。
 明示されていない数値はnullです。デフォルトの補完や残り数値の計算、安全上限に合わせた書換えをしません。
 単位はm,m/s,秒,rad,rad/sへ変換します。1cm=0.01m、度は角度×pi/180でradへ変換します。
@@ -584,10 +616,12 @@ def validate_plan(document):
                            "requested_params": dict(params), "value_sources": origins})
 
     names = [item["action"] for item in normalized]
+    if "inspect_surroundings" in names and names != ["inspect_surroundings"]:
+        raise CommandError("周囲確認は単独で指定してください。移動と混ぜず、静止中に診断します。")
     if "stop" in names and names != ["stop"]:
         raise CommandError("stopは単独で指定してください。混在した計画は実行しません。")
-    if len(names) > 1 and any(name in ("stand", "sit") for name in names):
-        raise CommandError("姿勢変更と他の動作の連続実行は、この版では未対応です。")
+    if len(names) > 1 and any(name in ("stand", "sit", "sit_down", "shake_hand") for name in names):
+        raise CommandError("姿勢変更・お手と他の動作の連続実行は、この版では未対応です。")
     totals = {"distance_m": total_distance, "angle_rad": total_angle,
               "duration_s": total_seconds}
     for field, maximum in policy["plan_limits"].items():
@@ -672,16 +706,22 @@ def parse_rule(text):
     return envelope(actions)
 
 
-def parse_ollama(text, model="qwen2.5:3b"):
+def parse_ollama(text, model="qwen2.5:3b", timeout=120.0):
     """ローカルOllamaから候補JSONを得る。許可はvalidate_planで別途判定。"""
     text = normalize_text(text)
     stopped = precheck_text(text)
     if stopped is not None:
         return stopped
+    if not math.isfinite(timeout) or not 0 < timeout <= 600:
+        raise CommandError("Ollamaの待ち時間は0より大きく600秒以下にしてください。")
+    if not isinstance(model, str) or not model.strip():
+        raise CommandError("--modelにOllamaの保存済みモデル名を指定してください。")
+    schema = command_schema()
     payload = {"model": model, "stream": False,
-               "messages": [{"role": "system", "content": CLASSIFY_PROMPT},
+               "messages": [{"role": "system", "content": CLASSIFY_PROMPT +
+                              "\nJSON Schema:\n" + json.dumps(schema, ensure_ascii=False)},
                             {"role": "user", "content": text}],
-               "format": command_schema(),
+               "format": schema,
                "options": {"temperature": 0, "num_predict": 768}, "keep_alive": "2h"}
     request = urllib.request.Request(
         "http://127.0.0.1:11434/api/chat",
@@ -691,22 +731,40 @@ def parse_ollama(text, model="qwen2.5:3b"):
     # 環境のHTTPプロキシへ指示を送らず、固定のローカル接続だけを使う。
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
-        with opener.open(request, timeout=20.0) as response:
+        with opener.open(request, timeout=timeout) as response:
             raw = response.read(1_000_001)
         if len(raw) > 1_000_000:
             raise CommandError("Ollamaの回答が長すぎます。")
         answer = strict_json(raw.decode("utf-8"))
         if not isinstance(answer, dict) or answer.get("done") is not True:
             raise CommandError("Ollamaの回答が完了していません。")
+        if answer.get("error"):
+            raise CommandError(f"Ollamaがエラーを返しました：{answer['error']}")
+        if answer.get("done_reason") == "length":
+            raise CommandError("Ollamaの回答が生成上限に達しました。動作は実行しません。")
         message = answer.get("message")
         if not isinstance(message, dict):
             raise CommandError("Ollamaのmessage項目が不正です。")
         content = message.get("content")
-        if not isinstance(content, str):
-            raise CommandError("Ollamaの回答形式が不正です。")
+        if not isinstance(content, str) or not content.strip():
+            raise CommandError("Ollamaの回答が空、または形式が不正です。")
         return strict_json(content)
+    except urllib.error.HTTPError as exc:
+        try:
+            detail = exc.read(4096).decode("utf-8", errors="replace")
+        except OSError:
+            detail = str(exc)
+        raise CommandError(
+            f"OllamaがHTTP {exc.code}を返しました：{detail}。"
+            "ollama listで保存モデルを確認し、--modelに同じ名前を指定してください。"
+        ) from exc
     except (urllib.error.URLError, TimeoutError, UnicodeError) as exc:
-        raise CommandError(f"ローカルOllamaへ問い合わせできません：{exc}") from exc
+        raise CommandError(
+            f"ローカルOllamaへ問い合わせできません：{exc}。"
+            "同じPCでOllamaアプリまたはollama serveを起動してください。"
+            "応答待ちが長い場合は--ollama-timeoutで待ち時間を調整できます。"
+            "ruleへの自動切替は行いません。"
+        ) from exc
 
 
 def simulate(plan):
@@ -715,6 +773,11 @@ def simulate(plan):
     rechecked = validate_plan(envelope([
         {"action": action["action"], "params": action["params"]} for action in plan["actions"]
     ]))
+    if rechecked["actions"][0]["action"] == "inspect_surroundings":
+        return {**plan, "status": "simulated", "motion_commands_sent": False,
+                "environment": {"simulated": True, "geometry_status": "not_observed",
+                                "directions": {}, "motion_authorized": False},
+                "note": "模擬確認です。センサーは接続せず、周囲の障害物・通行可否は不明です。"}
     events = []
     for index, action in enumerate(rechecked["actions"], start=1):
         name = action["action"]
@@ -741,10 +804,11 @@ LINEAR_SPEED = 0.15               # 前進・後退の速度：秒速15cm
 LINEAR_SECONDS = 1.0              # 通常の1回の直進：1秒、指令上15cm
 ANGULAR_SPEED = 0.20              # 左右の旋回速度：毎秒0.2ラジアン
 TURN_SECONDS = 0.5               # 旋回は0.5秒
+GESTURE_OBSERVATION_SECONDS = 5.0  # 固定の監視時間。動作完了時間の保証ではない
 STATE_MAX_AGE = 0.5              # 0.5秒間状態を受信しなければ停止
 SEND_INTERVAL = 0.05             # 速度指令を約20回/秒送る
-INTENTS = ("forward", "backward", "left", "right", "stop", "stand", "sit")
-LABELS = dict(zip(INTENTS, ("前進", "後退", "左旋回", "右旋回", "停止", "立ち上がる", "伏せる")))
+INTENTS = ("forward", "backward", "left", "right", "stop", "stand", "sit", "sit_down", "shake_hand")
+LABELS = dict(zip(INTENTS, ("前進", "後退", "左旋回", "右旋回", "停止", "立ち上がる", "伏せる", "お座り", "お手")))
 
 
 class SafetyError(RuntimeError):
@@ -911,7 +975,7 @@ class Robot:
     def request(self, method, *values):
         # 監視側の停止とMove送信を直列化。停止判定後のMove再送を防ぐ。
         with self.io_lock:
-            if method.__name__ in ("Move", "BalanceStand", "StandUp", "StandDown"):
+            if method.__name__ in ("Move", "BalanceStand", "StandUp", "StandDown", "Sit", "Hello"):
                 self.guard.check(self.state(), time.monotonic())
             code = method(*values)
             if code != 0:
@@ -968,7 +1032,21 @@ class Robot:
             return
         self.guard.check(self.state(), time.monotonic())
         try:
-            if name in ("stand", "sit"):
+            if name in ("sit_down", "shake_hand"):
+                # AIが任意のSDKメソッドを指定することはできない。
+                method_name = {"sit_down": "Sit", "shake_hand": "Hello"}[name]
+                method = getattr(self.client, method_name, None)
+                if not callable(method):
+                    raise CommandError(f"このSDKには{method_name}()がありません。SDKの版を確認してください。")
+                self.stop()
+                self.confirm_stopped()
+                self.request(method)
+                # API受理と姿勢完成は区別する。応答直後にStopMoveを送らず監視する。
+                deadline = time.monotonic() + GESTURE_OBSERVATION_SECONDS
+                while time.monotonic() < deadline:
+                    self.guard.check(self.state(), time.monotonic())
+                    time.sleep(min(SEND_INTERVAL, max(0.0, deadline-time.monotonic())))
+            elif name in ("stand", "sit"):
                 self.request(self.client.StandUp if name == "stand" else self.client.StandDown)
                 if name == "stand":
                     time.sleep(1.0)
@@ -1021,6 +1099,25 @@ def prepare_sdk(explicit=None):
         sys.path.insert(0, str(sdk))
 
 
+def inspect_environment(plan, args):
+    """読み取り専用の実機診断。Robot/SportClientを生成せず、停止要求も送らない。"""
+    if args.lidar_calibration is None:
+        raise CommandError("周囲確認には--lidar-calibrationで実機に合わせた設定JSONを指定してください。")
+    if not math.isfinite(args.lidar_seconds) or not 1 <= args.lidar_seconds <= 10:
+        raise CommandError("--lidar-secondsは1〜10秒で指定してください。")
+    from go2_environment_Yoshida import Calibration, run_check, summarize
+    calibration = Calibration.load(args.lidar_calibration)
+    prepare_sdk(args.sdk_path)
+    interface = network_interface(args.net_if if args.net_if is not None else configured_network_interface())
+    report = run_check(interface, args.lidar_seconds, calibration)
+    if report.get("geometry_status") != "computed":
+        raise CommandError(summarize(report))
+    return {**plan, "status": "environment_observed", "backend": "unitree_dds_read_only",
+            "real_robot_enabled": True, "motion_commands_sent": False,
+            "environment": report, "summary": summarize(report),
+            "note": "実機センサーの静止診断。物体の種類判定・迂回計画・動作送信・音声読み上げは行いません。"}
+
+
 def execute_real(plan, args):
     # 呼出し元を信頼せず全件を再検査。SDKへの接続より前に完了させる。
     checked = validate_plan(envelope([
@@ -1028,6 +1125,8 @@ def execute_real(plan, args):
     ]))
     if any(not registry()[a["action"]]["real_enabled"] for a in checked["actions"]):
         raise CommandError("実機送信に対応していない動作です。")
+    if checked["actions"][0]["action"] == "inspect_surroundings":
+        return inspect_environment(plan, args)
     robot = None
     events = []
     try:
@@ -1037,16 +1136,21 @@ def execute_real(plan, args):
         for index, action in enumerate(checked["actions"], 1):
             robot.execute_action(action)
             events.append({"index": index, "action": action["action"],
-                           "event": "sdk_action_completed_low_velocity_observed"})
+                           "event": ("sdk_gesture_accepted_low_velocity_observed"
+                                     if action["action"] in ("sit_down", "shake_hand")
+                                     else "sdk_action_completed_low_velocity_observed")})
     finally:
         if robot is not None:
             try:
                 robot.stop()
             finally:
                 robot.close()
-    return {**plan, "status": "sdk_commands_completed", "backend": "unitree_sdk2",
-            "real_robot_enabled": True, "events": events,
-            "note": "SDK応答と低速度の継続を確認。目標距離・角度への到達は保証しません。"}
+    gesture = checked["actions"][0]["action"] in ("sit_down", "shake_hand")
+    return {**plan, "status": "sdk_gesture_request_accepted" if gesture else "sdk_commands_completed",
+            "backend": "unitree_sdk2", "real_robot_enabled": True, "events": events,
+            "gesture_completion_verified": False if gesture else None,
+            "note": ("SDK受理・固定5秒の監視・低速度を確認。お手／お座りの姿勢完成は確認していません。"
+                     if gesture else "SDK応答と低速度の継続を確認。目標距離・角度への到達は保証しません。")}
 
 
 def check_connection(args):
@@ -1060,16 +1164,19 @@ def check_connection(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="自然言語→計画検査→模擬／Go2実機送信。既定は計画のみ。")
+    parser = argparse.ArgumentParser(description="自然言語→Ollama→計画検査→模擬／Go2実機送信。既定は計画のみ。")
     parser.add_argument("--version", action="version", version=VERSION)
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--text", help="日本語の指示")
     source.add_argument("--input-json", type=Path, help="候補命令のJSONファイル")
     source.add_argument("--voice", action="store_true", help="保存済みWhisperで1回録音・文字起こし")
     source.add_argument("--audio-file", type=Path, help="保存済みの音声ファイルを文字起こし")
-    parser.add_argument("--engine", choices=("rule", "ollama"), default="rule")
+    parser.add_argument("--engine", choices=("rule", "ollama"), default="ollama",
+                        help="指示解釈。既定はollama。ruleはAIを使わない限定ルール")
     parser.add_argument("--mode", choices=("plan", "mock", "real"), default="plan")
     parser.add_argument("--model", default="qwen2.5:3b")
+    parser.add_argument("--ollama-timeout", type=float, default=120.0,
+                        help="Ollamaの応答待ち秒数（0より大きく600以下、既定120）")
     parser.add_argument("--whisper-model", default="auto", help="音声認識モデル名または保存先。autoは保存済みsmallを優先し、なければbase")
     parser.add_argument("--beam-size", type=int, default=5, help="音声認識で調べる候補数（1〜10、既定5）")
     parser.add_argument("--list-devices", action="store_true", help="入力マイクの番号と名前を表示")
@@ -1079,11 +1186,14 @@ def main(argv=None):
     parser.add_argument("--countdown", type=int, default=3)
     parser.add_argument("--device", help="マイクの番号または名前")
     parser.add_argument("--net-if", help="Go2接続用の網カード名")
+    parser.add_argument("--lidar-calibration", type=Path, help="周囲確認用のLiDAR取付・床面設定JSON（realでは必須）")
+    parser.add_argument("--lidar-seconds", type=float, default=3.0, help="周囲診断の観測時間。1〜10秒、既定3秒")
     parser.add_argument("--sdk-path", help="既存SDKのunitree_sdk2pyフォルダの親")
     parser.add_argument("--allow-state-code", type=int, choices=(0, 100), default=100,
                         help="100は状態コード0・100を許可（既定）。0は0のみ許可。SDKのAPI応答判定は変更しない")
     parser.add_argument("--check", action="store_true", help="接続と状態受信のみ。動作指令は送信しない")
     args = parser.parse_args(argv)
+    inspection_requested = False
     try:
         if args.check:
             with redirect_stdout(sys.stderr):
@@ -1119,15 +1229,31 @@ def main(argv=None):
                 print("文字起こし：" + args.text, file=sys.stderr)
             if args.input_json is not None:
                 document = strict_json(args.input_json.read_text(encoding="utf-8"))
+                engine_used = "json"
             elif args.text is not None:
-                document = parse_rule(args.text) if args.engine == "rule" else parse_ollama(args.text, args.model)
+                # 停止はAIの起動・推論を待たずに処理する。実際に使った経路を記録する。
+                stopped = precheck_text(args.text)
+                if stopped is not None:
+                    engine_used = "stop_override"
+                    document = stopped
+                    print("停止指示：Ollamaを待たずに停止へ変換します。", file=sys.stderr)
+                elif args.engine == "rule":
+                    engine_used = "rule"
+                    print("指示解釈：rule（Ollamaは使用しません）", file=sys.stderr)
+                    document = parse_rule(args.text)
+                else:
+                    engine_used = "ollama"
+                    print(f"指示解釈：Ollama / {args.model}（応答待ち上限{args.ollama_timeout:g}秒）", file=sys.stderr, flush=True)
+                    document = parse_ollama(args.text, args.model, timeout=args.ollama_timeout)
+                    print("Ollamaの回答を受信しました。Pythonで命令・数値を検査します。", file=sys.stderr)
             else:
                 raise CommandError("--text、--input-json、--voice、--audio-file、--list-actionsのいずれかを指定してください。")
             result = validate_plan(document)
+            inspection_requested = result["actions"][0]["action"] == "inspect_surroundings"
             result["goal"] = common_goal(result)
             result["provenance"] = {
-                "engine": "json" if args.input_json else args.engine,
-                "model_requested": args.model if args.engine == "ollama" and not args.input_json else None,
+                "engine": engine_used,
+                "model_requested": args.model if engine_used == "ollama" else None,
                 "prompt_sha256": hashlib.sha256(CLASSIFY_PROMPT.encode("utf-8")).hexdigest(),
             }
             if args.mode == "mock":
@@ -1135,15 +1261,15 @@ def main(argv=None):
             elif args.mode == "real":
                 with redirect_stdout(sys.stderr):
                     result = execute_real(result, args)
-                result["goal"]["backend"] = "unitree_sdk2"
-                result["goal"]["status"] = "sdk_commands_completed"
+                result["goal"]["backend"] = result["backend"]
+                result["goal"]["status"] = result["status"]
         print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
         return 0
-    except (CommandError, OSError, RuntimeError, ValueError) as exc:
+    except (CommandError, OSError, RuntimeError, ValueError, ImportError) as exc:
         print(json.dumps({"status": "rejected", "error": str(exc),
                           "real_robot_enabled": args.mode == "real",
-                          "motion_may_have_occurred": args.mode == "real",
-                          "note": "実機モードで失敗した場合、停止到達は保証できません。状態を確認してください。" if args.mode == "real" else "送信なし"}, ensure_ascii=False), file=sys.stderr)
+                          "motion_may_have_occurred": args.mode == "real" and not inspection_requested,
+                          "note": "実機モードで失敗した場合、停止到達は保証できません。状態を確認してください。" if args.mode == "real" and not inspection_requested else "動作指令の送信なし"}, ensure_ascii=False), file=sys.stderr)
         return 2
 
 # ── 7. 実行入口 ──
