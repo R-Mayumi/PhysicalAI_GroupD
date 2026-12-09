@@ -3,3 +3,6 @@ ros_ws/install/
 ros_ws/log/
 runtime/
 model_downloads/
+
+# 音声認識モデルは各PCに保存し、Gitでは配布しない。
+/models/faster-whisper-*/
