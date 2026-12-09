@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-09",
+  "branch": "feature/go2-owner-call",
+  "git_commit": "c7b9acd8b327d208e30b4bdb460376649f9cbb7c",
+  "python": "3.10.13",
+  "unitree_sdk2py": "1.0.1",
+  "cyclonedds": "0.10.2",
+  "robot_identification": null,
+  "remote_identification": null,
+  "firmware_version": null,
+  "nic": "eth0",
+  "pc_ipv4": "192.168.123.222/24",
+  "reference_distances": "Approximate distances confirmed by user; independently measured values are unavailable.",
+  "method": "Reuse go2_owner_call.connect_uwb; record SDK callback arrival times for 10 seconds per placement, after first reception. No speech or robot motion API used.",
+  "stage": "1: UWB reception and distance changes",
+  "assessment": "partial: reception, error_state=0, increasing/decreasing estimates and near/far threshold coverage confirmed; reception stability not passed",
+  "notification_trial_performed": false,
+  "audio_played": false,
+  "motion_commands_sent": false,
+  "application_source_modified": false,
+  "stages": {
+    "1m": {
+      "stage": "distance_check_1m",
+      "measured_distance_m": 1.0,
+      "duration_seconds": 10.01,
+      "samples": 47,
+      "valid_samples": 47,
+      "error_state_counts": {
+        "0": 47
+      },
+      "enabled_from_app_counts": {
+        "1": 47
+      },
+      "distance_min_m": 1.1866408586502075,
+      "distance_max_m": 1.914884090423584,
+      "distance_mean_m": 1.5468026424976105,
+      "distance_median_m": 1.5740294456481934,
+      "samples_per_second": 4.7,
+      "gaps_over_0_5_seconds": 3,
+      "max_gap_seconds": 0.9566,
+      "first_sample_delay_seconds": 0.0897,
+      "last_sample_age_seconds": 0.0642,
+      "valid_samples_at_or_below_2m": 47,
+      "motion_commands_sent": false,
+      "audio_played": false
+    },
+    "3m": {
+      "stage": "distance_check_3m",
+      "measured_distance_m": 3.0,
+      "duration_seconds": 10.011,
+      "samples": 51,
+      "valid_samples": 51,
+      "error_state_counts": {
+        "0": 51
+      },
+      "enabled_from_app_counts": {
+        "1": 51
+      },
+      "distance_min_m": 3.0703370571136475,
+      "distance_max_m": 3.171931266784668,
+      "distance_mean_m": 3.1081471630171236,
+      "distance_median_m": 3.105085611343384,
+      "samples_per_second": 5.09,
+      "gaps_over_0_5_seconds": 3,
+      "max_gap_seconds": 0.6099,
+      "first_sample_delay_seconds": 0.2644,
+      "last_sample_age_seconds": 0.0041,
+      "valid_samples_at_or_below_2m": 0,
+      "valid_samples_at_or_above_3m": 51,
+      "longest_continuous_valid_far_seconds": 4.5252,
+      "motion_commands_sent": false,
+      "audio_played": false
+    },
+    "4m": {
+      "stage": "distance_check_4m",
+      "measured_distance_m": 4.0,
+      "duration_seconds": 10.01,
+      "samples": 43,
+      "valid_samples": 43,
+      "error_state_counts": {
+        "0": 43
+      },
+      "enabled_from_app_counts": {
+        "1": 43
+      },
+      "distance_min_m": 5.344324111938477,
+      "distance_max_m": 5.703228950500488,
+      "distance_mean_m": 5.5482373348502225,
+      "distance_median_m": 5.6135945320129395,
+      "samples_per_second": 4.3,
+      "gaps_over_0_5_seconds": 5,
+      "max_gap_seconds": 0.6889,
+      "first_sample_delay_seconds": 0.3488,
+      "last_sample_age_seconds": 0.1434,
+      "valid_samples_at_or_below_2m": 0,
+      "valid_samples_at_or_above_3m": 43,
+      "longest_continuous_valid_far_seconds": 1.9874,
+      "motion_commands_sent": false,
+      "audio_played": false
+    },
+    "1m_return": {
+      "stage": "distance_check_1m_return",
+      "measured_distance_m": 1.0,
+      "duration_seconds": 10.01,
+      "samples": 55,
+      "valid_samples": 55,
+      "error_state_counts": {
+        "0": 55
+      },
+      "enabled_from_app_counts": {
+        "1": 55
+      },
+      "distance_min_m": 1.549271821975708,
+      "distance_max_m": 1.6515706777572632,
+      "distance_mean_m": 1.600780718976801,
+      "distance_median_m": 1.597495436668396,
+      "samples_per_second": 5.49,
+      "gaps_over_0_5_seconds": 3,
+      "max_gap_seconds": 0.9471,
+      "first_sample_delay_seconds": 0.0856,
+      "last_sample_age_seconds": 0.0577,
+      "valid_samples_at_or_below_2m": 55,
+      "valid_samples_at_or_above_3m": 0,
+      "longest_continuous_valid_far_seconds": 0.0,
+      "motion_commands_sent": false,
+      "audio_played": false
+    }
+  },
+  "dds_comparison": {
+    "rt/uwbstate": {
+      "samples": 42,
+      "samples_per_second": 4.2,
+      "max_gap_seconds": 0.7003,
+      "gaps_over_0_5_seconds": 4,
+      "long_gaps": [
+        {
+          "start_seconds": 1.2090307729959022,
+          "end_seconds": 1.8167537769986666,
+          "duration_seconds": 0.6077230040027644
+        },
+        {
+          "start_seconds": 2.1616500279997126,
+          "end_seconds": 2.6873235079983715,
+          "duration_seconds": 0.5256734799986589
+        },
+        {
+          "start_seconds": 8.238186900998699,
+          "end_seconds": 8.846284636994824,
+          "duration_seconds": 0.6080977359961253
+        },
+        {
+          "start_seconds": 9.281505437000305,
+          "end_seconds": 9.981787530996371,
+          "duration_seconds": 0.7002820939960657
+        }
+      ],
+      "error_counts": {
+        "0": 42
+      },
+      "first_sample_delay_seconds": 0.2591,
+      "last_sample_age_seconds": 0.0283
+    },
+    "rt/lf/sportmodestate": {
+      "samples": 200,
+      "samples_per_second": 19.98,
+      "max_gap_seconds": 0.0609,
+      "gaps_over_0_5_seconds": 0,
+      "long_gaps": [],
+      "error_counts": {
+        "2010": 200
+      },
+      "first_sample_delay_seconds": 0.0386,
+      "last_sample_age_seconds": 0.0211
+    }
+  },
+  "limitations": [
+    "Each placement was observed for only 10 seconds; no continuous transition trial or long-term reliability validation.",
+    "4 m placement produced 5.34–5.70 m estimates; absolute ranging accuracy is unresolved.",
+    "UWB gaps >0.5 s were observed at all placements; 4 m data never met the existing continuous far condition for 3 seconds.",
+    "The simultaneous DDS comparison shows UWB gaps while LF sport-state reception remained continuous; it does not establish the root cause.",
+    "LF sport-state error_code=2010 was received during the comparison; its meaning was not verified. It is distinct from UWB error_state=0."
+  ]
+}

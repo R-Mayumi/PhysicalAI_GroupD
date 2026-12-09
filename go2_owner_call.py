@@ -3,6 +3,7 @@
 
 import argparse
 import asyncio
+from collections import deque
 import math
 import os
 from pathlib import Path
@@ -13,6 +14,8 @@ import time
 
 UWB_TOPIC = "rt/uwbstate"
 STALE_SECONDS = 0.5
+DEFAULT_HOLD_SECONDS = 5.0
+MAX_MISSING_RATIO = 0.5
 
 
 class Separation:
@@ -23,25 +26,51 @@ class Separation:
         self.last_sample = None
         self.far_since = None
         self.announced = False
+        self.far_intervals = deque()
 
     def observe(self, now, distance_m, error_state):
-        if self.last_sample is None or now - self.last_sample > STALE_SECONDS:
-            self.far_since = None
         self.last_sample = now
 
         if error_state != 0 or not math.isfinite(distance_m) or distance_m <= 0:
             self.far_since = None
+            self.far_intervals.clear()
         elif distance_m < self.far_m:
             self.far_since = None
+            self.far_intervals.clear()
             if distance_m <= self.near_m:
                 self.announced = False
-        elif self.far_since is None:
-            self.far_since = now
+        else:
+            if self.far_since is None:
+                self.far_since = now
+            self._prune(now)
+            # 有効な範囲外データは受信から0.5秒間をカバーする。重複分は二重計上しない。
+            if self.far_intervals and self.far_intervals[-1][1] >= now:
+                self.far_intervals[-1][1] = now + STALE_SECONDS
+            else:
+                self.far_intervals.append([now, now + STALE_SECONDS])
+
+    def _prune(self, now):
+        while self.far_intervals and self.far_intervals[0][1] <= now - self.hold_s:
+            self.far_intervals.popleft()
+
+    def missing_ratio(self, now):
+        """直近の判定窓で、有効な範囲外データがカバーしない時間の割合。"""
+        self._prune(now)
+        if self.hold_s == 0:
+            return 0.0
+        start = now - self.hold_s
+        received = sum(max(0.0, min(end, now) - max(begin, start))
+                       for begin, end in self.far_intervals)
+        return max(0.0, min(1.0, 1.0 - received / self.hold_s))
+
+    def is_far(self, now):
+        return (self.far_since is not None
+                and now - self.far_since >= self.hold_s
+                and now - self.last_sample <= STALE_SECONDS
+                and self.missing_ratio(now) <= MAX_MISSING_RATIO)
 
     def take_alert(self, now):
-        if (self.announced or self.far_since is None
-                or now - self.last_sample > STALE_SECONDS
-                or self.last_sample - self.far_since < self.hold_s):
+        if self.announced or not self.is_far(now):
             return False
         self.announced = True
         return True
@@ -79,7 +108,7 @@ async def monitor(subscriber, args, play=None, *, report=None):
         def still_far():
             with lock:
                 return (separation.far_since == far_since
-                        and time.monotonic() - separation.last_sample <= STALE_SECONDS)
+                        and separation.is_far(time.monotonic()))
 
         try:
             await play(still_far)
@@ -169,7 +198,8 @@ def main(argv=None):
     parser.add_argument("--net-if", default=os.environ.get("GO2_NET_IF"), help="Go2接続用NIC名")
     parser.add_argument("--far-m", type=float, default=3.0, help="通知距離（既定 3 m）")
     parser.add_argument("--near-m", type=float, default=2.0, help="再通知できる距離（既定 2 m）")
-    parser.add_argument("--hold-s", type=float, default=3.0, help="離れた状態の継続時間（既定 3秒）")
+    parser.add_argument("--hold-s", type=float, default=DEFAULT_HOLD_SECONDS,
+                        help="範囲外の判定窓（既定5秒、欠測時間が50%%以下で通知）")
     parser.add_argument("--speaker", choices=("go2", "pc"), default="go2", help="再生先（既定 Go2本体）")
     parser.add_argument("--ip", help="WebRTC接続先のGo2のIPv4アドレス")
     modes = parser.add_mutually_exclusive_group()
