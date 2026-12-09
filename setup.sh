@@ -25,7 +25,7 @@ if [[ "$source_dir" != "$target_dir" ]]; then
         mkdir -p "$backup_dir"
         cp -p "$target_dir/go2_voice.py" "$backup_dir/"
     fi
-    for filename in go2_voice.py requirements.txt dependencies.lock.json README.md setup.sh; do
+    for filename in go2_voice.py go2_owner_call.py requirements.txt dependencies.lock.json README.md setup.sh; do
         cp "$source_dir/$filename" "$target_dir/$filename"
     done
 fi

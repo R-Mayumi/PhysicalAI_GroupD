@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Go2の小型リモコンとの距離を監視し、離れたら端末に通知する。"""
+
+import argparse
+import math
+import os
+from pathlib import Path
+import sys
+import threading
+import time
+
+UWB_TOPIC = "rt/uwbstate"
+STALE_SECONDS = 0.5
+
+
+class Separation:
+    def __init__(self, far_m, near_m, hold_s):
+        self.far_m = far_m
+        self.near_m = near_m
+        self.hold_s = hold_s
+        self.last_sample = None
+        self.far_since = None
+        self.announced = False
+
+    def observe(self, now, distance_m, error_state):
+        if self.last_sample is None or now - self.last_sample > STALE_SECONDS:
+            self.far_since = None
+        self.last_sample = now
+
+        if error_state != 0 or not math.isfinite(distance_m) or distance_m <= 0:
+            self.far_since = None
+        elif distance_m < self.far_m:
+            self.far_since = None
+            if distance_m <= self.near_m:
+                self.announced = False
+        elif self.far_since is None:
+            self.far_since = now
+
+    def take_alert(self, now):
+        if (self.announced or self.far_since is None
+                or now - self.last_sample > STALE_SECONDS
+                or self.last_sample - self.far_since < self.hold_s):
+            return False
+        self.announced = True
+        return True
+
+
+def connect_uwb(net_if):
+    sdk = Path(__file__).resolve().parent / "vendor/unitree_sdk2_python"
+    if sdk.is_dir():
+        sys.path.insert(0, str(sdk))
+    from unitree_sdk2py.core.channel import ChannelFactoryInitialize, ChannelSubscriber
+    from unitree_sdk2py.idl.unitree_go.msg.dds_ import UwbState_
+
+    ChannelFactoryInitialize(0, net_if)
+    return ChannelSubscriber(UWB_TOPIC, UwbState_)
+
+
+def monitor(subscriber, args):
+    separation = Separation(args.far_m, args.near_m, args.hold_s)
+    lock = threading.Lock()
+    latest = None
+
+    def receive(message):
+        nonlocal latest
+        with lock:
+            now = time.monotonic()
+            latest = message
+            separation.observe(now, message.distance_est, message.error_state)
+
+    subscriber.Init(receive)
+    try:
+        print(f"{UWB_TOPIC} を監視しています。終了は Ctrl+C。", flush=True)
+        last_report = None
+        next_report = 0.0
+        while True:
+            with lock:
+                now = time.monotonic()
+                sample = latest
+                fresh = sample is not None and now - separation.last_sample <= STALE_SECONDS
+                alert = not args.check and separation.take_alert(now)
+            if args.check and fresh and now >= next_report:
+                print(f"distance_est={sample.distance_est:.3f}  orientation_est={sample.orientation_est:.3f}"
+                      f"  yaw_est={sample.yaw_est:.3f}"
+                      f"  error_state={sample.error_state}  enabled_from_app={sample.enabled_from_app}",
+                      flush=True)
+                next_report = now + 0.5
+            if not fresh and last_report is not False:
+                print("UWB受信待ち。小型リモコンの電源とGo2とのペアリングを確認してください。", flush=True)
+            last_report = fresh
+            if alert:
+                print(f"ここだよ（リモコンとの距離 {sample.distance_est:.2f} m）", flush=True)
+            time.sleep(0.05)
+    finally:
+        subscriber.Close()
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--net-if", default=os.environ.get("GO2_NET_IF"), help="Go2接続用NIC名")
+    parser.add_argument("--far-m", type=float, default=3.0, help="通知距離（既定 3 m）")
+    parser.add_argument("--near-m", type=float, default=2.0, help="再通知できる距離（既定 2 m）")
+    parser.add_argument("--hold-s", type=float, default=1.0, help="離れた状態の継続時間（既定 1秒）")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--check", action="store_true", help="UWBの受信値を表示する")
+    modes.add_argument("--dry-run", action="store_true", help="通知を端末に表示する（通常起動と同じ）")
+    args = parser.parse_args(argv)
+    if not args.net_if:
+        parser.error("--net-if または環境変数 GO2_NET_IF で接続用NIC名を指定してください。")
+    if not (0 < args.near_m < args.far_m < math.inf and 0 <= args.hold_s < math.inf):
+        parser.error("距離と時間は有限値で 0 < near-m < far-m、hold-s >= 0 にしてください。")
+
+    try:
+        monitor(connect_uwb(args.net_if), args)
+    except KeyboardInterrupt:
+        return 0
+    except Exception as exc:
+        print(f"Go2呼びかけ機能を終了しました。{exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
