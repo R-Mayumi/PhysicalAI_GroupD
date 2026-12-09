@@ -1,0 +1,13 @@
+model: google/gemini-3.1-flash-lite
+speech_connection: persistent
+announce_api_cost: true
+
+mode2:
+  frames: 10
+  capture_fps: 1
+  inference_interval_seconds: 6
+
+mode3:
+  frames: 4
+  capture_fps: 2
+  inference_interval_seconds: 2
