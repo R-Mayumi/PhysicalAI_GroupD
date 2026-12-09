@@ -11,6 +11,7 @@ from ipaddress import IPv4Address
 import json
 import os
 from pathlib import Path
+import signal
 import sys
 import time
 from uuid import uuid4
@@ -229,7 +230,7 @@ async def run_snapshot(profile: ModeSettings, read_frame, infer, output) -> int:
 
 
 async def run_session(mode: int, profile: ModeSettings, read_frame, infer, output,
-                      world: WorldState, journal: Journal) -> None:
+                      world: WorldState, journal: Journal, *, max_inferences: int | None = None) -> None:
     window = FrameWindow(profile.frames)
     speech = SpeechOutput(output, world, journal)
     capture_task = asyncio.create_task(window.capture(read_frame, profile.frame_interval_seconds))
@@ -237,23 +238,34 @@ async def run_session(mode: int, profile: ModeSettings, read_frame, infer, outpu
     last_frame = 0
     next_inference = 0.0
     attempt = 0
+    inference_count = 0
+    accepted_count = 0
     capture_timeout = CAMERA_WAIT_SECONDS + (profile.frames - 1) * profile.frame_interval_seconds
 
     try:
-        while True:
+        while max_inferences is None or inference_count < max_inferences:
             await asyncio.sleep(max(0, next_inference - time.monotonic()))
             attempt += 1
+            request_started = False
             try:
                 frames = await window.next_window(last_frame, capture_timeout)
                 latest = frames[-1]
                 last_frame = latest.number
                 next_inference = time.monotonic() + profile.inference_interval_seconds
+                inference_count += 1
+                request_started = True
                 actions = validate_actions(await infer(frames, world))
                 expires_at = latest.received_at + profile.max_result_age_seconds
                 if time.monotonic() > expires_at:
                     raise InferenceError("撮影から時間が経過したため、推論結果を破棄しました。")
                 if not world.update_scene(actions.scene, latest.captured_at):
                     continue
+                accepted_count += 1
+                journal.record("inference", {"attempt": inference_count, "frames": len(frames),
+                                            "observed_at": latest.captured_at,
+                                            "result_age_seconds": round(time.monotonic() - latest.received_at, 3),
+                                            "hazards": len(actions.scene.hazards),
+                                            "speech_requested": actions.speech is not None})
                 for event in actions.events:
                     journal.record("event", {"observed_at": latest.captured_at, **event.model_dump()})
                 if actions.speech is not None:
@@ -265,8 +277,13 @@ async def run_session(mode: int, profile: ModeSettings, read_frame, infer, outpu
             except OpenRouterCredentialsError:
                 raise
             except InferenceError as exc:
+                if max_inferences is not None and not request_started:
+                    raise
                 next_inference = max(next_inference, time.monotonic() + min(1, profile.inference_interval_seconds))
                 print(f"Mode {mode} の推論（試行 {attempt}）に失敗しました。{exc}", file=sys.stderr)
+        if max_inferences is not None and not accepted_count:
+            raise InferenceError("指定回数の推論で有効な結果を取得できませんでした。")
+        await speech.pending.join()
     finally:
         capture_task.cancel()
         speech_task.cancel()
@@ -286,12 +303,44 @@ def live_camera(interface: str | None):
     return lambda: get_jpeg(client)
 
 
+async def interruptible(coroutine):
+    """Python 3.10でも送信済み推論を残して、監視タスクだけを停止する。"""
+    loop = asyncio.get_running_loop()
+    task = asyncio.current_task()
+    previous = signal.getsignal(signal.SIGINT)
+    installed = False
+    requested = False
+
+    def interrupt():
+        nonlocal requested
+        if requested:
+            raise KeyboardInterrupt
+        requested = True
+        task.cancel()
+
+    try:
+        loop.add_signal_handler(signal.SIGINT, interrupt)
+        installed = True
+    except (NotImplementedError, RuntimeError):
+        pass
+    try:
+        return await coroutine
+    finally:
+        if installed:
+            loop.remove_signal_handler(signal.SIGINT)
+            signal.signal(signal.SIGINT, previous)
+
+
 def main(mode: int, argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=f"Go2前方カメラの環境認識 Mode {mode}")
     parser.add_argument("--config", type=Path, default=HERE / "config.yaml", help="YAML設定ファイル")
     parser.add_argument("--env-file", type=Path, help="接続設定を読む .env。省略時は perception/.env を優先")
     parser.add_argument("--net-if", help="Go2用のネットワークインターフェース（GO2_NET_IFでも指定可）")
+    parser.add_argument("--max-inferences", type=int,
+                        help="Mode 2・3の推論試行回数の上限。省略時はCtrl+Cまで監視")
     args = parser.parse_args(argv)
+    if args.max_inferences is not None and (mode == 1 or args.max_inferences < 1):
+        parser.error("--max-inferences はMode 2・3に正の整数で指定してください。")
 
     try:
         settings = Settings.load(args.config)
@@ -313,6 +362,9 @@ def main(mode: int, argv: list[str] | None = None) -> int:
         tts_engine = speaker.select_tts_engine("auto", speaker.DEFAULT_DICTIONARY, speaker.DEFAULT_VOICE)
 
         interface = args.net_if or os.environ.get("GO2_NET_IF") or env.get("GO2_NET_IF")
+        # この環境ではDDS初期化後のドライバ読込でICE接続がタイムアウトした。
+        # 音声単独テストと同じドライバを先に読み込み、カメラとの併用を可能にする。
+        speaker.load_webrtc_driver()
         read_frame = live_camera(interface)
         cost = SessionCost() if mode in (2, 3) and settings.announce_api_cost else None
         in_flight: asyncio.Task | None = None
@@ -352,7 +404,8 @@ def main(mode: int, argv: list[str] | None = None) -> int:
                     except Exception as exc:
                         raise RuntimeError(f"監視用の音声接続を開始できませんでした。{exc}") from exc
                 try:
-                    await run_session(mode, profile, read_frame, infer, output_warning, world, journal)
+                    await run_session(mode, profile, read_frame, infer, output_warning, world, journal,
+                                      max_inferences=args.max_inferences)
                 except asyncio.CancelledError:
                     return 130
                 finally:
@@ -371,7 +424,7 @@ def main(mode: int, argv: list[str] | None = None) -> int:
                 if stream is not None:
                     await stream.close()
 
-        return asyncio.run(monitor())
+        return asyncio.run(interruptible(monitor()))
     except KeyboardInterrupt:
         return 130
     except (OSError, ValueError, RuntimeError, yaml.YAMLError) as exc:

@@ -45,6 +45,15 @@ def webrtc_aes_key(env: dict) -> str | None:
             or env.get("UNITREE_GO2_AES_KEY") or env.get("UNITREE_AES_128_KEY") or None)
 
 
+def load_webrtc_driver():
+    """既存の音声ドライバを読み込む。DDSカメラの初期化前にも呼ぶ。"""
+    try:
+        import unitree_webrtc_connect
+    except ImportError as exc:
+        raise RuntimeError("外部PCに unitree_webrtc_connect==2.3.0 をインストールしてください。") from exc
+    return unitree_webrtc_connect
+
+
 def open_jtalk_assets(dictionary: Path, voice: Path) -> tuple[str | None, Path, Path]:
     """既存の実行ファイル・指定資産を優先し、既定の資産がない場合はローカル配置を探す。"""
     command = shutil.which("open_jtalk")
@@ -168,13 +177,9 @@ class Go2AudioStream:
             if self.connection.pc.connectionState not in {"failed", "closed", "disconnected"}:
                 return
             await self.close()
-        try:
-            from unitree_webrtc_connect import (AesKeyRejectedError, AesKeyRequiredError,
-                                                QueuedAudioTrack, UnitreeWebRTCConnection, WebRTCConnectionMethod)
-        except ImportError as exc:
-            raise RuntimeError("外部PCに unitree_webrtc_connect==2.3.0 をインストールしてください。") from exc
-
-        self.connection = UnitreeWebRTCConnection(WebRTCConnectionMethod.LocalSTA, ip=self.ip, aes_128_key=self.aes_key)
+        driver = load_webrtc_driver()
+        self.connection = driver.UnitreeWebRTCConnection(driver.WebRTCConnectionMethod.LocalSTA,
+                                                       ip=self.ip, aes_128_key=self.aes_key)
         try:
             await asyncio.wait_for(self.connection.connect(), timeout=30)
             if self.volume is not None:
@@ -184,15 +189,15 @@ class Go2AudioStream:
                 print(f"WebRTC音声送信：音量 {self.volume}/10（終了時に{self.original_volume}へ復元）", flush=True)
             if self.playback == "audiohub":
                 return
-            self.track = QueuedAudioTrack()
+            self.track = driver.QueuedAudioTrack()
             self.connection.pc.addTrack(self.track)
             # 空のPCMを無音区間の末尾に並べ、送信開始可能になった時点を検出する。
             self.ready = self.track.enqueue_pcm(b"")
             self.warmup_deadline = time.monotonic() + 30
-        except AesKeyRequiredError:
+        except driver.AesKeyRequiredError:
             await self.close()
             raise RuntimeError("このGo2のWebRTCには機体固有のAES鍵が必要です。UNITREE_GO2_AES_KEYを.envに設定するか、--transport ddsで既存SDK経由を試してください。") from None
-        except AesKeyRejectedError:
+        except driver.AesKeyRejectedError:
             await self.close()
             raise RuntimeError("WebRTCのAES鍵が拒否されました。対象のGo2の鍵を確認してください。") from None
         except (Exception, asyncio.CancelledError):
