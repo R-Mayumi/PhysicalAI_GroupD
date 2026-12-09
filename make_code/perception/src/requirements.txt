@@ -1,3 +1,4 @@
 PyYAML>=6,<7
 pydantic>=2,<3
 python-dotenv>=1,<2
+unitree_webrtc_connect==2.3.0
