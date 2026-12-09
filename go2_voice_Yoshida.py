@@ -806,6 +806,10 @@ ANGULAR_SPEED = 0.20              # 左右の旋回速度：毎秒0.2ラジア�
 TURN_SECONDS = 0.5               # 旋回は0.5秒
 GESTURE_OBSERVATION_SECONDS = 5.0  # 固定の監視時間。動作完了時間の保証ではない
 STATE_MAX_AGE = 0.5              # 0.5秒間状態を受信しなければ停止
+STATE_CODE_PROFILES = {
+    0: (0,), 100: (0, 100), 1001: (0, 100, 1001), 1002: (0, 100, 1001, 1002),
+}
+DEFAULT_STATE_CODE_PROFILE = 1002
 SEND_INTERVAL = 0.05             # 速度指令を約20回/秒送る
 INTENTS = ("forward", "backward", "left", "right", "stop", "stand", "sit", "sit_down", "shake_hand")
 LABELS = dict(zip(INTENTS, ("前進", "後退", "左旋回", "右旋回", "停止", "立ち上がる", "伏せる", "お座り", "お手")))
@@ -818,11 +822,11 @@ class SafetyError(RuntimeError):
 class SafetyGuard:
     """位置と移動指令の両方を確認します。開始位置は自動リセットしません。"""
 
-    def __init__(self, position, allowed_state_codes=(0, 100)):
+    def __init__(self, position, allowed_state_codes=STATE_CODE_PROFILES[DEFAULT_STATE_CODE_PROFILE]):
         self.origin = tuple(position[:2])
         self.allowed_state_codes = frozenset(allowed_state_codes)
-        if 0 not in self.allowed_state_codes or not self.allowed_state_codes <= {0, 100}:
-            raise ValueError("許可する状態コードは0のみ、または0と100にしてください。")
+        if 0 not in self.allowed_state_codes or not self.allowed_state_codes <= set(STATE_CODE_PROFILES[1002]):
+            raise ValueError("許可する状態コードは0を含む0・100・1001・1002の集合にしてください。")
         self.remaining = SAFE_RANGE_M
         self.tripped = False
 
@@ -840,8 +844,9 @@ class SafetyGuard:
                 allowed = ", ".join(str(code) for code in sorted(self.allowed_state_codes))
                 message = (f"Go2の状態コードが許可範囲外です。"
                            f"コード：{state['error_code']}、許可値：{allowed}。")
-                if state["error_code"] == 100:
-                    message += "コード100も許可する場合は --allow-state-code 100 を指定してください。"
+                if state["error_code"] in (100, 1001, 1002):
+                    message += (f"コード{state['error_code']}も許可する場合は "
+                                f"--allow-state-code {state['error_code']} を指定してください。")
                 raise SafetyError(message)
             distance = math.hypot(state["position"][0] - self.origin[0],
                                   state["position"][1] - self.origin[1])
@@ -902,9 +907,9 @@ def configured_network_interface():
 class Robot:
     """SDKの接続・状態受信・停止処理をまとめたクラスです。"""
 
-    def __init__(self, net_if, monitor_enabled=True, allowed_state_code=100):
-        if allowed_state_code not in (None, 0, 100):
-            raise ValueError("状態コードの設定は0または100にしてください。")
+    def __init__(self, net_if, monitor_enabled=True, allowed_state_code=DEFAULT_STATE_CODE_PROFILE):
+        if allowed_state_code is not None and allowed_state_code not in STATE_CODE_PROFILES:
+            raise ValueError("状態コードの設定は0・100・1001・1002のいずれかにしてください。")
         self.io_lock = threading.RLock()
         self.client = None
         self.subscribers = []
@@ -939,14 +944,15 @@ class Robot:
                 raise SafetyError("Go2の新しい運動状態を受信できません。")
             self.topic = "rt/sportmodestate" if "rt/sportmodestate" in fresh else fresh[0]
             state = self.state()
-            # 利用者の指定により0と100を許可。100の意味や本体の正常性は断定しません。
-            # Noneは以前の呼出しとの互換性のため0のみ。CLIの既定値は100です。
-            allowed_codes = (0, 100) if allowed_state_code == 100 else (0,)
+            # 利用者の指定により既定で0・100・1001・1002を許可。値の意味や正常性は断定しません。
+            # Noneは以前の呼出しとの互換性のため0のみ。明示した100・1001の許可集合も維持。
+            allowed_codes = STATE_CODE_PROFILES[0 if allowed_state_code is None else allowed_state_code]
             self.guard = SafetyGuard(state["position"], allowed_state_codes=allowed_codes)
             self.guard.check(state, time.monotonic())
-            if 100 in self.guard.allowed_state_codes:
-                print("状態コードは0と100を許可します。100の意味は未確認です。"
-                      "0・100以外を受信した場合は停止を要求します。")
+            if len(self.guard.allowed_state_codes) > 1:
+                allowed = "・".join(str(code) for code in sorted(self.guard.allowed_state_codes))
+                print(f"状態コードは{allowed}を許可します。0以外の値の意味は未確認です。"
+                      "許可値以外を受信した場合は停止を要求します。")
             print(f"Go2に接続しました。網カード：{net_if}、運動API：{version}")
             print("現在位置を基準にします。移動指令は起動中の合計25cmまでです。")
             # 音声認識・LLMの処理中にも状態を監視します。
@@ -1189,8 +1195,9 @@ def main(argv=None):
     parser.add_argument("--lidar-calibration", type=Path, help="周囲確認用のLiDAR取付・床面設定JSON（realでは必須）")
     parser.add_argument("--lidar-seconds", type=float, default=3.0, help="周囲診断の観測時間。1〜10秒、既定3秒")
     parser.add_argument("--sdk-path", help="既存SDKのunitree_sdk2pyフォルダの親")
-    parser.add_argument("--allow-state-code", type=int, choices=(0, 100), default=100,
-                        help="100は状態コード0・100を許可（既定）。0は0のみ許可。SDKのAPI応答判定は変更しない")
+    parser.add_argument("--allow-state-code", type=int, choices=tuple(STATE_CODE_PROFILES),
+                        default=DEFAULT_STATE_CODE_PROFILE,
+                        help="1002は状態コード0・100・1001・1002を許可（既定）。1001は0・100・1001、100は0・100、0は0のみ許可。SDKのAPI応答判定は変更しない")
     parser.add_argument("--check", action="store_true", help="接続と状態受信のみ。動作指令は送信しない")
     args = parser.parse_args(argv)
     inspection_requested = False

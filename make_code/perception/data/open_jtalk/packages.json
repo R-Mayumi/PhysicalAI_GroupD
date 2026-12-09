@@ -1,0 +1,26 @@
+[
+  {
+    "package": "open-jtalk",
+    "version": "1.11-5",
+    "sha256": "10544474adbead76bffa23e523cce45626363ea625627b78006eece2a6b9a1ac",
+    "source": "https://jp.archive.ubuntu.com/ubuntu/pool/universe/o/open-jtalk/open-jtalk_1.11-5_amd64.deb"
+  },
+  {
+    "package": "libhtsengine1",
+    "version": "1.10-7build1",
+    "sha256": "70df4cb64c8f1199dc4021af1a7e66c68445d4ff7a33b191239f3c458f7f135c",
+    "source": "https://jp.archive.ubuntu.com/ubuntu/pool/universe/h/htsengine/libhtsengine1_1.10-7build1_amd64.deb"
+  },
+  {
+    "package": "open-jtalk-mecab-naist-jdic",
+    "version": "1.11-5",
+    "sha256": "20070fa4d4128ec5926b9824ccbf6eed485b818109addcb48e2da1aeb9167a16",
+    "source": "https://jp.archive.ubuntu.com/ubuntu/pool/universe/o/open-jtalk/open-jtalk-mecab-naist-jdic_1.11-5_all.deb"
+  },
+  {
+    "package": "hts-voice-nitech-jp-atr503-m001",
+    "version": "1.05-8",
+    "sha256": "194399c02c35e1402a847607d4ac2f3a5424afc402ba80a64bc02f4a48adbe41",
+    "source": "https://jp.archive.ubuntu.com/ubuntu/pool/multiverse/h/hts-voice-nitech-jp-atr503-m001/hts-voice-nitech-jp-atr503-m001_1.05-8_all.deb"
+  }
+]

@@ -1,0 +1,155 @@
+{
+  "transport": "webrtc",
+  "playback": "audiohub_megaphone",
+  "duration_seconds": 4.285,
+  "audible_confirmation": "not_confirmed",
+  "api_results": [
+    {
+      "api_id": 4001,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4002,
+      "code": 0
+    }
+  ],
+  "volume_before": 0,
+  "status": "audiohub_requests_completed",
+  "volume_after": 0
+}

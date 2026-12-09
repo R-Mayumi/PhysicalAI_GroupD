@@ -1,0 +1,74 @@
+{
+  "started_at": "2026-12-09T05:15:24.462299+00:00",
+  "source": "wav",
+  "transport": "dds",
+  "interface": "eth0",
+  "duration_seconds": 1.4280208333333333,
+  "volume_before": 0,
+  "volume_during": 3,
+  "blocks_sent": 12,
+  "api_results": [
+    {
+      "api_id": 4001,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4002,
+      "code": 0
+    }
+  ],
+  "file_upload_api_used": false,
+  "audible_confirmation": "not_confirmed",
+  "megaphone_exited": true,
+  "volume_after": 0,
+  "status": "audiohub_requests_completed",
+  "finished_at": "2026-12-09T05:15:30.482084+00:00"
+}

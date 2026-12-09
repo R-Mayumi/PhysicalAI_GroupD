@@ -1,0 +1,8 @@
+NIT ATR503 M001 for Debian
+-----------------
+
+The voice datas are licensed under CC-BY 3.0. But they are created by HTK
+Speech Recognition Toolkit which is licensed under HTK EULA non-free license.
+This is the reason why this package is in contrib.
+
+ -- Koichi Akabe <vbkaisetsu@gmail.com>, Tue, 1 Nov 2011 16:04:33 +0900

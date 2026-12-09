@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-09T05:23:50.639029+00:00",
+  "source": "tts",
+  "tts_engine": "open_jtalk",
+  "transport": "webrtc",
+  "status": "audio_track_sent",
+  "audible_confirmation": "not_confirmed",
+  "volume_before": 0,
+  "volume_during": 3,
+  "duration_seconds": 4.285,
+  "volume_after": 0,
+  "finished_at": "2026-12-09T05:24:06.196691+00:00"
+}
