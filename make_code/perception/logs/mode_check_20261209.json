@@ -1,0 +1,78 @@
+{
+  "recorded_at": "2026-12-09T17:18:01.683881+09:00",
+  "environment": "Existing make_code/perception/data/speaker_env; configured AES key; WebRTC AudioHub; local Open JTalk assets",
+  "modes": {
+    "2": {
+      "exit_code": 0,
+      "command": "make_code/perception/data/speaker_env/bin/python -u -B make_code/perception/mode2.py --max-inferences 2",
+      "journal": "make_code/perception/logs/mode2-27a369772a154cdd82cbb54a42406d59.jsonl",
+      "accepted_inferences": 2,
+      "frames_per_inference": [
+        10,
+        10
+      ],
+      "result_age_seconds": [
+        2.862,
+        5.152
+      ],
+      "warnings_sent": 1,
+      "audible_confirmation": "warning_and_cost_confirmed",
+      "speech_volume": 3,
+      "original_volume": 0,
+      "volume_restoration_and_disconnect": "completed"
+    },
+    "3": {
+      "exit_code": 0,
+      "command": "make_code/perception/data/speaker_env/bin/python -u -B make_code/perception/mode3.py --max-inferences 2",
+      "journal": "make_code/perception/logs/mode3-f2a0b6bbc2d547818c1149e84c58bd48.jsonl",
+      "accepted_inferences": 2,
+      "frames_per_inference": [
+        4,
+        4
+      ],
+      "result_age_seconds": [
+        3.892,
+        3.643
+      ],
+      "warnings_sent": 0,
+      "audible_confirmation": "cost_confirmed_no_warning_requested",
+      "speech_volume": 10,
+      "original_volume": 0,
+      "volume_restoration_and_disconnect": "completed"
+    },
+    "1": {
+      "command": "make_code/perception/data/speaker_env/bin/python -u -B make_code/perception/mode1.py",
+      "exit_code": 0,
+      "accepted_inferences_after_fix": 1,
+      "frames_per_inference": [
+        1
+      ],
+      "pre_fix_audio_connection_failures": 2,
+      "speech_duration_seconds": 11.7,
+      "audible_confirmation": "description_confirmed",
+      "speech_volume": 3,
+      "original_volume": 0,
+      "volume_restoration_and_disconnect": "completed"
+    }
+  },
+  "regression_tests": {
+    "run": 29,
+    "status": "passed"
+  },
+  "motion_commands_sent": false,
+  "image_request_count": {
+    "mode1_including_pre_fix": 3,
+    "mode2": 2,
+    "mode3": 2
+  },
+  "source_sha256": {
+    "make_code/perception/src/perception_runtime.py": "427722061db2bd79cb44e381d03402b8a64c6236e3bc380dfafebe853e5a3e00",
+    "make_code/perception/src/go2_speaker.py": "96d5f9ac418918812a279cf015e59aa87d29923ad1b7325c2b84682e5759ec0f",
+    "make_code/perception/tests/test_modes.py": "c8425f120601f6d3920bf136c4326af3dd9d88dcd0ef3a466f5641b00bc22608"
+  },
+  "remaining_checks": [
+    "Mode 3 approaching/crossing hazard warnings in a controlled real scene",
+    "Long-running monitoring and real network reconnection",
+    "Comparison with OpenRouter account usage history"
+  ]
+}

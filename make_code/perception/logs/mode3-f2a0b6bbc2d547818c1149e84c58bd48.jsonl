@@ -1,0 +1,2 @@
+{"logged_at": "2026-12-09T08:14:44.807+00:00", "type": "inference", "attempt": 1, "frames": 4, "observed_at": "2026-12-09T08:14:40.915+00:00", "result_age_seconds": 3.892, "hazards": 1, "speech_requested": false}
+{"logged_at": "2026-12-09T08:14:48.064+00:00", "type": "inference", "attempt": 2, "frames": 4, "observed_at": "2026-12-09T08:14:44.422+00:00", "result_age_seconds": 3.643, "hazards": 1, "speech_requested": false}

@@ -1,0 +1,125 @@
+{
+  "started_at": "2026-12-09T08:04:08.135593+00:00",
+  "source": "tts",
+  "tts_engine": "open_jtalk",
+  "transport": "webrtc",
+  "playback": "audiohub",
+  "status": "audiohub_requests_completed",
+  "audible_confirmation": "not_confirmed",
+  "volume_before": 0,
+  "volume_during": 3,
+  "duration_seconds": 3.075,
+  "api_results": [
+    {
+      "api_id": 4001,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4003,
+      "code": 0
+    },
+    {
+      "api_id": 4002,
+      "code": 0
+    }
+  ],
+  "file_upload_api_used": false,
+  "volume_after": 0,
+  "finished_at": "2026-12-09T08:04:17.430418+00:00"
+}

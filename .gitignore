@@ -1,3 +1,11 @@
 .env
 .venv/
 __pycache__/
+/artifacts/university_pc_reproduction/
+
+# Local environments and downloaded runtime assets; keep source manifests tracked.
+/make_code/perception/data/speaker_env/
+/make_code/perception/data/open_jtalk/.packages/
+/make_code/perception/data/open_jtalk/usr/
+/make_code/perception/data/open_jtalk/var/
+/physical_ai/models/**/model.bin
