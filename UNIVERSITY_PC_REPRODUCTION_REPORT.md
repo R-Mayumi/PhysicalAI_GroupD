@@ -1,5 +1,7 @@
 # Unitree Go2 大学PC環境再現 調査・施工報告
 
+> 2026-12-13追記: [第三部native移植の最新結果](docs/university_pc_reproduction/UNIVERSITY_PC_REPRODUCTION_REPORT.md)と[Loop状態](docs/university_pc_reproduction/LOOP_STATUS.md)を参照。本文以下は2026-12-10時点の履歴。追加施工で公式通信・立位・0.5m前進/停止・再起動は成立したが、距離の座標基準とENV-09は未解決。
+
 更新日: 2026-12-10 JST（文書整理 Rev0.2）  
 対象ブランチ: `investigate/sim-to-real`  
 HEAD: `0b8f1f090250112c9426d79797708abbc0fd8cea`  
