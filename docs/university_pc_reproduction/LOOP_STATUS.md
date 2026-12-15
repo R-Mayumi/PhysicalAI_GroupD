@@ -1,4 +1,22 @@
-# sim-to-real Rev0.2 施工状態
+# 大学PC Native施工状態
+
+**追加監査更新:** [40要件の照合・R2補修](RECREATE_SIM_20261215_AUDIT.md)。初回L23の引渡しPASSには通常入口の検証不足があり、4不備を新規コピーで修正した。P02終端gapは既存ログから補完したが、開始直前の同期状態/個別事前指紋は欠記録として残す。以下の表は初回の機能判定で、R2の全工程を再検収した表ではない。
+
+更新: 2026-12-15 JST。[最新の詳細報告](RECREATE_SIM_20261215_REPORT.md)。新規作業先は`artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23`。
+
+| Loop | 現在の判定 | 結果 |
+|---|---|---|
+| 旧L10 / ENV-06 | PASS（再評価） | 新指示の開始基準ΔXで旧2試行を再評価。再走行なし |
+| L13〜L17 | PASS | 原本・共通基盤・Native Vulkan LLM・第四部観測/非dispatch連携 |
+| L18 | FAIL | 最終ΔX0.499826m。後続運動2件を中止、拒否試行完了 |
+| L19 | PASS | 静止4場面・7ray・実ROS/更新/失効 |
+| L20 | FAIL | 連携は成立、DのLLM出力が140tokenで未完了 |
+| L21〜L22 | PASS | 第六部の非運動P01・静止P02、時刻/鮮度/正常回収 |
+| L23引渡し | PASS | 報告・通常入口・再構築/可搬入力・manifest整備 |
+| 第六部正式P04 | BLOCKED | Royの別途明示承認なし。未実行 |
+| 旧L12 / ENV-09 | BLOCKED | 班承認・実担当ノード統合証拠なし |
+
+以下は12月13日時点の旧L01〜L12の判定記録。座標基準の回答待ちは新L13で解消済み。
 
 入力: Downloads/sim-to-real.zip。旧Bと原本は保全。各Loopの証拠は evidence/、報告は reports/。
 
