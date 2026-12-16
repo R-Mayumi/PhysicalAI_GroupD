@@ -6,6 +6,7 @@ import asyncio
 from collections import deque
 from contextlib import suppress
 import math
+import json
 import os
 from pathlib import Path
 import sys
@@ -198,6 +199,14 @@ async def monitor(subscriber, args, play=None, *, report=None, stop=None):
                 report("停止指令に応答し、Go2の速度が停止判定の範囲内に収まりました。")
                 publish("event", message="呼びかけ後の静止を確認")
 
+    def health(now, valid):
+        path = getattr(args, 'status_file', None)
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = path.with_name(path.name+'.tmp')
+            temporary.write_text(json.dumps({'pid':os.getpid(),'updated_at':now,'uwb_fresh':valid}), encoding='utf-8')
+            os.replace(temporary,path)
+
     subscriber.Init(receive)
     try:
         report(f"{UWB_TOPIC} を監視しています。終了は Ctrl+C。")
@@ -227,6 +236,7 @@ async def monitor(subscriber, args, play=None, *, report=None, stop=None):
                 else:
                     display = "pending" if far_since is not None else "near"
             if display != last_display or now >= next_display:
+                health(now, valid)
                 publish("uwb", distance=sample.distance_est if valid else None, separation=display)
                 last_display = display
                 next_display = now + 0.2
@@ -292,10 +302,26 @@ async def run_monitor(args):
         save_speech(CALLOUT_TEXT, wav)
 
         async def play(still_far):
-            return await speaker.play(wav, still_far)
+            from make_code.perception.src.audio_guard import audio_slot
+            async with audio_slot(keep_waiting=still_far) as acquired:
+                if not acquired:
+                    return False
+                try:
+                    return await speaker.play(wav, still_far)
+                finally:
+                    if os.environ.get('GO2_AUDIO_LOCK'):
+                        await speaker.close()
 
         try:
-            await speaker.start()
+            if os.environ.get('GO2_AUDIO_LOCK'):
+                from make_code.perception.src.audio_guard import audio_slot
+                async with audio_slot():
+                    try:
+                        await speaker.start()  # 起動時に接続・認証を確認し、接続を占有しない。
+                    finally:
+                        await speaker.close()
+            else:
+                await speaker.start()
             uwb = connect_uwb(args.net_if)
             if args.stop_after_audio:
                 stopper = connect_motion_stop()
@@ -312,6 +338,7 @@ async def run_monitor(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--status-file", type=Path, help="MCP常駐監視の稼働通知")
     parser.add_argument("--net-if", default=os.environ.get("GO2_NET_IF"), help="Go2接続用NIC名")
     parser.add_argument("--far-m", type=float, default=3.0, help="通知距離（既定 3 m）")
     parser.add_argument("--near-m", type=float, default=2.0, help="再通知できる距離（既定 2 m）")
@@ -326,7 +353,11 @@ def main(argv=None):
     modes.add_argument("--dry-run", action="store_true", help="通知を端末に表示する")
     args = parser.parse_args(argv)
     if not args.net_if:
-        parser.error("--net-if または環境変数 GO2_NET_IF で接続用NIC名を指定してください。")
+        from make_code.camera.go2_camera import configured_interface, network_interface
+        try:
+            args.net_if = network_interface(configured_interface())
+        except (OSError, RuntimeError, ValueError) as exc:
+            parser.error(str(exc))
     if args.stop_after_audio and (args.check or args.dry_run or args.speaker != "go2"):
         parser.error("--stop-after-audio は Go2本体で音声を再生するときに指定してください。")
     if not (0 < args.near_m < args.far_m < math.inf and 0 <= args.hold_s < math.inf):

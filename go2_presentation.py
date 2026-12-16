@@ -37,6 +37,7 @@ def timestamp():
 class Dashboard:
     def __init__(self, demo=False):
         self.demo = demo
+        self.session_id = None
         self.lock = threading.Lock()
         self.events = deque(maxlen=10)
         self.motion_sources = {}
@@ -44,6 +45,7 @@ class Dashboard:
         self.uwb = None
         self.voice = {}
         self.speech = None
+        self.services = {}
 
     def event(self, message):
         self.events.appendleft({"time": timestamp(), "message": message})
@@ -60,7 +62,7 @@ class Dashboard:
         elif yaw > 0.05:
             label = "旋回中"
         else:
-            label = "静止中"
+            label = "静止・低速"
         with self.lock:
             self.motion_sources[topic] = (time.monotonic(), label, sample.error_code)
 
@@ -87,22 +89,29 @@ class Dashboard:
             elif kind == "intent" and self.voice:
                 self.voice.update(intent=data["label"], dry_run=data["dry_run"])
                 self.event(f'指示を解釈：{data["label"]}')
-            elif kind == "sdk" and self.voice:
-                name = data["function"]
+            elif kind in ("sdk", "function", "command") and self.voice:
+                name = data.get("function") or data.get("command")
+                if not isinstance(name, str):
+                    raise ValueError("呼び出し情報が不正です。")
                 functions = self.voice["functions"]
                 if not functions or functions[-1] != name:
                     functions.append(name)
-                    self.event(f"SDK関数を呼び出し：{name}()")
+                    self.event(f"処理・指令：{name}")
             elif kind == "uwb":
                 status = data["separation"]
+                distance = data["distance"]
+                if distance is not None and (type(distance) not in (int,float) or not math.isfinite(distance) or distance <= 0):
+                    status, distance = 'invalid', None
                 label = SEPARATION_LABELS[status]
                 if self.uwb is None or status != self.uwb["status"]:
-                    self.event(f"飼い主との離隔：{label}")
-                self.uwb = {"distance": data["distance"], "label": label, "status": status,
+                    self.event(f"リモコンとの離隔：{label}")
+                self.uwb = {"distance": distance, "label": label, "status": status,
                             "received": time.monotonic()}
             elif kind == "speech":
                 self.speech = {"text": data["text"], "target": data["target"], "time": timestamp()}
-                self.event(f'音声再生完了（{data["target"]}）：{data["text"]}')
+                self.event(f'音声送信完了（{data["target"]}）：{data["text"]}')
+            elif kind == "service":
+                self.services[data['name']] = {'label':data['label'], 'detail':data.get('detail',''), 'received':time.monotonic()}
             elif kind == "event":
                 self.event(data["message"])
 
@@ -122,19 +131,17 @@ class Dashboard:
         with self.lock:
             uwb = self.uwb or {"distance": None, "label": "受信待ち"}
             voice = {**self.voice, "functions": list(self.voice.get("functions", []))}
-            return {"demo": self.demo, "motion": self.motion, "camera": camera,
+            motion_fresh = any(time.monotonic()-item[0] <= MOTION_MAX_AGE for item in self.motion_sources.values())
+            services = {name: {**item, 'label':item['label'] if time.monotonic()-item['received'] < 2 else '更新停止'}
+                        for name,item in self.services.items()}
+            return {"demo": self.demo, "session_id": self.session_id, "robot_connected": not self.demo and (camera_ready or motion_fresh), "services":services, "motion": self.motion, "camera": camera,
                     "uwb": {"distance": uwb["distance"], "label": uwb["label"]},
                     "voice": voice, "speech": self.speech, "events": list(self.events)}
 
 
 def fill_demo(dashboard):
-    dashboard.motion = {"label": "静止中", "code": 0}
-    dashboard.receive_event({"kind": "transcript", "text": "右を向いて", "source": "マイク入力"})
-    dashboard.receive_event({"kind": "intent", "label": "右旋回", "dry_run": False})
-    for function in ("BalanceStand", "Move", "StopMove"):
-        dashboard.receive_event({"kind": "sdk", "function": function})
-    dashboard.receive_event({"kind": "uwb", "distance": 3.42, "separation": "far"})
-    dashboard.receive_event({"kind": "speech", "text": "ここだよ。", "target": "Go2本体"})
+    dashboard.motion = {"label": "デモ表示", "code": None}
+    dashboard.receive_event({"kind":"event", "message":"デモを開始しました。実機への接続・音声送信は行いません。"})
 
 
 def receive_events(channel, dashboard, stop):
@@ -175,7 +182,7 @@ def make_handler(dashboard, frames, page, demo_image):
                 self.send_body(body, "application/json; charset=utf-8")
             elif self.path == "/camera":
                 if demo_image is not None:
-                    self.send_body(demo_image, "image/png")
+                    self.send_body(demo_image, "image/svg+xml" if demo_image.startswith(b"<svg") else "image/png")
                     return
                 with frames.condition:
                     jpeg = frames.jpeg if frames.error is None and time.monotonic() - frames.last_received < 3 else None
@@ -205,6 +212,7 @@ def make_handler(dashboard, frames, page, demo_image):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--event-socket", type=Path, help="MCPアプリから受け取るイベントソケット")
     parser.add_argument("--net-if", help="Go2接続用NIC名")
     parser.add_argument("--port", type=int, default=8765, help="ブラウザ用ポート（既定 8765）")
     parser.add_argument("--demo", action="store_true", help="実機を使わずに表示サンプルを開く")
@@ -213,6 +221,7 @@ def main(argv=None):
         parser.error("--port は1〜65535で指定してください。")
 
     dashboard = Dashboard(args.demo)
+    dashboard.session_id = str(args.event_socket) if args.event_socket else None
     frames = go2_camera.Frames()
     stop = threading.Event()
     subscribers = []
@@ -221,17 +230,22 @@ def main(argv=None):
     try:
         with TemporaryDirectory(prefix="go2-presentation-", dir="/tmp") as directory, \
                 socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as channel:
-            address = str(Path(directory) / "events.sock")
+            address = str(args.event_socket or Path(directory) / "events.sock")
             channel.bind(address)
             channel.settimeout(0.15)
             if args.demo:
                 fill_demo(dashboard)
-            demo_image = DEMO_IMAGE.read_bytes() if args.demo else None
+            demo_image = (DEMO_IMAGE.read_bytes() if DEMO_IMAGE.exists() else
+                          b'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><rect width="100%" height="100%" fill="#102a33"/><text x="240" y="225" fill="#92e7c9" font-size="32">DEMO CAMERA</text></svg>') if args.demo else None
             handler = make_handler(dashboard, frames, PAGE.read_bytes(), demo_image)
             with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
                 try:
                     if not args.demo:
-                        camera_worker = start_live(dashboard, frames, stop, subscribers, args.net_if)
+                        try:
+                            camera_worker = start_live(dashboard, frames, stop, subscribers, args.net_if)
+                        except (OSError, RuntimeError, ValueError, ImportError) as exc:
+                            frames.set_error(exc)
+                            dashboard.receive_event({'kind':'event','message':f'Go2接続待ち：{exc}'})
                     event_worker = threading.Thread(target=receive_events,
                                                     args=(channel, dashboard, stop), daemon=True)
                     event_worker.start()
