@@ -37,6 +37,14 @@ make_code/perception/data/speaker_env/bin/python go2_owner_call.py --speaker pc
 
 `--speaker pc` では外部PCの既定の音声出力を使います。Linuxでは `pw-play`、`paplay`、`aplay` のいずれか、WSLではPowerShell連携でも再生できます。`--check` と `--dry-run` は音声出力の準備を省略します。
 
+`--stop-after-audio` を指定すると、有効な離隔通知でGo2の発話処理が終わった後に、Unitree SDKの `StopMove` で歩行・旋回の停止を要求します。音声再生が失敗した場合も停止を要求します。追加のソフトウェアは外部PCで実行します。
+
+```bash
+make_code/perception/data/speaker_env/bin/python go2_owner_call.py --stop-after-audio
+```
+
+停止要求への正常応答後、`rt/sportmodestate` の新しい正常なサンプルで並進速度0.03 m/s以下・旋回速度0.05 rad/s以下が0.3秒続くと、端末に結果を表示します。応答や静止を確認できない場合は、リモコンで停止するよう表示して監視を終了します。停止要求は他の操縦入力をロックしないため、試験では対象のGo2だけを有線接続し、別の自動操縦プログラムは停止してください。最初は機体が静止した状態で確認します。
+
 `--far-m`、`--near-m`、`--hold-s` で距離と判定窓の長さを調整できます。欠測の許容割合は50%です。処理の終了は `Ctrl+C` です。
 
 ### シミュレーションでキーボードから試す

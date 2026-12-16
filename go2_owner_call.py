@@ -4,6 +4,7 @@
 import argparse
 import asyncio
 from collections import deque
+from contextlib import suppress
 import math
 import os
 from pathlib import Path
@@ -16,6 +17,10 @@ UWB_TOPIC = "rt/uwbstate"
 STALE_SECONDS = 0.5
 DEFAULT_HOLD_SECONDS = 5.0
 MAX_MISSING_RATIO = 0.5
+STOP_STATE_TOPIC = "rt/sportmodestate"
+STOP_STATE_MAX_AGE = 0.25
+STOP_STILL_SECONDS = 0.3
+STOP_CONFIRM_TIMEOUT = 2.0
 
 
 class Separation:
@@ -87,7 +92,73 @@ def connect_uwb(net_if):
     return ChannelSubscriber(UWB_TOPIC, UwbState_)
 
 
-async def monitor(subscriber, args, play=None, *, report=None):
+class MotionStop:
+    def __init__(self, client, subscriber):
+        self.client = client
+        self.subscriber = subscriber
+        self.lock = threading.Lock()
+        self.last_sample = None
+        self.still_since = None
+        self.error_code = None
+
+    def receive(self, message):
+        with self.lock:
+            now = time.monotonic()
+            self.error_code = message.error_code
+            # NaNや無限大も、しきい値以下という判定を通らない。
+            still = (message.error_code == 0 and math.hypot(*message.velocity) <= 0.03
+                     and abs(message.yaw_speed) <= 0.05)
+            if not still:
+                self.still_since = None
+            elif (self.still_since is None or self.last_sample is None
+                  or now - self.last_sample > STOP_STATE_MAX_AGE):
+                self.still_since = now
+            self.last_sample = now
+
+    async def stop(self):
+        failure = None
+        for _ in range(3):
+            try:
+                code = await asyncio.to_thread(self.client.StopMove)
+                if code == 0:
+                    break
+                failure = f"応答コード {code}"
+            except Exception as exc:
+                failure = str(exc)
+        else:
+            raise RuntimeError(f"Go2の停止要求を確認できません（{failure}）。リモコンで停止してください。")
+
+        accepted_at = time.monotonic()
+        with self.lock:
+            self.still_since = None
+        while time.monotonic() - accepted_at < STOP_CONFIRM_TIMEOUT:
+            with self.lock:
+                if (self.still_since is not None
+                        and time.monotonic() - self.last_sample <= STOP_STATE_MAX_AGE
+                        and self.last_sample - self.still_since >= STOP_STILL_SECONDS):
+                    return
+            await asyncio.sleep(0.05)
+        with self.lock:
+            state = ("運動状態が未受信" if self.error_code is None
+                     else f"最後の運動状態コード {self.error_code}")
+        raise RuntimeError(f"Go2は停止要求に応答しましたが、静止を確認できません（{state}）。"
+                           "リモコンで停止してください。")
+
+
+def connect_motion_stop():
+    # connect_uwb() が初期化した同じDDS接続を使う。
+    from unitree_sdk2py.core.channel import ChannelSubscriber
+    from unitree_sdk2py.go2.sport.sport_client import SportClient
+    from unitree_sdk2py.idl.unitree_go.msg.dds_ import SportModeState_
+
+    client = SportClient()
+    client.SetTimeout(0.5)
+    client.Init()
+    subscriber = ChannelSubscriber(STOP_STATE_TOPIC, SportModeState_)
+    return MotionStop(client, subscriber)
+
+
+async def monitor(subscriber, args, play=None, *, report=None, stop=None):
     if report is None:
         def report(message):
             print(message, flush=True)
@@ -110,10 +181,16 @@ async def monitor(subscriber, args, play=None, *, report=None):
                 return (separation.far_since == far_since
                         and separation.is_far(time.monotonic()))
 
+        if not still_far():
+            return
         try:
             await play(still_far)
         except Exception as exc:
             print(f"呼びかけ音声を再生できませんでした。{exc}", file=sys.stderr, flush=True)
+        finally:
+            if stop is not None:
+                await stop()
+                report("停止指令に応答し、Go2の速度が停止判定の範囲内に収まりました。")
 
     subscriber.Init(receive)
     try:
@@ -121,11 +198,14 @@ async def monitor(subscriber, args, play=None, *, report=None):
         last_report = None
         next_report = 0.0
         while True:
+            if playback is not None and playback.done():
+                finished, playback = playback, None
+                await finished
             with lock:
                 now = time.monotonic()
                 sample = latest
                 fresh = sample is not None and now - separation.last_sample <= STALE_SECONDS
-                alert = (not args.check and (playback is None or playback.done())
+                alert = (not args.check and playback is None
                          and separation.take_alert(now))
                 far_since = separation.far_since
             if args.check and fresh and now >= next_report:
@@ -144,8 +224,11 @@ async def monitor(subscriber, args, play=None, *, report=None):
     finally:
         try:
             if playback is not None:
-                playback.cancel()
-                await asyncio.gather(playback, return_exceptions=True)
+                with suppress(asyncio.CancelledError):
+                    # 進行中の発話後に停止する設定では、停止確認まで待つ。
+                    if stop is None:
+                        playback.cancel()
+                    await playback
         finally:
             subscriber.Close()
 
@@ -188,7 +271,16 @@ async def run_monitor(args):
 
         try:
             await speaker.start()
-            await monitor(connect_uwb(args.net_if), args, play)
+            uwb = connect_uwb(args.net_if)
+            if args.stop_after_audio:
+                stopper = connect_motion_stop()
+                stopper.subscriber.Init(stopper.receive, 1)
+                try:
+                    await monitor(uwb, args, play, stop=stopper.stop)
+                finally:
+                    stopper.subscriber.Close()
+            else:
+                await monitor(uwb, args, play)
         finally:
             await speaker.close()
 
@@ -202,12 +294,16 @@ def main(argv=None):
                         help="範囲外の判定窓（既定5秒、欠測時間が50%%以下で通知）")
     parser.add_argument("--speaker", choices=("go2", "pc"), default="go2", help="再生先（既定 Go2本体）")
     parser.add_argument("--ip", help="WebRTC接続先のGo2のIPv4アドレス")
+    parser.add_argument("--stop-after-audio", action="store_true",
+                        help="Go2での発話後に停止指令を送る（音声再生エラー時も停止を試みる）")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check", action="store_true", help="UWBの受信値を表示する")
     modes.add_argument("--dry-run", action="store_true", help="通知を端末に表示する")
     args = parser.parse_args(argv)
     if not args.net_if:
         parser.error("--net-if または環境変数 GO2_NET_IF で接続用NIC名を指定してください。")
+    if args.stop_after_audio and (args.check or args.dry_run or args.speaker != "go2"):
+        parser.error("--stop-after-audio は Go2本体で音声を再生するときに指定してください。")
     if not (0 < args.near_m < args.far_m < math.inf and 0 <= args.hold_s < math.inf):
         parser.error("距離と時間は有限値で 0 < near-m < far-m、hold-s >= 0 にしてください。")
 

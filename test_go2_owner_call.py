@@ -1,8 +1,10 @@
 """時間ベースのUWB通知判定を、機体・ネットワーク・音声なしで確認する。"""
 import asyncio
+from contextlib import redirect_stderr
+import io
 import unittest
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import go2_owner_call as app
 
@@ -100,6 +102,38 @@ class SeparationTests(unittest.TestCase):
 
 
 class PlaybackTests(unittest.IsolatedAsyncioTestCase):
+    async def test_stop_follows_playback_even_if_audio_fails(self):
+        args = SimpleNamespace(far_m=3, near_m=2, hold_s=0, check=False)
+        for audio_fails in (False, True):
+            with self.subTest(audio_fails=audio_fails):
+                events = []
+                stopped = asyncio.Event()
+                subscriber = Mock()
+                subscriber.Init.side_effect = lambda receive: receive(
+                    SimpleNamespace(distance_est=4, error_state=0))
+
+                async def play(_):
+                    events.append("play")
+                    await asyncio.sleep(0)
+                    events.append("audio finished")
+                    if audio_fails:
+                        raise RuntimeError("audio unavailable")
+
+                async def stop():
+                    events.append("stop")
+                    stopped.set()
+
+                with redirect_stderr(io.StringIO()):
+                    task = asyncio.create_task(app.monitor(
+                        subscriber, args, play, stop=stop, report=lambda _: None))
+                    try:
+                        await asyncio.wait_for(stopped.wait(), 1)
+                    finally:
+                        task.cancel()
+                        await asyncio.gather(task, return_exceptions=True)
+                self.assertEqual(events, ["play", "audio finished", "stop"])
+                subscriber.Close.assert_called_once()
+
     async def test_audio_rechecks_recent_missing_ratio_after_delay(self):
         clock = SimpleNamespace(now=0.0)
         sample = SimpleNamespace(distance_est=4.0, error_state=0)
@@ -137,6 +171,48 @@ class PlaybackTests(unittest.IsolatedAsyncioTestCase):
                 await asyncio.gather(task, return_exceptions=True)
         self.assertEqual(checked, [True, False])
         self.assertTrue(subscriber.closed)
+
+
+class MotionStopTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        async def call_inline(function):
+            return function()
+
+        worker = patch.object(app.asyncio, "to_thread", call_inline)
+        worker.start()
+        self.addCleanup(worker.stop)
+
+    async def test_retries_and_confirms_only_after_fresh_stationary_samples(self):
+        clock = SimpleNamespace(now=10.0)
+        client = Mock()
+        client.StopMove.side_effect = [1, 0]
+        stopper = app.MotionStop(client, None)
+        still = SimpleNamespace(error_code=0, velocity=[0, 0, 0], yaw_speed=0)
+        turning = SimpleNamespace(error_code=0, velocity=[0, 0, 0], yaw_speed=0.1)
+        samples = iter([still, still, turning, still, still, still, still])
+
+        async def receive_next(_):
+            clock.now += 0.125
+            stopper.receive(next(samples))
+
+        with patch.object(app, "time", SimpleNamespace(monotonic=lambda: clock.now)):
+            stopper.receive(still)
+            with patch.object(app.asyncio, "sleep", receive_next):
+                await stopper.stop()
+        self.assertEqual(client.StopMove.call_count, 2)
+        self.assertEqual(clock.now, 10.875)
+
+    async def test_rejected_stop_and_missing_telemetry_require_manual_stop(self):
+        client = Mock()
+        client.StopMove.return_value = 1
+        stopper = app.MotionStop(client, None)
+        with self.assertRaisesRegex(RuntimeError, "停止要求を確認できません.*リモコン"):
+            await stopper.stop()
+        self.assertEqual(client.StopMove.call_count, 3)
+        client.StopMove.return_value = 0
+        with patch.object(app, "STOP_CONFIRM_TIMEOUT", 0):
+            with self.assertRaisesRegex(RuntimeError, "静止を確認できません.*リモコン"):
+                await stopper.stop()
 
 
 if __name__ == '__main__':
