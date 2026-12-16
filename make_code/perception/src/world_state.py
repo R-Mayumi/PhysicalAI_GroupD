@@ -31,8 +31,8 @@ class Scene(StrictModel):
 
 
 class Speak(StrictModel):
-    kind: Literal["description", "warning"]
-    text: ShortText
+    kind: Literal["description", "warning"] = Field(description="危険候補の警告はwarning、通常の環境説明はdescription")
+    text: ShortText = Field(description="毎回読み上げる短い日本語。画像で確認した状況を伝える")
     hazard_key: str = Field(max_length=64, pattern=r"^[a-z0-9_]*$", description="警告対象のkey。説明の場合は空文字列")
 
 

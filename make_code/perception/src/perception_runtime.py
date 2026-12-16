@@ -36,7 +36,6 @@ HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[1]
 CAMERA_WAIT_SECONDS = 10
 MAX_FRAME_AGE_SECONDS = 3
-WARNING_COOLDOWN_SECONDS = 25
 
 
 def utc_now() -> str:
@@ -134,10 +133,11 @@ class Notification:
 
 
 class SpeechOutput:
-    def __init__(self, output, world: WorldState, journal: Journal):
+    def __init__(self, output, world: WorldState, journal: Journal, *, warning_cooldown_seconds: float = 0):
         self.output = output
         self.world = world
         self.journal = journal
+        self.warning_cooldown_seconds = warning_cooldown_seconds
         self.pending: asyncio.Queue[tuple[Notification, float]] = asyncio.Queue(maxsize=1)
         self.sending: Notification | None = None
         self.last_warnings: dict[str, tuple[float, Severity | None]] = {}
@@ -151,13 +151,14 @@ class SpeechOutput:
 
     def submit(self, notice: Notification, expires_at: float) -> None:
         now = time.monotonic()
-        if notice.kind == "warning":
-            cutoff = now - WARNING_COOLDOWN_SECONDS
+        if notice.kind == "warning" and self.warning_cooldown_seconds > 0:
+            cutoff = now - self.warning_cooldown_seconds
             self.last_warnings = {key: item for key, item in self.last_warnings.items() if item[0] > cutoff}
             _, severity = self.last_warnings.get(notice.hazard_key, (0, None))
             if self.sending is not None and self.sending.hazard_key == notice.hazard_key:
                 severity = self.sending.severity
             if severity is not None and (notice.severity != "urgent" or severity == "urgent"):
+                self.record(notice, "suppressed")
                 return
 
         if self.pending.full():
@@ -189,7 +190,7 @@ class SpeechOutput:
                 if not await self.output(notice.text, expires_at):
                     self.record(notice, "expired")
                     continue
-                if notice.kind == "warning":
+                if notice.kind == "warning" and self.warning_cooldown_seconds > 0:
                     self.last_warnings[notice.hazard_key] = (time.monotonic(), notice.severity)
                 self.record(notice, "sent")
             except asyncio.CancelledError:
@@ -241,7 +242,7 @@ def publish_health(path: Path, frame: Frame, max_age: float) -> None:
 async def run_session(mode: int, profile: ModeSettings, read_frame, infer, output,
                       world: WorldState, journal: Journal, *, max_inferences: int | None = None, status_file: Path | None = None) -> None:
     window = FrameWindow(profile.frames)
-    speech = SpeechOutput(output, world, journal)
+    speech = SpeechOutput(output, world, journal, warning_cooldown_seconds=profile.warning_cooldown_seconds)
     capture_task = asyncio.create_task(window.capture(read_frame, profile.frame_interval_seconds))
     speech_task = asyncio.create_task(speech.run())
     last_frame = 0

@@ -53,7 +53,7 @@ def build_server(routes, python, timeout=150):
     @mcp.tool()
     @tool_errors
     def goto_location(location: str) -> dict[str, object]:
-        """goto.pyとmode3.pyを1組で起動。Mode 3の認識開始後に登録済み目的地へ移動し、終了時に両方を終了する。外部で地図とLocalizationの準備が必要。"""
+        """goto.pyだけを呼び、登録済み目的地へ移動する。環境認識は起動しない。外部で地図とLocalizationの準備が必要。"""
         return jobs.start(routes.goto_location(location))
 
     @mcp.tool()
@@ -91,8 +91,8 @@ def main():
     parser.add_argument('--robot-python', default=sys.executable, help='ROS/SDKが入ったPythonの絶対パス')
     parser.add_argument('--mode', choices=['mock', 'real'], default='mock')
     parser.add_argument('--net-if')
-    parser.add_argument('--perception-python', help='Mode 3の依存が入ったPython。省略時はrobot-python')
-    parser.add_argument('--mode3-config', type=Path)
+    parser.add_argument('--perception-python', help='互換用。目的地移動では使用しません')
+    parser.add_argument('--mode3-config', type=Path, help='互換用。目的地移動では使用しません')
     parser.add_argument('--state-policy', type=Path)
     parser.add_argument('--log-dir', type=Path)
     parser.add_argument('--lidar-calibration', type=Path)

@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import shlex
+import sys
 import urllib.error
 import urllib.request
 import wave
@@ -70,7 +71,21 @@ def post(endpoint, payload, root, timeout=60):
     except urllib.error.HTTPError as exc:
         hints = {401:'APIキーを確認してください。', 402:'残高・利用上限を確認してください。',
                  429:'利用頻度の上限です。時間を置いて再度指示してください。'}
-        raise ValueError(f'OpenRouter HTTP {exc.code}。'+hints.get(exc.code, 'モデル名・APIの対応状況を確認してください。')) from None
+        hint = hints.get(exc.code, 'モデル名・APIの対応状況を確認してください。')
+        with exc:
+            if exc.code == 404:
+                # 原文はキーや提供元の内部情報を含む可能性があるため、分類だけ表示する。
+                try:
+                    error = strict_json(exc.read(8192).decode('utf-8'))
+                    message = error.get('error', {}).get('message', '')
+                except (ValueError, UnicodeError, AttributeError, OSError):
+                    message = ''
+                if isinstance(message, str) and 'parameter' in message.lower():
+                    hint = '送信パラメーターに対応する接続先がありません。モデルとAPIの対応条件を確認してください。'
+                elif isinstance(message, str) and ('data policy' in message.lower() or 'privacy' in message.lower()):
+                    hint = 'モデルとOpenRouterのデータポリシー・プロバイダー設定の組み合わせを確認してください。'
+        stage = '音声認識' if endpoint == 'audio/transcriptions' else '指示解釈'
+        raise ValueError(f'OpenRouter HTTP {exc.code}（{stage}）。'+hint) from None
     except (urllib.error.URLError, TimeoutError, OSError):
         raise ValueError('OpenRouterへの接続に失敗したか、期限切れです。動作は開始しません。') from None
     if len(raw) > 1024*1024:
@@ -87,8 +102,10 @@ def post(endpoint, payload, root, timeout=60):
 def choose_tool(text, definitions, root, locations, model=None, timeout=60):
     from ollama_tools import validate_function
     model = model or settings(root).get('OPENROUTER_CHAT_MODEL') or DEFAULT_CHAT
+    # parallel_tool_callsは対応先を失う場合があるため送らない。
+    # 応答が1ツールだけであることは、下の検査で必ず確認する。
     payload = {'model': model, 'stream': False, 'temperature': 0, 'max_tokens': 512,
-               'tools': definitions, 'tool_choice': 'auto', 'parallel_tool_calls': False,
+               'tools': definitions, 'tool_choice': 'auto',
                'provider': {'require_parameters': True},
                'messages': [{'role':'system', 'content':PROMPT+'\n登録済み目的地：'+json.dumps(list(locations), ensure_ascii=False)},
                             {'role':'user', 'content':text}]}
@@ -135,22 +152,19 @@ def recording_wav(audio):
 
 
 def transcribe(args):
-    from speech_input import legacy
+    from speech_input import legacy, record_audio
     # キーがなければ録音を始めない。送信先URLは固定。
     api_key(args.project_root)
     if args.audio_file:
+        print('音声ファイルを読み込んでいます…', file=sys.stderr, flush=True)
         path = args.audio_file.expanduser().resolve()
         with path.open('rb') as source:
             data = source.read(MAX_AUDIO+1)
         audio_format = path.suffix.lower().removeprefix('.')
     else:
-        import sys
-        import time
         app = legacy(args.project_root)
-        for number in range(args.countdown, 0, -1):
-            print(f'録音まで {number}', file=sys.stderr, flush=True)
-            time.sleep(1)
-        audio = app.record(args.seconds, app.microphone(args.device))
+        audio = record_audio(args, app)
         data, audio_format = recording_wav(app.prepare_speech_audio(audio)), 'wav'
+    print('OpenRouterで文字起こし中…', file=sys.stderr, flush=True)
     return transcribe_audio(data, audio_format, args.project_root,
                             getattr(args, 'stt_model', None), getattr(args, 'openrouter_timeout', 60))

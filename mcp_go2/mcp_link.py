@@ -44,16 +44,33 @@ def data(reply):
     return reply.structured_content
 
 
-async def execute(client, name, arguments, timeout):
+async def execute(client, name, arguments, timeout, *, progress=None):
     job = data(await client.call_tool(name, arguments))
-    end = time.monotonic() + timeout + 10
+    started = time.monotonic()
+    end = started + timeout + 10
+    next_notice = started + 5
+    shown = set()
+
+    def feedback():
+        if progress:
+            for message in job.get('feedback', []):
+                if isinstance(message, str) and message not in shown:
+                    progress(message)
+                    shown.add(message)
+
     try:
+        feedback()
         while job.get('status') == 'running':
-            if time.monotonic() >= end:
+            now = time.monotonic()
+            if now >= end:
                 await client.call_tool('stop', {})
                 raise ValueError('子Pythonの終了を確認できません。停止要求を送りました。')
+            if progress and now >= next_notice:
+                progress(f'実行中：開始から {int(now - started)} 秒経過しています…')
+                next_notice = now + 5
             await asyncio.sleep(.1)
             job = data(await client.call_tool('job_status', {'job_id': job['job_id']}))
+            feedback()
     except asyncio.CancelledError:
         # Ctrl+Cでも、接続を閉じる前に中断を要求する。
         await client.call_tool('stop', {})

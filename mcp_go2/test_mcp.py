@@ -72,6 +72,16 @@ class RoutingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.routes.goto_pose(*values)
 
+    def test_named_navigation_ignores_legacy_perception_settings_and_missing_mode3(self):
+        self.script('make_code/navigation/goto.py')
+        (self.root/'make_code/perception/mode3.py').unlink()
+        self.routes.perception_python='/missing/perception/bin/python'
+        self.routes.mode3_config=self.root/'missing.yaml'
+        script,args,_=self.routes.goto_location('desk')
+        self.assertEqual(script.name,'navigation_session.py')
+        self.assertNotIn('--perception-python',args)
+        self.assertNotIn('--mode3-config',args)
+
     def test_reject_arbitrary_paths_options_and_unknown_actions(self):
         for name,params in [('unknown',{}),('shake_hand',{'duration_s':1}),('forward',{'speed_mps':True})]:
             with self.assertRaises(ValueError):
@@ -91,6 +101,8 @@ class RoutingTests(unittest.TestCase):
         self.assertTrue(response['simulated'])
         self.assertFalse(response['hardware_executed'])
         self.assertIn('goto.py',response['target_script'])
+        self.assertEqual([Path(command[1]).name for command in response['commands']],['goto.py'])
+        self.assertFalse(response['perception_started'])
 
     def test_real_route_executes_registered_python_with_literal_arguments(self):
         self.routes.mode = 'real'

@@ -18,7 +18,7 @@ MAX_TOKENS = 2048
 TOOL_MODELS = {"update_world_state": Scene, "speak": Speak, "record_event": Event}
 TOOL_DESCRIPTIONS = {
     "update_world_state": "最新の画像に基づく環境の短い要約と現在の危険候補。毎回1回呼ぶ。",
-    "speak": "短い日本語による環境説明または危険候補の警告。最大1回呼ぶ。",
+    "speak": "推論ごとに1回、短い日本語で発話する。危険候補の警告はkind=warningと今回のhazard_key、環境説明はkind=descriptionとhazard_key=空文字列を使う。同じ状況も繰り返し伝えてよい。",
     "record_event": "重要な新しい出来事、または明確な変化を記録する。最大3回呼ぶ。",
 }
 
@@ -169,6 +169,9 @@ def validate_actions(calls: list) -> Actions:
     hazard_keys = {hazard.key for hazard in scene.hazards}
     if len(hazard_keys) != len(scene.hazards) or len({event.key for event in events}) != len(events):
         raise InferenceError("同じ応答の中で危険候補またはイベントのkeyが重複しています。")
-    if speech is not None and (speech.kind != "warning" or speech.hazard_key not in hazard_keys):
-        raise InferenceError("警告は今回観測した危険候補と対応している必要があります。")
+    if speech is not None:
+        if speech.kind == "warning" and speech.hazard_key not in hazard_keys:
+            raise InferenceError("警告は今回観測した危険候補と対応している必要があります。")
+        if speech.kind == "description" and speech.hazard_key:
+            raise InferenceError("環境説明のhazard_keyは空文字列にしてください。")
     return Actions(scene, speech, events)

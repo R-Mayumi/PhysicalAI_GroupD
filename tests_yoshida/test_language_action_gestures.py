@@ -41,7 +41,7 @@ class GestureTests(unittest.TestCase):
             bot.execute_action(plan(text)['actions'][0])
             self.assertEqual(bot.client.calls.count((method,)), 1)
             self.assertEqual(bot.client.calls[0], ('StopMove',))
-            self.assertEqual(bot.client.calls[-1], ('StopMove',))
+            self.assertEqual(bot.client.calls[-1], (method,) if method == 'Sit' else ('StopMove',))
             self.assertFalse(any(c[0] in ('Move','StandUp','BalanceStand','StandDown') for c in bot.client.calls))
             self.assertGreaterEqual(self.clock.now, app.GESTURE_OBSERVATION_SECONDS)
 

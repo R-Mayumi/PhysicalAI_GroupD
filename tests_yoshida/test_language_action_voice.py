@@ -101,6 +101,42 @@ class SpeechTests(unittest.TestCase):
         self.assertGreater(float(np.sqrt(np.mean(audio ** 2))), 0.13)
         sd.stop.assert_called_once()
 
+    def test_recording_progress_starts_after_capture_and_preserves_samples(self):
+        sd = Mock()
+        sd.PortAudioError = RuntimeError
+        sd.query_devices.return_value = {'name':'test microphone', 'default_samplerate':16000}
+        samples = np.tile(self.audio, 3).reshape(-1, 1)
+        sd.rec.return_value = samples
+        clock = [0.0]
+        remaining = []
+
+        def progress(seconds):
+            sd.rec.assert_called_once()
+            remaining.append(seconds)
+
+        def sleep(seconds):
+            clock[0] += seconds
+
+        timer = SimpleNamespace(monotonic=lambda: clock[0], sleep=sleep)
+        with patch.dict(sys.modules, {'sounddevice':sd}), patch.object(app, 'time', timer), \
+                patch.object(sys, 'stdout', new_callable=io.StringIO):
+            audio = app.record(3, 0, progress=progress)
+        self.assertEqual(remaining, [3, 2, 1])
+        np.testing.assert_array_equal(audio, samples[:, 0])
+        sd.wait.assert_called_once()
+        sd.stop.assert_called_once()
+
+    def test_recording_stops_if_progress_display_fails(self):
+        sd = Mock()
+        sd.PortAudioError = RuntimeError
+        sd.query_devices.return_value = {'name':'test microphone', 'default_samplerate':16000}
+        sd.rec.return_value = self.audio.reshape(-1, 1)
+        with patch.dict(sys.modules, {'sounddevice':sd}), \
+                patch.object(sys, 'stdout', new_callable=io.StringIO):
+            with self.assertRaisesRegex(RuntimeError, 'display failed'):
+                app.record(1, 0, progress=Mock(side_effect=RuntimeError('display failed')))
+        sd.stop.assert_called_once()
+
     def test_saved_wav_replays_through_file_input_without_microphone(self):
         try:
             from faster_whisper.audio import decode_audio

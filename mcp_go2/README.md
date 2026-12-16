@@ -57,23 +57,55 @@ OllamaをこのPCで起動し、ollama listで保存済みモデル名を確認�
 1回録音→実行→終了です。動作中に別の音声を聴き続ける機能は含みません。
 実行中の中断はCtrl+Cで子へ停止を要求します。物理的な停止保証ではありません。
 
+録音前のカウントダウンと録音中の残り時間は、その場で1秒ごとに表示します。録音用Pythonの終了まで表示を溜め込むことはありません。OpenRouterを選んだ場合の表示例：
+
+```text
+Go2 音声操作
+実行モード：模擬（Go2は動きません）
+音声認識：OpenRouter
+録音設定：開始まで 3 秒、録音 5 秒
+指示解釈：OpenRouter
+「録音開始」が出たら、指示を1つ話してください。
+録音まであと 3 秒
+録音まであと 2 秒
+録音まであと 1 秒
+録音開始：5秒、マイク：…
+録音中：残り 5 秒
+録音中：残り 4 秒
+録音中：残り 3 秒
+録音中：残り 2 秒
+録音中：残り 1 秒
+録音終了。
+OpenRouterで文字起こし中…
+認識した指示：前に進んで。
+実行の準備をしています…
+OpenRouterで指示を解釈中…
+解釈した指示：前進
+模擬実行中…
+模擬実行が完了しました。Go2は動かしていません。
+```
+
+`--countdown 5`なら録音前に5秒待機し、`--seconds 8`なら8秒録音します。`--mode real`を選ぶと起動時に「実行モード：実機」と表示し、実機からの案内を処理中に表示します。長い処理では5秒ごとに経過時間も表示します。進行表示は標準エラー、従来の結果JSONは標準出力へ分けています。
+
 ## 実機で使う場合
 
 ```bash
 .venv-mcp/bin/python mcp_go2/voice_client.py --voice --mode real \
-  --robot-python /absolute/path/to/project/.venv/bin/python --net-if eth0
+  --speech-engine openrouter --interpreter openrouter \
+  --robot-python "$PWD/.venv/bin/python" --net-if eth0
 ```
 
 NICは実際の接続先へ変更。周囲確認には --lidar-calibration /absolute/path/calibration.json が必要。
 --mode realの指定はAIに任せず、起動する人が決めます。
 Go2に接続した、既存のROS/SDK環境を使用してください。
 
-2026-12-09の利用者指定により、action経路の本体状態コードは既定で0・100・1001・1002を許可します。
-開始時と実行中の両方に適用し、MCPクライアントへの追加オプションは不要です。
-これらの値の間で状態が変わっても継続します。1003など許可値以外は引き続き拒否します。
-100・1001・1002の意味や本体の正常性を確認した変更ではありません。
-SDKのAPI戻り値は0のみ成功とし、位置・通信鮮度の監視や中断後の再開禁止も継続します。
-既存CLIを直接使う場合は、--allow-state-code 1001で0・100・1001のみ、100で0・100のみ、0で0のみへ制限できます。
+action経路は起動時に`CheckMode()`で運動制御系を確認します。`mcf`と識別でき、`--state-policy`が未指定の場合は、基本動作用の内蔵ルールを自動選択します。このPCの`mode=0, error_code=100`では、お座りを開始できる判定になります。姿勢変更中のコードもルールで検査し、未指定の状態表だけを理由に拒否しません。
+
+内蔵ルールは[非公式のmcf解析資料](https://legion1581.github.io/unitree_webrtc_sdk/go2/sport/#current-motion-mode)に基づき、実機照合済みのカスタム表とは区別して`builtin_mcf`と記録します。未知の制御系・状態を自動で許可するものではありません。カスタム表を指定すればそちらを優先し、未照合のテンプレートは従来どおり拒否します。
+
+成功したお座り・伏せなどの直後に`StopMove`で姿勢を戻さないようにしました。座位からの起立には`RiseSit`を使い、姿勢変更のAPI応答待ちは処理に合わせて5〜7秒にします。移動後・失敗・中断時は停止を要求し、SDKの非ゼロ応答、状態受信の途絶、未知の状態、累計25cmの移動制限は引き続き検査します。
+
+`mcf`以外ではカスタム状態表が必要です。従来の`--allow-state-code`は、その経路での受信監視用の設定です。
 詳細は[状態コードの説明](../docs/yoshida_language_actions/音声認識改善と状態コード100の扱い.md)を参照してください。
 
 ## 目的地名と座標
@@ -130,7 +162,7 @@ Whisperの録音/音声ファイル引き渡しと失敗処理も代替データ
 
 ## 状態ログと姿勢による動作許可（2026-12-16）
 
-Yoshidaの実機action経路で姿勢変更・移動を行うには、確認済みの状態表が必要です。`--state-policy`と`--log-dir`をvoice_client.pyまたはserver.pyに渡せます。まず読み取り専用の観測で実機の番号を照合してください。
+Yoshidaの実機action経路は、対応する`mcf`制御系の内蔵ルール、または`--state-policy`で指定した実機照合済みカスタム表を使います。`--log-dir`で記録先を指定できます。`mcf`以外の制御系では読み取り専用の観測で番号を照合し、カスタム表を用意してください。
 
 [変更内容と観測手順](../docs/yoshida_language_actions/状態ログと動作許可_20261216.html)
 
@@ -140,16 +172,35 @@ Yoshidaの実機action経路で姿勢変更・移動を行うには、確認済�
 
 音声認識と指示解釈をそれぞれOpenRouterへ切り替えられます。キーはプロジェクト直下のGit対象外の`.env`の`OPENROUTER_API_KEY`に記入します。音声・指示は外部APIへ送信され、mockでもAPI料金が発生します。
 
+`--robot-python`で指定する録音用環境と、MCP用の`.venv-mcp`は別環境です。OpenRouterの音声認識だけを実行する録音用環境では、`mcp`・`jsonschema`は不要です。指示のSchema検査で使う`jsonschema`は、MCP側で検査するときに読み込みます。
+
+`openai/gpt-4o-mini`への指示解釈リクエストでは、`parallel_tool_calls`を送信しません。2026-12-16のAPI確認では、この指定と`provider.require_parameters=true`の組み合わせで、対応する接続先がなくHTTP 404になりました。Tool Callingの対応条件は維持し、応答が1ツールだけであることをPythonで検査します。HTTPエラーには音声認識・指示解釈のどちらで失敗したかも表示します。
+
+修正後、保存済みキーと生成したテスト音声「前に進んで。」を使い、OpenRouterの音声認識（`openai/whisper-1`）→指示解釈（`openai/gpt-4o-mini`）→MCPのmock実行が終了コード0で成功しました。実際のAPI通信での確認です。マイク録音と実機の動作は、この確認には含みません。
+
 ```bash
 python mcp_go2/voice_client.py --voice --speech-engine openrouter --interpreter openrouter --mode mock
 ```
 
 [設定・モデル・変更点・検証範囲の説明](../docs/yoshida_language_actions/OpenRouterへの切替_20261216.html)
 
-## 目的地移動とMode 3の連携（2026-12-16）
+## 目的地移動のみ実行（2026-12-16）
 
-`goto_location("位置A")`は、`perceptin_machida`の`goto.py`と`mode3.py`を1ジョブとして起動します。有効な認識を確認してから移動し、終了・中断時には両方へ終了を要求します。Mode 3は独立したMCPツールとして公開しません。
+`goto_location("位置A")`は、`make_code/navigation/goto.py`だけを起動します。Mode 3の起動・認識待ち・監視は行わず、カメラやWebRTC音声接続も使用しません。目的地の登録確認、ログ記録、ジョブ期限・中断時の`goto.py`への終了要求は維持します。
 
-[連携の構造・準備・実行・検証範囲](../docs/yoshida_language_actions/目的地移動とMode3の連携_20261216.html)
+`--robot-python`で指定したROS環境でナビゲーションを実行します。Pythonの実行パスはシンボリックリンクを保持し、仮想環境を基底Pythonへ置き換えません。旧コマンドの`--perception-python`と`--mode3-config`は互換用に受け付けますが、目的地移動では使用しないため省略できます。
+
+アプリで設定した地図と自己位置推定をそのまま使い、Localizationの再設定は行いません。目的地名と座標は`make_code/navigation/map.json`で検査し、既存の`goto.py`でも同じファイルを読み込みます。
+
+```bash
+.venv-mcp/bin/python mcp_go2/voice_client.py \
+  --voice --speech-engine openrouter --interpreter openrouter \
+  --robot-python "$PWD/.venv/bin/python" \
+  --device 4 --net-if eth0 --mode real
+```
+
+今回の変更は、実機に接続しない代替ナビゲーションと実際のMCP通信で、目的地移動だけの起動・成功・失敗・中断・ジョブ期限を検査し、MCP側の回帰テスト66件が成功しました。実機の移動はこの検査では送信していません。
+
+[旧Mode 3連携の記録](../docs/yoshida_language_actions/目的地移動とMode3の連携_20261216.html)は変更前の構成です。
 
 [OpenRouter版とWhisper＋Ollama版の比較・計測方法](../docs/yoshida_language_actions/OpenRouter版とWhisper版の比較_20261216.html)

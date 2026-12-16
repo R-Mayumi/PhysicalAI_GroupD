@@ -129,11 +129,13 @@ make_code/perception/data/speaker_env/bin/python make_code/perception/mode2.py -
 make_code/perception/data/speaker_env/bin/python make_code/perception/mode3.py --max-inferences 2
 ```
 
-失敗した推論も上限回数に含めます。限定実行でカメラを取得できない場合、または全推論が失敗・期限切れだった場合は、エラー終了します。危険候補がなければ警告を読み上げずに状態だけを更新します。
+失敗した推論も上限回数に含めます。限定実行でカメラを取得できない場合、または全推論が失敗・期限切れだった場合は、エラー終了します。Mode 2・3のプロンプトは推論ごとに `speak` を1回要求します。危険候補がある場合は `kind: warning` と今回の候補の `hazard_key`、通常の環境説明は `kind: description` と空の `hazard_key` を使います。危険候補がなくても、見えている周囲の様子を読み上げられます。
 
 全モードで、既存のWebRTCドライバをDDSカメラの初期化前に読み込みます。このPCではDDS初期化後にドライバを初めて読み込むと音声接続がタイムアウトし、読み込み順を変更するとカメラと音声を併用できることを確認しました。音声は設定済みAES鍵と、スピーカー単独テストと同じ `speaker_env`・AudioHub経路を使います。
 
-Mode 2・3は最新の観測時刻、環境要約、危険候補を `data/world_state.json` で共有します。受理した推論の画像枚数・応答の経過時間、重要イベント、通知履歴は `logs/` にJSONLで記録します。発話中も画像取得と推論を続け、同じ警告を短時間に繰り返さないようにします。待機中の警告は最大1件です。
+Mode 2・3は最新の観測時刻、環境要約、危険候補を `data/world_state.json` で共有します。受理した推論の画像枚数・応答の経過時間、重要イベント、通知履歴は `logs/` にJSONLで記録します。発話中も画像取得と推論を続けます。`config.yaml` の `warning_cooldown_seconds` は既定値 `0` で、同じ警告も次の推論で繰り返し発話できます。`25` にすると、従来どおり同じ警告を25秒間抑制し、緊急度が上がったときは再通知します。
+
+発話は重ならないように順番に再生し、待機中の通知は最大1件、後から届いた新しい内容に置き換えます。期限内の緊急警告は通常の説明より優先します。期限切れの結果や解消済みの危険候補は破棄するため、推論間隔が発話間隔になるとは限りません。同梱の推論間隔はMode 2が6秒、Mode 3が2秒ですが、実際の頻度はAPI応答・音声合成・再生時間にも左右されます。
 
 `config.yaml` の `announce_api_cost` が `true` のとき、Mode 2・3は終了時に、その監視セッションのAPI使用料の概算を米ドルで読み上げます。`false` でオフにできます。OpenRouterの応答に含まれる `usage.cost` を合計し、金額を確認できなかった応答があれば併せて伝えます。Ctrl+Cで終了したとき、送信済みの推論があれば費用の応答を待ってから読み上げます。 [OpenRouterの使用量と費用](https://openrouter.ai/docs/cookbook/administration/usage-accounting)
 

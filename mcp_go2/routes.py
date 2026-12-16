@@ -44,6 +44,7 @@ class Routes:
     state_policy: Path | None = None
     log_dir: Path | None = None
 
+    # 旧CLIとの互換用。目的地移動の起動には使用しない。
     perception_python: str | None = None
     mode3_config: Path | None = None
 
@@ -70,13 +71,12 @@ class Routes:
     def goto_location(self, location):
         from navigation_targets import validate_destination
         validate_destination(self.root, location)
-        for relative in ('make_code/navigation/goto.py','make_code/perception/mode3.py'):
-            if not (self.root/relative).is_file():
-                raise ValueError(f'呼び出し先がありません：{relative}')
+        relative = 'make_code/navigation/goto.py'
+        if not (self.root/relative).is_file():
+            raise ValueError(f'呼び出し先がありません：{relative}')
         args = ['--project-root', str(self.root), '--mode', self.mode, '--location', location, *self.connection()]
-        for flag, value in (('--perception-python', self.perception_python), ('--mode3-config', self.mode3_config), ('--log-dir', self.log_dir)):
-            if value:
-                args += [flag, str(value)]
+        if self.log_dir:
+            args += ['--log-dir', str(self.log_dir)]
         return NAVIGATION_SESSION, args, None
 
     def goto_pose(self, x, y, yaw):
@@ -101,7 +101,7 @@ class Routes:
             request_file.write_text(json.dumps(document, allow_nan=False), encoding='utf-8')
             return [str(script), *args, '--input-json', str(request_file)]
         if script == NAVIGATION_SESSION:
-            return [str(script), *args]  # 内部でmockを処理し、2つの起動予定を返す。
+            return [str(script), *args]  # 内部でmockを処理し、goto.pyの起動予定を返す。
         if self.mode == 'mock':
             return [str(Path(__file__).with_name('mock_action.py')), str(script), *args]
         return [str(script), *args]

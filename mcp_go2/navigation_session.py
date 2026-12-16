@@ -1,6 +1,5 @@
-"""goto.pyとMode 3を1ジョブとして起動・終了する。認識・走行本体は元コードを利用。"""
+"""goto.pyだけを1ジョブとして起動・終了する。走行本体は元コードを利用。"""
 import argparse
-from contextlib import ExitStack
 import json
 import math
 import os
@@ -10,38 +9,18 @@ import subprocess
 import sys
 import tempfile
 import threading
-import time
 
 from navigation_targets import validate_destination
 
 
-def commands(args, status_file):
+def command(args):
     root = args.project_root.resolve()
     validate_destination(root, args.location)
     goto = root/'make_code/navigation/goto.py'
-    mode3 = root/'make_code/perception/mode3.py'
-    if not goto.is_file() or not mode3.is_file():
-        raise ValueError('goto.pyとmode3.pyの両方が必要です。')
+    if not goto.is_file():
+        raise ValueError('goto.pyが必要です。')
     connection = ['--net-if', args.net_if] if args.net_if else []
-    perception = [args.perception_python or sys.executable, str(mode3), *connection,
-                  '--status-file', str(status_file)]
-    if args.mode3_config:
-        perception += ['--config', str(args.mode3_config.expanduser().resolve())]
-    # 元のMode3はroot/.envとperception/.envの両方を読む。キーをコマンドへ入れない。
-    navigation = [sys.executable, str(goto), *connection, args.location]
-    return perception, navigation
-
-
-def healthy(path, process):
-    try:
-        record = json.loads(path.read_text(encoding='utf-8'))
-        ready, expires = record['ready_at'], record['expires_at']
-        now = time.monotonic()
-        return (record['pid'] == process.pid and type(ready) in (int,float)
-                and type(expires) in (int,float) and math.isfinite(ready) and math.isfinite(expires)
-                and ready <= now < expires)
-    except (OSError, ValueError, KeyError, TypeError):
-        return False
+    return [sys.executable, str(goto), *connection, args.location]
 
 
 def terminate(process, grace):
@@ -69,59 +48,37 @@ def notify(message):
 def run(args, cancelled=None):
     cancelled = cancelled or threading.Event()
     root = args.project_root.resolve()
+    navigation = command(args)
     if args.mode == 'mock':
-        perception, navigation = commands(args, root/'logs/mcp_navigation/SESSION/mode3_health.json')
         return {'simulated':True, 'target_script':navigation[1], 'arguments':navigation[2:],
-                'companion_script':perception[1], 'commands':[perception,navigation],
-                'start_condition':'mode3_first_valid_inference', 'hardware_executed':False}, 0
+                'commands':[navigation], 'perception_started':False, 'hardware_executed':False}, 0
     directory = Path(args.log_dir or root/'logs/mcp_navigation').expanduser().resolve()
     directory.mkdir(parents=True, exist_ok=True)
     session = Path(tempfile.mkdtemp(prefix='navigation_', dir=directory))
-    status_file = session/'mode3_health.json'
-    perception, navigation = commands(args, status_file)
     result = {'status':'failed', 'location':args.location, 'session_directory':str(session),
-              'mode3_log':str(session/'mode3.log'), 'goto_log':str(session/'goto.log'),
+              'goto_log':str(session/'goto.log'), 'perception_started':False,
               'physical_stop_verified':False, 'goto_started':False}
-    mode3, goto = None, None
+    goto = None
     try:
-        with ExitStack() as stack:
+        with (session/'goto.log').open('wb') as nav_log:
             env = os.environ.copy()
             env['PYTHONUNBUFFERED'] = '1'
-            mode_log = stack.enter_context((session/'mode3.log').open('wb'))
-            nav_log = stack.enter_context((session/'goto.log').open('wb'))
-            notify('Mode 3の環境認識を開始します。認識開始を確認してから移動します。')
-            mode3 = subprocess.Popen(perception, cwd=root, env=env, stdin=subprocess.DEVNULL,
-                                     stdout=mode_log, stderr=subprocess.STDOUT, start_new_session=True)
-            deadline = time.monotonic() + args.startup_timeout
-            while not cancelled.is_set():
-                if mode3.poll() is not None:
-                    raise RuntimeError('Mode 3が終了したため、移動を開始しません。mode3.logを確認してください。')
-                if healthy(status_file, mode3):
-                    break
-                if time.monotonic() >= deadline:
-                    raise RuntimeError('Mode 3の有効な認識を期限内に確認できません。移動は開始しません。')
-                cancelled.wait(.05)
             if cancelled.is_set():
                 raise InterruptedError('中断を受け付けました。移動は開始していません。')
-            notify(f'Mode 3の認識を確認しました。「{args.location}」への移動指令を開始します。')
-            # 起動直前にも、終了・認識期限を再確認する。
-            if mode3.poll() is not None or not healthy(status_file, mode3):
-                raise RuntimeError('Mode 3の認識が継続していないため移動を開始しません。')
+            notify(f'目的地「{args.location}」への移動指令を開始します。')
             goto = subprocess.Popen(navigation, cwd=root, env=env, stdin=subprocess.DEVNULL,
                                     stdout=nav_log, stderr=subprocess.STDOUT, start_new_session=True)
             result['goto_started'] = True
             while True:
                 if cancelled.is_set():
-                    raise InterruptedError('中断を受け付けました。移動とMode 3に終了を要求します。')
-                if mode3.poll() is not None or not healthy(status_file, mode3):
-                    raise RuntimeError('Mode 3が終了、または認識更新が途切れたため、移動を中断します。')
+                    raise InterruptedError('中断を受け付けました。移動に終了を要求します。')
                 code = goto.poll()
                 if code is not None:
                     result['goto_exit_code'] = code
                     if code:
                         raise RuntimeError(f'goto.pyが終了コード{code}で終了しました。goto.logを確認してください。')
                     result['status'] = 'navigation_reported_success'
-                    notify('goto.pyが到着成功を報告しました。Mode 3を終了します。')
+                    notify('goto.pyが到着成功を報告しました。')
                     break
                 cancelled.wait(.05)
     except (OSError, RuntimeError, ValueError) as exc:
@@ -130,12 +87,10 @@ def run(args, cancelled=None):
             result['status'] = 'interrupted'
         notify(str(exc))
     finally:
-        # 移動の停止要求を先に行う。元goto.pyのfinally/navigation-stop処理を通す。
+        # 元goto.pyのfinally/navigation-stop処理を通す。
         result['goto_exit_code'] = terminate(goto, args.stop_grace)
-        result['mode3_exit_code'] = terminate(mode3, args.perception_stop_grace)
-        result['children_exited'] = all(child is None or child.poll() is not None for child in (goto,mode3))
-        result['forced_termination'] = {name: result[name+'_exit_code'] in (-signal.SIGTERM,-signal.SIGKILL)
-                                        for name in ('goto','mode3')}
+        result['children_exited'] = goto is None or goto.poll() is not None
+        result['forced_termination'] = {'goto': result['goto_exit_code'] in (-signal.SIGTERM,-signal.SIGKILL)}
         if not result['children_exited']:
             result['status'] = 'cleanup_incomplete'
             result['error'] = '子プロセスの終了を確認できません。実機とログを確認してください。'
@@ -149,12 +104,12 @@ def main():
     parser.add_argument('--location', required=True)
     parser.add_argument('--mode', choices=['mock','real'], default='mock')
     parser.add_argument('--net-if')
-    parser.add_argument('--perception-python')
-    parser.add_argument('--mode3-config', type=Path)
+    parser.add_argument('--perception-python', help='互換用。目的地移動では使用しません')
+    parser.add_argument('--mode3-config', type=Path, help='互換用。目的地移動では使用しません')
     parser.add_argument('--log-dir', type=Path)
-    parser.add_argument('--startup-timeout', type=float, default=45)
+    parser.add_argument('--startup-timeout', type=float, default=45, help='互換用。目的地移動では使用しません')
     parser.add_argument('--stop-grace', type=float, default=8)
-    parser.add_argument('--perception-stop-grace', type=float, default=25)
+    parser.add_argument('--perception-stop-grace', type=float, default=25, help='互換用。目的地移動では使用しません')
     args = parser.parse_args()
     if any(not math.isfinite(v) or v <= 0 for v in (args.startup_timeout,args.stop_grace,args.perception_stop_grace)):
         parser.error('待ち時間は有限の正数で指定してください。')

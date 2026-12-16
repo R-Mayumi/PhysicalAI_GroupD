@@ -14,8 +14,8 @@ from unittest.mock import AsyncMock, patch
 
 from make_code.perception import mode1, mode2, mode3
 from make_code.perception.src import perception_runtime as app
-from make_code.perception.src.perception_settings import ModeSettings
-from make_code.perception.src.vlm import InferenceError
+from make_code.perception.src.perception_settings import ModeSettings, Settings
+from make_code.perception.src.vlm import InferenceError, validate_actions
 from make_code.perception.src.world_state import Scene, WorldState
 
 
@@ -32,6 +32,46 @@ def warning(severity="caution"):
         ]}),
         call("speak", {"kind": "warning", "text": "正面に荷物があります。", "hazard_key": "box"}),
     ]
+
+
+def description():
+    return [
+        call("update_world_state", {"summary": "正面に通路が見える。", "hazards": []}),
+        call("speak", {"kind": "description", "text": "正面に通路が見えます。", "hazard_key": ""}),
+    ]
+
+
+class SpeechValidationTests(unittest.TestCase):
+    def test_description_without_hazard_is_accepted(self):
+        actions = validate_actions(description())
+        self.assertEqual(actions.speech.kind, "description")
+        self.assertEqual(actions.scene.hazards, [])
+
+    def test_warning_still_requires_a_current_hazard(self):
+        for calls in (description()[:1] + warning()[1:], warning()[:1] + [
+                call("speak", {"kind": "warning", "text": "正面に荷物があります。", "hazard_key": "old_box"})]):
+            with self.subTest(calls=calls), self.assertRaisesRegex(InferenceError, "危険候補と対応"):
+                validate_actions(calls)
+
+    def test_description_cannot_reference_a_hazard(self):
+        calls = warning()[:1] + [call("speak", {
+            "kind": "description", "text": "正面に荷物があります。", "hazard_key": "box"})]
+        with self.assertRaisesRegex(InferenceError, "空文字列"):
+            validate_actions(calls)
+
+    def test_warning_cooldown_settings_reach_both_monitoring_profiles(self):
+        for cooldown in (None, 0, 25):
+            config = {"mode2": {"frames": 10, "inference_interval_seconds": 6},
+                      "mode3": {"frames": 4, "inference_interval_seconds": 2}}
+            if cooldown is not None:
+                config["warning_cooldown_seconds"] = cooldown
+            settings = Settings.model_validate(config)
+            for mode in (2, 3):
+                with self.subTest(mode=mode, cooldown=cooldown):
+                    self.assertEqual(settings.profile(mode).warning_cooldown_seconds, cooldown or 0)
+        config["warning_cooldown_seconds"] = -1
+        with self.assertRaises(ValueError):
+            Settings.model_validate(config)
 
 
 class SnapshotTests(unittest.IsolatedAsyncioTestCase):
@@ -104,7 +144,7 @@ class MonitoringTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_duplicate_warning_is_suppressed_and_urgent_escalation_is_sent(self):
         output = AsyncMock(return_value=True)
-        speech = app.SpeechOutput(output, self.world, self.journal)
+        speech = app.SpeechOutput(output, self.world, self.journal, warning_cooldown_seconds=25)
         worker = asyncio.create_task(speech.run())
         try:
             for number, severity in enumerate(("caution", "caution", "urgent", "urgent")):
@@ -117,6 +157,59 @@ class MonitoringTests(unittest.IsolatedAsyncioTestCase):
             worker.cancel()
             await asyncio.gather(worker, return_exceptions=True)
         self.assertEqual(output.await_count, 2)
+
+    async def test_modes2_and3_speak_every_inference_including_repeated_warnings(self):
+        for mode in (2, 3):
+            for calls in (description(), warning()):
+                with self.subTest(mode=mode, kind=calls[1]["function"]["arguments"]):
+                    output = AsyncMock(return_value=True)
+                    await app.run_session(mode, ModeSettings(2, 0.01, 0.01, 5), lambda: b"JPEG",
+                                          AsyncMock(return_value=calls), output, self.world, self.journal,
+                                          max_inferences=3)
+                    self.assertEqual(output.await_count, 3)
+
+    async def test_profile_can_enable_duplicate_warning_suppression(self):
+        output = AsyncMock(return_value=True)
+        await app.run_session(3, ModeSettings(2, 0.01, 0.01, 5, warning_cooldown_seconds=25),
+                              lambda: b"JPEG", AsyncMock(return_value=warning()), output,
+                              self.world, self.journal, max_inferences=3)
+        output.assert_awaited_once()
+
+    async def test_repeat_queued_during_speech_uses_latest_text_without_overlap(self):
+        started = asyncio.Event()
+        release = asyncio.Event()
+        spoken = []
+        active = 0
+
+        async def output(text, expires_at):
+            nonlocal active
+            active += 1
+            self.assertEqual(active, 1)
+            spoken.append(text)
+            try:
+                if len(spoken) == 1:
+                    started.set()
+                    await release.wait()
+                return True
+            finally:
+                active -= 1
+
+        self.world.update_scene(validate_actions(warning()).scene, app.utc_now())
+        speech = app.SpeechOutput(output, self.world, self.journal)
+        deadline = app.time.monotonic() + 5
+        speech.submit(app.Notification(app.utc_now(), "warning", "正面に荷物があります。", "box", "caution"), deadline)
+        worker = asyncio.create_task(speech.run())
+        try:
+            await asyncio.wait_for(started.wait(), 1)
+            speech.submit(app.Notification(app.utc_now(), "warning", "同じ荷物が見えます。", "box", "caution"), deadline)
+            speech.submit(app.Notification(app.utc_now(), "warning", "正面の荷物がまだ見えます。", "box", "caution"), deadline)
+            self.assertEqual(speech.pending.qsize(), 1)
+            release.set()
+            await asyncio.wait_for(speech.pending.join(), 1)
+        finally:
+            worker.cancel()
+            await asyncio.gather(worker, return_exceptions=True)
+        self.assertEqual(spoken, ["正面に荷物があります。", "正面の荷物がまだ見えます。"])
 
     async def test_expired_and_cleared_warnings_are_not_spoken(self):
         for reason in ("expired", "cleared"):

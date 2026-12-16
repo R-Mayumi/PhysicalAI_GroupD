@@ -19,6 +19,7 @@ class ModeSettings:
     frame_interval_seconds: float
     inference_interval_seconds: float
     max_result_age_seconds: float
+    warning_cooldown_seconds: float = 0
 
 
 class MonitoringSettings(StrictModel):
@@ -33,6 +34,7 @@ class Settings(StrictModel):
     speech_connection: Literal["persistent", "per_utterance"] = "persistent"
     speech_volume: int | None = Field(default=None, ge=0, le=10)
     announce_api_cost: bool = True
+    warning_cooldown_seconds: float = Field(default=0, ge=0)
     mode2: MonitoringSettings
     mode3: MonitoringSettings
 
@@ -51,4 +53,5 @@ class Settings(StrictModel):
             frame_interval = monitoring.window_seconds / (monitoring.frames - 1)
         else:
             frame_interval = 1 / default_fps
-        return ModeSettings(monitoring.frames, frame_interval, monitoring.inference_interval_seconds, max_result_age)
+        return ModeSettings(monitoring.frames, frame_interval, monitoring.inference_interval_seconds,
+                            max_result_age, self.warning_cooldown_seconds)

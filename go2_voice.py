@@ -41,6 +41,21 @@ SEND_INTERVAL = 0.05             # 速度指令を約20回/秒送る
 INTENTS = ("forward", "backward", "left", "right", "stop", "stand", "sit")
 LABELS = dict(zip(INTENTS, ("前進", "後退", "左旋回", "右旋回", "停止", "立ち上がる", "伏せる")))
 
+# mcfではerror_codeに動作モードが入る。音声操作で扱う基本モードだけを受け入れる。
+# 非公式の解析資料であり、全機種共通の故障コード表ではない。
+# https://legion1581.github.io/unitree_webrtc_sdk/go2/sport/#current-motion-mode
+MCF_BASIC_MODES = {
+    0: "Idle",
+    100: "FreeWalk",
+    1001: "Damp",
+    1002: "StandUp",
+    1004: "StandDown",
+    1005: "Move",
+    1013: "BalanceStand",
+    2006: "StandDown (lowering)",
+    2010: "ClassicWalk",
+}
+
 
 class SafetyError(RuntimeError):
     """安全条件を満たせない場合に処理を中断するための例外です。"""
@@ -49,9 +64,11 @@ class SafetyError(RuntimeError):
 class SafetyGuard:
     """位置と移動指令の両方を確認します。開始位置は自動リセットしません。"""
 
-    def __init__(self, position, expected_error_code=0):
+    def __init__(self, position, expected_error_code=0, *, allowed_state_codes=None):
         self.origin = tuple(position[:2])
         self.expected_error_code = expected_error_code
+        self.allowed_state_codes = frozenset(
+            (expected_error_code,) if allowed_state_codes is None else allowed_state_codes)
         self.remaining = SAFE_RANGE_M
         self.tripped = False
 
@@ -65,10 +82,10 @@ class SafetyGuard:
             values = (*state["position"], *state["velocity"], state["yaw_speed"])
             if not all(math.isfinite(v) for v in values):
                 raise SafetyError("Go2の状態に無効な数値があるため停止します。")
-            if state["error_code"] != self.expected_error_code:
-                message = (f"Go2の状態コードが許可した開始時の値と異なります。"
-                           f"コード：{state['error_code']}、開始時の許可値：{self.expected_error_code}。")
-                if state["error_code"] == 100 and self.expected_error_code == 0:
+            if state["error_code"] not in self.allowed_state_codes:
+                message = (f"Go2の状態コードが許可範囲外です。"
+                           f"コード：{state['error_code']}、許可値：{sorted(self.allowed_state_codes)}。")
+                if state["error_code"] == 100 and self.allowed_state_codes == {0}:
                     message += "本体の警告を確認し、コード100を許可する場合は --allow-state-code 100 を指定してください。"
                 raise SafetyError(message)
             distance = math.hypot(state["position"][0] - self.origin[0],
@@ -138,6 +155,7 @@ class Robot:
         self.lock = threading.Lock()
         self.states = {}
         self.topic = None
+        self.motion_controller = None
         self.guard = None
         self.watchdog_end = threading.Event()
         self.watchdog = None
@@ -165,12 +183,31 @@ class Robot:
             if not fresh:
                 raise SafetyError("Go2の新しい運動状態を受信できません。")
             self.topic = "rt/sportmodestate" if "rt/sportmodestate" in fresh else fresh[0]
+            allowed_codes = None
+            if allowed_state_code is None:
+                from unitree_sdk2py.comm.motion_switcher.motion_switcher_client import MotionSwitcherClient
+                switcher = MotionSwitcherClient()
+                switcher.SetTimeout(1.0)
+                switcher.Init()
+                mode_code, mode = switcher.CheckMode()  # 取得だけ。モード切替はしない。
+                if mode_code != 0:
+                    raise RuntimeError(f"Go2の運動制御系を確認できません。応答コード：{mode_code}")
+                if not isinstance(mode, dict) or not isinstance(mode.get("name"), str) or not mode["name"]:
+                    raise RuntimeError("Go2の運動制御系の応答が不正です。")
+                self.motion_controller = mode["name"]
+                if self.motion_controller == "mcf":
+                    allowed_codes = MCF_BASIC_MODES
+            # 制御系の取得中にも状態が更新されるため、最新の受信値を使う。
             state = self.state()
-            # 非ゼロ値を正常とは解釈しません。明示指定された開始時の値だけを固定します。
+            # 旧オプションを明示した場合は、開始時の0または100に固定する。
             expected_code = 100 if allowed_state_code == 100 and state["error_code"] == 100 else 0
-            self.guard = SafetyGuard(state["position"], expected_error_code=expected_code)
+            self.guard = SafetyGuard(state["position"], expected_error_code=expected_code,
+                                     allowed_state_codes=allowed_codes)
             self.guard.check(state, time.monotonic())
-            if expected_code:
+            if allowed_codes is not None:
+                print(f"運動制御系：mcf、状態コード：{state['error_code']} "
+                      f"（{MCF_BASIC_MODES[state['error_code']]}）。基本モード間の変化を許可します。")
+            elif expected_code:
                 print("注意：意味が未確認の状態コード100を明示指定により許可しています。"
                       "正常動作を保証するものではありません。コードが変わった場合は停止します。")
             print(f"Go2に接続しました。網カード：{net_if}、運動API：{version}")
@@ -366,7 +403,7 @@ def main(argv=None):
     parser.add_argument("--net-if", metavar="網カード",
                         help="Go2接続用。省略時はGO2_NET_IF環境変数、.env、自動検出の順")
     parser.add_argument("--allow-state-code", type=int, choices=(100,), metavar="100",
-                        help="本体の警告確認後、開始時の状態コード100を個別に許可。コード変化時は停止")
+                        help="旧方式：自動判定を使わず開始時の0または100に固定。コード変化時は停止")
     parser.add_argument("--device", metavar="マイク", help="入力マイクの番号または名前")
     parser.add_argument("--list-devices", action="store_true", help="入力マイクの一覧を表示して終了")
     parser.add_argument("--seconds", type=float, default=5.0, metavar="秒", help="録音時間。既定は5秒")

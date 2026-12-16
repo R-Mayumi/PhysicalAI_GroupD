@@ -9,7 +9,7 @@ import sys
 import tempfile
 import threading
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import ANY, Mock, patch
 
 import speech_input
 import voice_client
@@ -206,7 +206,7 @@ class PipelineTests(unittest.TestCase):
         with patch.object(speech_input,'legacy',return_value=app):
             self.assertEqual(speech_input.transcribe(args),'周り見て')
         app.load_whisper_model.assert_called_once_with('auto')
-        app.record.assert_called_once_with(5,app.microphone.return_value)
+        app.record.assert_called_once_with(5,app.microphone.return_value,progress=ANY)
         app.transcribe_speech.assert_called_once_with(app.load_whisper_model.return_value,app.record.return_value)
 
 

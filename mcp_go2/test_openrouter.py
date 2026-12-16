@@ -6,6 +6,8 @@ import io
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -67,7 +69,7 @@ class ApiTests(unittest.TestCase):
         self.assertNotIn(b'test-only-key', request.data)
 
     def test_http_errors_are_sanitized_and_never_retried(self):
-        for status in (401,402,429,500):
+        for status in (401,402,404,429,500):
             error = urllib.error.HTTPError(api.BASE, status, 'private-provider-detail', {}, io.BytesIO(b'private-key-echo'))
             opener = Mock(); opener.open.side_effect=error
             with patch.dict(os.environ, {'OPENROUTER_API_KEY':'private-key'}), patch.object(api.urllib.request,'build_opener',return_value=opener):
@@ -75,6 +77,24 @@ class ApiTests(unittest.TestCase):
                     api.post('chat/completions', {}, self.root)
             self.assertNotIn('private', str(caught.exception))
             self.assertEqual(opener.open.call_count,1)
+
+    def test_parameter_404_identifies_stage_without_exposing_response(self):
+        for endpoint, stage in [('audio/transcriptions', '音声認識'), ('chat/completions', '指示解釈')]:
+            with self.subTest(endpoint=endpoint):
+                body = json.dumps({'error': {'message':
+                    'No endpoints found that can handle the requested parameters. private-key-echo'}}).encode()
+                error = urllib.error.HTTPError(api.BASE+endpoint, 404, 'private-detail', {}, io.BytesIO(body))
+                opener = Mock()
+                opener.open.side_effect = error
+                with patch.dict(os.environ, {'OPENROUTER_API_KEY':'private-key'}), \
+                        patch.object(api.urllib.request, 'build_opener', return_value=opener):
+                    with self.assertRaisesRegex(ValueError, 'HTTP 404') as caught:
+                        api.post(endpoint, {}, self.root)
+                message = str(caught.exception)
+                self.assertIn(stage, message)
+                self.assertIn('送信パラメーター', message)
+                self.assertNotIn('private', message)
+                self.assertEqual(opener.open.call_count, 1)
 
     def test_redirect_never_forwards_credentials(self):
         with self.assertRaisesRegex(ValueError, '認証情報'):
@@ -106,7 +126,7 @@ class ApiTests(unittest.TestCase):
         with patch.object(api,'post',return_value=reply()) as post:
             self.assertEqual(api.choose_tool('お手',DEFINITIONS,ROOT,{}), ('action',{'name':'shake_hand'}))
         payload = post.call_args.args[1]
-        self.assertFalse(payload['parallel_tool_calls'])
+        self.assertNotIn('parallel_tool_calls',payload)
         self.assertTrue(payload['provider']['require_parameters'])
         self.assertIn('勝手に動作を追加',payload['messages'][0]['content'])
 
@@ -134,6 +154,46 @@ class ApiTests(unittest.TestCase):
         legacy.assert_not_called()
         self.assertEqual(send.call_args.args, (b'audio','wav',self.root,'test-stt',30))
 
+    def test_transcription_child_does_not_require_mcp_or_jsonschema(self):
+        audio = self.root/'command.wav'
+        audio.write_bytes(b'test-audio')
+        (self.root/'.env').write_text('OPENROUTER_API_KEY=test-only-key\n')
+        program = '''
+import importlib.abc
+import json
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+class NoMcpDependencies(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname.split('.')[0] in ('mcp', 'jsonschema'):
+            raise ModuleNotFoundError("No module named '" + fullname + "'", name=fullname)
+
+sys.meta_path.insert(0, NoMcpDependencies())
+sys.path.insert(0, sys.argv[1])
+import openrouter_api as api
+import speech_input
+
+response = Mock()
+response.read.return_value = json.dumps({'text': '前に進んで'}).encode('utf-8')
+response.__enter__ = Mock(return_value=response)
+response.__exit__ = Mock(return_value=False)
+opener = Mock()
+opener.open.return_value = response
+args = SimpleNamespace(project_root=Path(sys.argv[2]), audio_file=Path(sys.argv[3]),
+                       speech_engine='openrouter', stt_model='test-stt', openrouter_timeout=1)
+with patch.object(api.urllib.request, 'build_opener', return_value=opener):
+    text = speech_input.transcribe(args)
+print(json.dumps({'text': text}, ensure_ascii=False))
+'''
+        result = subprocess.run(
+            [sys.executable, '-B', '-c', program, str(Path(__file__).resolve().parent),
+             str(self.root), str(audio)], capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), {'text': '前に進んで'})
+
     def test_missing_key_prevents_microphone_access(self):
         args = SimpleNamespace(project_root=self.root,audio_file=None)
         with patch.object(speech_input,'legacy') as legacy:
@@ -160,7 +220,7 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
         @asynccontextmanager
         async def connection(args): yield client
         args = voice_client.parser().parse_args(['--text','お手','--interpreter','openrouter'])
-        async def execute(*args): return {'exit_code':0,'feedback':['指令送信完了']}
+        async def execute(*args, **kwargs): return {'exit_code':0,'feedback':['指令送信完了']}
         with patch.object(voice_client,'connection',connection), patch.object(voice_client,'choose_remote',return_value=('action',{'name':'shake_hand'})) as choose, patch.object(voice_client,'execute',side_effect=execute):
             result = await voice_client.run(args)
         choose.assert_called_once()

@@ -126,7 +126,7 @@ class RealTests(unittest.TestCase):
         original_state = bot.state
         bot.state = lambda: {**original_state(), 'error_code': 1001}
         bot.execute_action(plan('立ち上がって')['actions'][0])
-        self.assertEqual(bot.client.calls, [('StandUp',), ('StopMove',)])
+        self.assertEqual(bot.client.calls, [('StandUp',)])
 
     def test_stand_stops_if_state_changes_from_1001_to_unallowed_1003(self):
         bot = robot(self.clock)
@@ -142,7 +142,8 @@ class RealTests(unittest.TestCase):
         with self.assertRaises(app.SafetyError):
             bot.execute_action(plan('立ち上がって')['actions'][0])
         self.assertTrue(bot.guard.tripped)
-        self.assertEqual(bot.client.calls, [('StandUp',), ('StopMove',)])
+        self.assertEqual(bot.client.calls.count(('StandUp',)), 1)
+        self.assertEqual(bot.client.calls[-1], ('StopMove',))
 
     def test_actual_range_and_total_distance_guard(self):
         bot = robot(self.clock)
@@ -316,6 +317,8 @@ class StateCodeTests(unittest.TestCase):
                                               yaw_speed=0, mode=0, error_code=code)
                     client = Mock()
                     client.GetServerApiVersion.return_value = (0, 'test')
+                    switcher = Mock()
+                    switcher.CheckMode.return_value = (0, {'name':'legacy'})
                     def subscriber(topic, kind):
                         return SimpleNamespace(Init=lambda callback, size: callback(message), Close=Mock())
                     modules = {
@@ -323,6 +326,8 @@ class StateCodeTests(unittest.TestCase):
                             ChannelFactoryInitialize=Mock(), ChannelSubscriber=subscriber),
                         'unitree_sdk2py.idl.unitree_go.msg.dds_': SimpleNamespace(SportModeState_=object),
                         'unitree_sdk2py.go2.sport.sport_client': SimpleNamespace(SportClient=lambda: client),
+                        'unitree_sdk2py.comm.motion_switcher.motion_switcher_client': SimpleNamespace(
+                            MotionSwitcherClient=lambda: switcher),
                     }
                     settings = {} if policy == 'default' else {'allowed_state_code': policy}
                     with patch.dict(sys.modules, modules), patch.object(app.time, 'sleep'), \

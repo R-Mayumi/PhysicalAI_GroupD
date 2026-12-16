@@ -56,10 +56,11 @@ class EventLog:
 
 
 class StatePolicy:
-    """番号の意味を内蔵しない。利用者が実機で照合したmode/error_codeの組で判定。"""
-    def __init__(self, document):
-        if document.get('verified_on_robot') is not True or not document.get('robot_firmware'):
+    """カスタム状態表、または識別できた制御系の内蔵ルールで動作を判定。"""
+    def __init__(self, document, *, require_robot_verification=True):
+        if require_robot_verification and (document.get('verified_on_robot') is not True or not document.get('robot_firmware')):
             raise ValueError('状態表には実機照合済みの印と機体・ファームウェア情報が必要です。')
+        self.source = document.get('source', 'custom_state_policy')
         self.states = document['states']
         self.actions = document['actions']
         self.active = None
@@ -94,6 +95,42 @@ class StatePolicy:
     @property
     def codes(self):
         return {code for match in self.states.values() for code in match['error_code']}
+
+    @classmethod
+    def for_controller(cls, name):
+        """CheckModeでmcfと識別できた場合のみ使用。実機照合済みの表とは区別する。
+
+        対応名の参考（非公式の制御系解析）:
+        https://legion1581.github.io/unitree_webrtc_sdk/go2/sport/#current-motion-mode
+        """
+        if name != 'mcf':
+            return None
+        states = {
+            'ready': {'mode':[0], 'error_code':[100, 1013, 2010]},
+            'moving': {'mode':[0], 'error_code':[1005]},
+            'locked': {'mode':[0], 'error_code':[1002]},
+            'lying': {'mode':[0], 'error_code':[1004]},
+            'damping': {'mode':[0], 'error_code':[1001]},
+            'lowering': {'mode':[0], 'error_code':[2006]},
+            'sitting': {'mode':[0], 'error_code':[1007]},
+            'waving': {'mode':[0], 'error_code':[1006]},
+            'idle': {'mode':[0], 'error_code':[0]},
+        }
+
+        def rule(start, complete, *, skip=(), transient=(), timeout=8):
+            return {'allow_from':list(start), 'skip_from':list(skip), 'transient':list(transient),
+                    'complete':list(complete), 'timeout_s':timeout}
+
+        actions = {action:rule(['ready', 'locked'], ['ready', 'moving'], timeout=3)
+                   for action in ('forward', 'backward', 'left', 'right')}
+        actions.update({
+            'stand':rule(['lying', 'damping', 'sitting'], ['ready', 'locked'], skip=['ready', 'locked']),
+            'sit':rule(['ready', 'locked'], ['lying', 'damping'], skip=['lying', 'damping'], transient=['lowering']),
+            'sit_down':rule(['ready', 'locked'], ['sitting'], skip=['sitting']),
+            'shake_hand':rule(['ready', 'locked'], ['ready'], transient=['waving']),
+        })
+        return cls({'source':'builtin_mcf', 'states':states, 'actions':actions},
+                   require_robot_verification=False)
 
     def classify(self, state):
         matches = []
