@@ -1,6 +1,8 @@
 # 大学PC 第三〜六部 Native移植の入口
 
-更新: 2026-12-15 JST
+更新: 2026-12-16 JST
+
+[R2の引渡し資産４点](r2_handover/README.md)：`NO1_RECREATE_NATIVE_INPUTS_R2.tar.gz`、[R2再構築・操作手順書](r2_handover/REBUILD_AND_OPERATE_R2.md)、[追加監査の要件別照合表](r2_handover/ADDITIONAL_AUDIT_REQUIREMENTS.md)、[REQUIREMENT_COVERAGE.md](r2_handover/REQUIREMENT_COVERAGE.md)。文書とアーカイブをまとめた引渡し先、ハッシュ、未検証範囲も記載した。
 
 [最新：調査漏れの追加監査・R2補修](RECREATE_SIM_20261215_AUDIT.md)。停止検出・stale ready・HTTP本文保全・総期限の4不備を修正し、通常入口から非運動P01と実LLMの実行/STOPを検証した。前回P02の事前記録不足は明記して残す。運用入口は監査作業先`artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/RECREATE_SIM.sh`。
 

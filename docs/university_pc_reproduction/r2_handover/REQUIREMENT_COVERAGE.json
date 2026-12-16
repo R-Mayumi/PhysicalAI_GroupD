@@ -1,0 +1,552 @@
+{
+  "instruction_steps": 40,
+  "additional_motion_trials": 0,
+  "rows": [
+    {
+      "id": "L13.1",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L13_既設第三部・配布資産照合.md",
+      "requirement": "最新大学報告963777b…と現PCの実パスを確認。既設Workspaceは `/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD` を候補とし、実在を確認。旧Bのvenvリンクも確認し、欠落時のみlockから独立再生成する。",
+      "status": "既存実測・照合済",
+      "audit_note": "既設第三部/旧B venv実パスを確認。第三部は再buildしない。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L13_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L13"
+    },
+    {
+      "id": "L13.2",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L13_既設第三部・配布資産照合.md",
+      "requirement": "添付PACKAGE_LIST.mdの期待SHAと受領ZIP_SHA256.txtを照合し、3 ZIPのSHA、CRC、パス/リンク/重複安全性、展開後RELEASE_MANIFESTを確認。PUBLIC_REFERENCE.tsv、SOURCE_PROVENANCE.tsv、EXTERNAL_ASSETS.tsvを確認。3 ZIPは読み取り原本とNativeコピーに分離する。",
+      "status": "既存実測・照合済",
+      "audit_note": "3 ZIP/CRC/安全性、151原本、133採用元、公開6文書の照合。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L13_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L13"
+    },
+    {
+      "id": "L13.3",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L13_既設第三部・配布資産照合.md",
+      "requirement": "CPU/GPU/RAM/空き/Conda prefix/overlay/SDK/CMake/Controller/venv/描画を実測。既設第三部の技能・Schemaを固定SHAと照合。N02バイナリのSHAはNative生成物の期待値にしない。",
+      "status": "既存実測・照合済",
+      "audit_note": "CPU/RAM/ABI台帳とVulkan/GPU照会を対応。N02 binary SHAを現地期待値にしない。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L13_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L13"
+    },
+    {
+      "id": "L13.4",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L13_既設第三部・配布資産照合.md",
+      "requirement": "L10の設計解釈をΔX=X_end−X_startと記録。既報0.503088/0.512475mと他の実測を照合し、既存L10 FAIL表を保全した追記を作る。元ログ確認が可能ならENV-06を再評価。再運動は不要。ENV-09は承認・実担当統合証拠なしならBLOCKED。",
+      "status": "既存実測・照合済",
+      "audit_note": "新ΔX基準で旧2試行を再評価、旧判定保全、再運動なし、ENV09維持。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L13_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L13"
+    },
+    {
+      "id": "L14.1",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L14_Native共通実行基盤.md",
+      "requirement": "既設Conda prefix・ROS overlayを明示sourceし、rclpy/ROS型・SDK・Python・NumPy・共有libの実ロードを記録。system/Condaの混在をldd等で点検。既存環境をdowngradeしない。",
+      "status": "既存実測・照合済",
+      "audit_note": "ROS/SDKのPython・NumPy分離を実import/mapsで確認。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L14_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L14"
+    },
+    {
+      "id": "L14.2",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L14_Native共通実行基盤.md",
+      "requirement": "専用user/PID/net namespaceでlo、routeなし、Domain1、LOCALHOST_ONLY、rmw_fastrtps_cppを実測。第四/六部は明示Fast DDS XML解除の採用設定、第五部は第三部profile XMLを実パス確認。R7公式Cycloneとは用途別に分離。",
+      "status": "既存実測・照合済",
+      "audit_note": "user/PID/net分離、lo/外部routeなし。第4/6部XML解除、第5部XML指定。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L14_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L14"
+    },
+    {
+      "id": "L14.3",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L14_Native共通実行基盤.md",
+      "requirement": "原本契約19項目と試験用5 Topicの正常/不正各1件、UTF-8原文・型・QoS RELIABLE/VOLATILE/KEEP_LAST10・意味検査を確認。必要な独立依存を補い再試験。",
+      "status": "既存実測・照合済",
+      "audit_note": "契約19/19、2設定各5Topic10件。設定KEEP_LAST10とremote未知/depth0を区別。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L14_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L14"
+    },
+    {
+      "id": "L14.4",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L14_Native共通実行基盤.md",
+      "requirement": "描画・所有PID回収・外部経路なしを確認。ホスト推論workerとの共有ディレクトリのみを境界とする。",
+      "status": "既存実測・照合済",
+      "audit_note": "EGL描画、process/socket回収。host推論との境界はshared mailbox。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L14_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L14"
+    },
+    {
+      "id": "L15.1",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L15_Native LLM Runtime.md",
+      "requirement": "DEPENDENCY_INVENTORY.md記載の固定rev f9f88ac3e234be915e23811a6d28ea287bdb927eのGGUFを既存正規資産優先で取得。2,707,513,696 bytes、SHA 25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418cを照合。別モデル代用なし。",
+      "status": "既存実測・照合済",
+      "audit_note": "固定rev/bytes/SHA一致、R2では正規GGUFのlink再利用。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L15_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L15"
+    },
+    {
+      "id": "L15.2",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L15_Native LLM Runtime.md",
+      "requirement": "llama.cpp候補59b716523f1ba73be12a9f0f51eb4c072b7fa523を独立取得し、完全commit・build flags・ライセンス・生成物SHAを記録。Vulkan headers/loader/glslc不足は独立prefixで解消。CMake Release GGML_VULKAN=ON、llama-serverを構築。Windows DLLは使わない。Vulkan不成立ならCPU版を別条件で構築・検収し、性能同等と称さない。",
+      "status": "追加確認済",
+      "audit_note": "R2の新rootでもNative Vulkan実行体をsourceから再build。Windows同一性の主張なし。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L15_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L15"
+    },
+    {
+      "id": "L15.3",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L15_Native LLM Runtime.md",
+      "requirement": "127.0.0.1:19677のみ（競合時は他者を止めず設定差分を記録）、alias l06-qwen、ctx4096、threads5、parallel1、gpu layers99、no-warmup、UI/MCP proxy無効、reasoning-budget0 / reasoning-format deepseekを原本とCLIで確認。CPU時gpu layers0等の差分を明記。",
+      "status": "既存実測・照合済",
+      "audit_note": "host127.0.0.1、固定CLI/profile、GPU33/33layer、ctx4096/thread5。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L15_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L15"
+    },
+    {
+      "id": "L15.4",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L15_Native LLM Runtime.md",
+      "requirement": "/health、/props、/v1/chat/completionsで原本API body（temperature0 seed42 max_tokens140 cache_prompt false enable_thinking false strict JSON Schema HTTP80秒）を実測。生応答、thinkingの有無、終端理由、JSON検査、ロード/推論時間、RAM/GPU、同時稼働余裕を記録。擬似応答で実LLM成功にしない。CLI差分は意味を維持できる場合のみ記録して適用。",
+      "status": "不足発見→補修済",
+      "audit_note": "HTTP異常本文欠落と総期限を追加修正・実測。実LLM7.395秒、実HTTP80.0016秒timeout。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L15_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L15"
+    },
+    {
+      "id": "L16.1",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L16_第四部 観測Simulator.md",
+      "requirement": "第四部ZIPのREADMEに従いobserve/CMakeLists.txt、observe/mujoco、l06/stage/tools/sim_session.shを確認。MuJoCo C++3.3.6、unitree_sdk2_DIR、Boost、iceoryx include、RPATHを既設第三部に接続。独立buildでconfigure/build/link、lddを確認。",
+      "status": "追加確認済",
+      "audit_note": "R2の新rootで原本観測C++のconfigure/build/ldd成功。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L16_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L16"
+    },
+    {
+      "id": "L16.2",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L16_第四部 観測Simulator.md",
+      "requirement": "Scene/meshの原本SHAを保全し、第四部固有観測をロード。第五部7方向測距で代用しない。第三部通常Simulatorとの並行起動は禁止。",
+      "status": "既存実測・照合済",
+      "audit_note": "第四部固有scene/mesh原本一致。今回監査ではSimulator起動なし。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L16_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L16"
+    },
+    {
+      "id": "L16.3",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L16_第四部 観測Simulator.md",
+      "requirement": "隔離内で固定scene、有限状態、必要な状態feedbackと固定技能参照を実測。ここでは正入力/技能dispatch 0。観測器起動だけで閉ループ成立にしない。",
+      "status": "既存実測・照合済",
+      "audit_note": "既存L16の有限/新鮮観測・実SDK受信・dispatch0/回収を参照。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L16_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L16"
+    },
+    {
+      "id": "L17.1",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L17_第四部 Planner・mailbox.md",
+      "requirement": "l07/PROTOTYPE_{START,STOP,VERIFY}.ps1、L06_RUNTIME.ps1、l06/run_windows.ps1、prototype_wsl.sh、session_result.pyの実行経路を読む。Windows Process/Job、wsl.exe、UNC、固定パスをNative所有PID・終了コードへ移植。",
+      "status": "不足発見→補修済",
+      "audit_note": "通常入口は前回読取り操作だけ。今回P01と実LLMの入口/STOPを実測。P02 STOPはmarker fixtureまで。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L17_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L17"
+    },
+    {
+      "id": "L17.2",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L17_第四部 Planner・mailbox.md",
+      "requirement": "隔離外workerからホストloopback serverへ接続。共有試行別mailboxで *.request をIDごと1回、*.started、*.answer、props.json、ready、doneを原本規約通り処理。answerは原子的rename、timeout、重複、古いファイル、異常応答、終了回収を検査。隔離側にhost HTTP経路を追加しない。",
+      "status": "不足発見→補修済",
+      "audit_note": "終了済みready誤選択、HTTP異常本文欠落、総期限未設定を修正。重複/80秒/分割応答も実HTTP fixture。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L17_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L17"
+    },
+    {
+      "id": "L17.3",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L17_第四部 Planner・mailbox.md",
+      "requirement": "Planner拒否6件・binding3件を含む原本契約、状態鮮度、回廊、no-dispatchを確認。fixtureと実LLMを区別し、raw応答を補正して合格にしない。L07-G04の未成立（自然言語制約、完了済みgoal再入）を保全。正入力/dispatch 0。",
+      "status": "既存実測・照合済",
+      "audit_note": "拒否6/binding3、実LLM拒否、production admission12fixture。既知G04 FAILを維持。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L17_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L17"
+    },
+    {
+      "id": "L18.1",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L18_第四部 L07閉ループ検収.md",
+      "requirement": "Native版の起動/停止/検収入口を確定し、session別ログ、所有PID、状態観測、固定技能とSchemaのSHAを照合。原本のL07手順を読み、正式試行前に隔離、立位、鮮度、回廊、拒否経路を確認。",
+      "status": "既存実測・照合済",
+      "audit_note": "事前plan/freeze、隔離/立位/鮮度/拒否は旧rootの現地証拠で確認。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L18_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L18"
+    },
+    {
+      "id": "L18.2",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L18_第四部 L07閉ループ検収.md",
+      "requirement": "原本P05の独立3試行＋拒否試行を実施。実LLM→Intent/Goal→World State→Planning→Action→固定技能→実測Feedback→TASK_COMPLETEを別々に記録。閉ループ3回中2回以上の原基準。任意距離・連続技能・実機は禁止。",
+      "status": "停止規則により中止",
+      "audit_note": "初回FAIL後trial2/3中止、2/3未達。漏れではなく停止規則による未実施。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L18_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L18"
+    },
+    {
+      "id": "L18.3",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L18_第四部 L07閉ループ検収.md",
+      "requirement": "物理判定はΔX0.50〜0.53m、横偏差最大0.10m、正入力8秒以内、最後1秒最大水平速度0.01m/s以下、実立位、観測鮮度0.6秒以内。停止観測不可はFAIL。異常時は安全な回収を優先し後続運動停止、証拠保存。実測のないTASK_COMPLETEを成功扱いしない。",
+      "status": "既知FAIL維持",
+      "audit_note": "ΔX0.499826mでFAIL。停止/立位/他閾値成立。閾値/技能変更や再試行なし。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L18_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L18"
+    },
+    {
+      "id": "L18.4",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L18_第四部 L07閉ループ検収.md",
+      "requirement": "N02 PARTIAL/L07-G04 FAILと現地結果を分離。拒否試行でdispatch0を確認。",
+      "status": "既存実測・照合済",
+      "audit_note": "N02 PARTIAL/G04 FAILと現地結果を分離。拒否trial dispatch0。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L18_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L18"
+    },
+    {
+      "id": "L19.1",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L19_第五部 SCAN_01静止測距.md",
+      "requirement": "P01_SCAN_01/P01_START.ps1、SCAN_01.sh、src/isolated.sh、src/simulator.pyを読む。Native監督へ接続し、第三部/第四部root、go2_sim/go2_contract、ROS Python ABIを分離。MuJoCo Python3.17.0、NumPy2.2.6、glfw2.11.0、PyOpenGL3.1.10。ROS側はConda prefixのNumPyを維持。",
+      "status": "既存実測・照合済",
+      "audit_note": "専用PythonとROS ABIを分離、第五部はMuJoCo Python3.17。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L19_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L19"
+    },
+    {
+      "id": "L19.2",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L19_第五部 SCAN_01静止測距.md",
+      "requirement": "scan XMLの生成は作業コピーのみ。既存l01_front_range1本と専用scan_range_0〜6の7本を区別。4場面A全方向非交差、B中央反射、C中央非交差/側方反射、D欠測注入を実行し、4画像と生測距を保存。",
+      "status": "既存実測・照合済",
+      "audit_note": "既存1rayと専用7rayを区別。4場面/4画像/生値、原本XML保全。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L19_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L19"
+    },
+    {
+      "id": "L19.3",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L19_第五部 SCAN_01静止測距.md",
+      "requirement": "原本DetectionResultのSchema/意味検査、独立ROS送受信5件（原本のケースに従う）、World State更新・0.6秒失効・欠測UNKNOWNを計測。Guide/走行入口起動なし、dispatch0。ray非交差は回廊安全保証ではない。",
+      "status": "既存実測・照合済",
+      "audit_note": "独立ROS5件/契約、4更新4失効、欠測。Guide/技能0。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L19_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L19"
+    },
+    {
+      "id": "L20.1",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L20_第五部 認知連携.md",
+      "requirement": "第五部採用L07_PROTOTYPEと第四部L06/L07のSOURCE_PROVENANCEを比較。旧01079e0…と現e3ee5add…の対応は文書改訂と実装版を区別し、採用実装の同一性を根拠で確認。",
+      "status": "既存実測・照合済",
+      "audit_note": "第五部依存SHAと採用planner/元worker一致。文書commit差と実装差を区別。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L20_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L20"
+    },
+    {
+      "id": "L20.2",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L20_第五部 認知連携.md",
+      "requirement": "試行別mailboxとNative workerで4場面のDetectionResult、World State、TTL、欠測、Planner実出力を原本通り記録。推論時と観測時の時計・鮮度を区別する。古い状態を新規に見せない。",
+      "status": "連携済・D応答FAIL",
+      "audit_note": "4場面実LLM/TTL/欠測を記録。D finish=length、原本evaluator exit0と応答FAILを分離。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L20_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L20"
+    },
+    {
+      "id": "L20.3",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L20_第五部 認知連携.md",
+      "requirement": "前進提案も含めモデルの生出力を保存。全場面で前進が選ばれても修正・隠蔽しない。測距/Plannerに実行権限を付与せず、正入力/技能dispatch0。",
+      "status": "既存実測・照合済",
+      "audit_note": "A-Cの前進提案もraw保全、補正/dispatchなし。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L20_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L20"
+    },
+    {
+      "id": "L21.1",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L21_第六部 P01非運動.md",
+      "requirement": "ACT_01_FINAL/A02とA03_R04/implementation/p01.sh、tests/run_isolated.sh、src/{adapter,executors,ros_node}.pyを読み、固定契約・意味検査・許可ID・重複・busy・timeoutを保全。Conda Python、Humble API/QoS戻り値の差分のみ互換修正する。",
+      "status": "既存実測・照合済",
+      "audit_note": "契約/binding/auth/busy/duplicatesを保全。R2のAction差分は取消markerだけ。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L21_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L21"
+    },
+    {
+      "id": "L21.2",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L21_第六部 P01非運動.md",
+      "requirement": "/groupd/action_request、/groupd/action_resultのString UTF-8 JSON、RELIABLE/VOLATILE/KEEP_LAST10。独立Subscriber/Clientで実endpointとQoS、wire原文一致、同一request_id、正常fixtureと不正拒否、相手不在、送信前失敗、応答timeout、正常Context回収を原本のケースで実測。",
+      "status": "追加確認済",
+      "audit_note": "通常入口から原本P01全4ケースとSTOP中断130を確認。中断を合格数に含めない。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L21_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L21"
+    },
+    {
+      "id": "L21.3",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L21_第六部 P01非運動.md",
+      "requirement": "A02 A–Hの原本試験も実施し、既報18 schema-valid結果は比較値であり現地件数を記録。fixture dispatchと実技能を区別し、実技能0、SUCCEEDED0、Simulator/Controller/LLM起動0、物理Topic publish0。",
+      "status": "追加確認済",
+      "audit_note": "通常入口A02 fixture実18結果、SUCCEEDED0/実技能0/物理Topic0/Simulator0。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L21_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L21"
+    },
+    {
+      "id": "L22.1",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L22_第六部 P02静止・時刻・鮮度.md",
+      "requirement": "A03_R06/implementation/{run_acceptance.sh,run_trial.sh,supervisor.sh,verify_formal.py,freeze_and_accept.sh,check_integrity.sh}、lifecycle/record/observe_trial/geometry/wire_checkを読む。固定/home/spic、Path.home、旧出力先/凍結台帳を現地設定に分離。旧PASSファイルを流用せず、現地fingerprints.preと凍結manifestを生成する。",
+      "status": "過去の事前記録不足",
+      "audit_note": "専用fingerprints.preと同期状態の事前snapshotは不足。事前native freeze/L13 baselineは存在。R2は今後64指紋pre/afterを採取。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L22_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L22"
+    },
+    {
+      "id": "L22.2",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L22_第六部 P02静止・時刻・鮮度.md",
+      "requirement": "原本P02を隔離下で実行。実立位・5秒以上安定待機、水平/Z変動各0.005m以下、正入力0、運動要求0、技能dispatch0、鮮度0.6秒以内。原本回廊計算、有限状態、通信準備、終了順と回収を同一試行で確認。",
+      "status": "既存実測・照合済",
+      "audit_note": "同一P02の5.172秒立位、XY/Z/回廊/鮮度/要求0/dispatch0/正常回収は実測PASS。R2で再走行なし。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L22_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L22"
+    },
+    {
+      "id": "L22.3",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L22_第六部 P02静止・時刻・鮮度.md",
+      "requirement": "realtime/monotonic（必要に応じRAW）、ROS受信間隔・終端鮮度、同じ窓のLowState/LowCmd・CPU・PCAP drop・時計後退を記録。完結したgapと終端未復帰gapを区別。systemd-timesyncd等は変更しない。service_workflow_passive.shを通常入口にしない。",
+      "status": "追加集計・測定制限あり",
+      "audit_note": "同じ6.237秒窓のLowState/LowCmdと終端tail3.943msを追加集計。CPUは同試行の窓前平均値のみ。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L22_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L22"
+    },
+    {
+      "id": "L22.4",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L22_第六部 P02静止・時刻・鮮度.md",
+      "requirement": "異常時は静止試験を停止し証拠を保全、原因別修正後に再検証。鮮度閾値変更禁止。",
+      "status": "既存実測・照合済",
+      "audit_note": "元P02異常なし。閾値/時刻同期変更なし。監査はmetadata/通信試験だけ。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L22_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L22"
+    },
+    {
+      "id": "L23.1",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L23_第六部 正式仮想検収・総合引渡し.md",
+      "requirement": "P04の別途明示承認がなければ運動はBLOCKED。静止までの結果・第四/五部・総合引渡しは継続する。承認があってもP01/P02現地PASS、凍結manifest、隔離、固定Scene/回廊、観測・停止経路を実測確認するまで運動しない。",
+      "status": "承認待ち",
+      "audit_note": "Roy承認なしP04 BLOCKED。今回監査や非運動PASSは承認ではない。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L23_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L23"
+    },
+    {
+      "id": "L23.2",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L23_第六部 正式仮想検収・総合引渡し.md",
+      "requirement": "承認範囲内で原本A03_R06のT01→T02→T03を独立試行。先行不成立時は後続停止。原本固定条件、request_id、wire一致、dispatch1（拒否系は原本通り0）、状態鮮度、LowState/LowCmd、回廊、計測窓を保存。固定技能はtimeout -k 3s 27s等の原本入口を保持。任意引数や連続技能禁止。",
+      "status": "意図した未実施",
+      "audit_note": "正式T01-T03は未実施。承認後の正式freeze/path整合も未完。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L23_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L23"
+    },
+    {
+      "id": "L23.3",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L23_第六部 正式仮想検収・総合引渡し.md",
+      "requirement": "ΔX0.50〜0.53m、横偏差最大0.10m、正入力8秒以内、終端1秒最大水平速度0.01m/s以下、実立位、鮮度0.6秒以内、回収を確認。計算離隔負値と実接触を区別。中止・neutral・exit成功は物理停止証明ではない。SUCCEEDEDは物理・契約証拠が揃う場合のみ、観測不能はFAILED/原本reason、stop_confirmedは原本意味規則に従う。異常後自動再運動なし。",
+      "status": "意図した未実施",
+      "audit_note": "第六部正式の物理判定は未実施。第四部の停止観測で代替しない。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L23_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L23"
+    },
+    {
+      "id": "L23.4",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L23_第六部 正式仮想検収・総合引渡し.md",
+      "requirement": "verify_formal.py、現地freeze_and_accept/check_integrityで現地証拠を判定。N02 T01 PASS/T02 FAIL/T03 BLOCKEDとACT_01 PARTIAL_VALIDATED/A03総合FAILは保存し、現地結果を別表にする。",
+      "status": "基準機結果保全・正式未実施",
+      "audit_note": "N02 T01 PASS/T02 FAIL/T03 BLOCKED、PARTIAL_VALIDATED/A03 FAILを保全。正式検収は承認後。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L23_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L23"
+    },
+    {
+      "id": "L23.5",
+      "instruction": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L23_第六部 正式仮想検収・総合引渡し.md",
+      "requirement": "L13〜L23、各部の機能・正式検収・未解決を一覧化。README、REBUILD_AND_OPERATE.md、Conda lock、依存/取得台帳、patch、起動停止コマンド、唯一の通常入口、証拠manifest、N01再構築用の可搬資産を作る。旧B venv等への依存と再生成方法を明記。第三部ENV-09と第七部・実機安全は別課題。GitHub/OneDriveへの自動公開なし。",
+      "status": "不足発見→引渡し補修",
+      "audit_note": "前回の引渡しPASSは入口検証不足だった。R2可搬資産/通常入口/追加証拠を整備。N01本体の検収は未実施。",
+      "baseline_report": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/reports/L23_REPORT.md",
+      "baseline_raw_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L23"
+    }
+  ],
+  "document_created_jst": "2026-12-16",
+  "measurement_date_jst": "2026-12-15",
+  "coverage_meaning": "40/40 instruction steps mapped, not 40 successful acceptances",
+  "source_json": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/reports/REQUIREMENT_COVERAGE.json",
+  "source_json_sha256": "f2468f49bbb116bd35fe631b0fb7a4f0710d0e88e0f8ace3807dea66467a6e79",
+  "original_instruction_texts_verified": true,
+  "additional_audit_mapping": [
+    {
+      "id": "A01",
+      "requirement_ids": [
+        "L17.1",
+        "L22.4"
+      ],
+      "subject": "通常STOPのAction停止marker見落とし",
+      "result_and_limits": "isolation.jsonとnamespace.logの両形式へ停止通知。終了済み試行は除外。P02形式は非運動fixtureで確認し、R2 P02の実停止は未実施。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/lifecycle_baseline/result.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/lifecycle_patched-verified/result.json"
+      ]
+    },
+    {
+      "id": "A02",
+      "requirement_ids": [
+        "L17.1",
+        "L21.2"
+      ],
+      "subject": "P01通常入口と実行中STOP",
+      "result_and_limits": "原本4ケースとA02を入口から実行。STOPは約0.479秒、終了130、残留0、後続ケースを開始しない。中断はP01合格に数えない。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/ordinary_entry_p01_patched/stdout.txt",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/ordinary_entry_p01_stop/result.json"
+      ]
+    },
+    {
+      "id": "A03",
+      "requirement_ids": [
+        "L17.2"
+      ],
+      "subject": "終了済みworkerのreadyが選ばれる不備",
+      "result_and_limits": "cleanup/done、所有PIDと開始tick、生存状態を照合。実LLMの稼働中は選択でき、終了後は拒否。readyの存在だけを採用しない。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/lifecycle_patched-verified/result.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/ordinary_entry_llm_deadline/result.json"
+      ]
+    },
+    {
+      "id": "A04",
+      "requirement_ids": [
+        "L15.4",
+        "L17.2"
+      ],
+      "subject": "異常HTTP本文の欠落",
+      "result_and_limits": "不正JSON・想定外JSON・HTTP503のraw本文と利用可能なstatusを保全。不合格と重複送信なしを維持。実HTTP fixtureで、実LLM成功とは区別。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/http_transport_baseline/result.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/http_transport_patched-deadline/result.json"
+      ]
+    },
+    {
+      "id": "A05",
+      "requirement_ids": [
+        "L15.4",
+        "L17.2"
+      ],
+      "subject": "HTTP timeoutが総期限でなかった",
+      "result_and_limits": "専用workerの総期限を実装。1秒の遅い分割応答fixtureは修正前2.253秒→修正後1.001秒。本来の80秒期限は80.0016秒で確認。LLM推論fixtureではない。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/http_total_deadline_after/result.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/http_transport_patched-deadline/result.json"
+      ]
+    },
+    {
+      "id": "A06",
+      "requirement_ids": [
+        "L15.2",
+        "L15.3",
+        "L15.4",
+        "L17.1"
+      ],
+      "subject": "新規rootのVulkan buildと通常LLM/STOP",
+      "result_and_limits": "ソース再build・正しいcommit表示・linkを確認。固定LLMの実推論7.395秒、推論中STOP約7.75秒、server exit0・待受0。Simulator起動なし。N01本体の検収ではない。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/fresh_llama_build/stdout.txt",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/fresh_llama_metadata/stdout.txt",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/ordinary_entry_llm_deadline/result.json"
+      ]
+    },
+    {
+      "id": "A07",
+      "requirement_ids": [
+        "L16.1"
+      ],
+      "subject": "第四部専用観測器の新規root build",
+      "result_and_limits": "原本C++観測器のconfigure/build/lddを確認。第三部の再buildと追加Simulator起動は行っていない。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/fresh_observer_build/stdout.txt"
+      ]
+    },
+    {
+      "id": "A08",
+      "requirement_ids": [
+        "L21.2",
+        "L21.3"
+      ],
+      "subject": "A02非運動fixtureの実結果",
+      "result_and_limits": "独立Subscriberのschema-valid実結果18件、SUCCEEDED0、実技能0。固定契約を保全し、非運動fixtureを物理成功と扱わない。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/ordinary_entry_p01_patched/stdout.txt",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/evidence/L21/fixture-bFVp5lP6"
+      ]
+    },
+    {
+      "id": "A09",
+      "requirement_ids": [
+        "L22.2",
+        "L22.3"
+      ],
+      "subject": "P02保存済みPCAPの同一窓集計と終端gap",
+      "result_and_limits": "6.237秒窓のLowState5824/LowCmd6237、wire最大gap2.265/2.421ms、recorder終端未復帰gap3.943ms。既存静止ログの再集計で追加運転なし。CPUは窓前の平均値のみ。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/p02_existing_log_supplement/result.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/p02_original_wire_window/stdout.txt"
+      ]
+    },
+    {
+      "id": "A10",
+      "requirement_ids": [
+        "L22.1",
+        "L22.3"
+      ],
+      "subject": "P02事前fingerprint/時刻同期snapshot不足",
+      "result_and_limits": "過去の独立fingerprints.preと直前NTP snapshotは復元不可。R2は今後のpre/afterに64指紋と時計設定を記録する。補助処理はmetadata-only確認で、物理P02再検収ではない。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/reports/AUDIT_RESULT.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/current_clock_configuration/result.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/scripts/capture_local_fingerprints.py"
+      ]
+    },
+    {
+      "id": "A11",
+      "requirement_ids": [
+        "L13.2",
+        "L23.5"
+      ],
+      "subject": "R2可搬入力と5更新の適用順",
+      "result_and_limits": "構築入力1680ファイル、配置driver後にR2更新5ファイルを適用。新規rootで入力manifestを照合し、過去のP01/P02 PASSをコピーしない。GGUF別取得・N01現地検収未実施。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/r2_input_validation.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/r2_portable_archive.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/portable_r2_final/R2_CHANGESET.json"
+      ]
+    },
+    {
+      "id": "A12",
+      "requirement_ids": [
+        "L15.4",
+        "L17.3",
+        "L18.3",
+        "L20.3",
+        "L23.4"
+      ],
+      "subject": "固定条件・既知FAILの保全",
+      "result_and_limits": "SYSTEM/Schema/API bodyの完全一致を照合。モデル・技能・gain・物理閾値を維持。L18距離不足、L20 D打切り、N02の既知判定を合格へ変更していない。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/fixed_api_equivalence.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/reports/AUDIT_RESULT.json"
+      ]
+    },
+    {
+      "id": "A13",
+      "requirement_ids": [
+        "L14.4",
+        "L23.1",
+        "L23.2",
+        "L23.3",
+        "L23.5"
+      ],
+      "subject": "回収・権限境界・未検証範囲",
+      "result_and_limits": "追加監査の所有process/LLM待受は残留0。Go2接続/探索/指令、Simulator/Controller追加起動0。正式P04はRoy承認待ち、R2全認知/知覚/P02およびN01本体は未検収。",
+      "evidence": [
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/final_host_cleanup.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/reports/AUDIT_RESULT.json",
+        "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/SEAL_RESULT.json"
+      ]
+    }
+  ]
+}
