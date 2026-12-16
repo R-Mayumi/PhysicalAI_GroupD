@@ -1,0 +1,3 @@
+[INFO] [1797106882.982848534] [spawner_unitree_guide_controller]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [1797106883.991532710] [spawner_unitree_guide_controller]: [94mLoaded [1munitree_guide_controller[0m
+[INFO] [1797106883.998049720] [spawner_unitree_guide_controller]: [92mConfigured and activated [1munitree_guide_controller[0m

@@ -1,0 +1,27 @@
+{
+  "basis": "Recreate_SIM_20261213: L13 and general instruction explicitly define ΔX=X_end-X_start",
+  "basis_file": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/instructions/L13_既設第三部・配布資産照合.md",
+  "basis_sha256": "a88a6328b0c31a95ea71bb645f3ed6524e5b235212ac2cf8455e18d6e109d221",
+  "prior_evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/evidence/l10_pair_summary.json",
+  "trials": [
+    {
+      "trial": "1",
+      "distance_x_m": 0.503088,
+      "final_absolute_world_x_m": 0.4351761043071747,
+      "native_instruction_relative_delta_x_pass": true,
+      "prior_absolute_interpretation_preserved": true,
+      "original_measurement": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/evidence/S06/runs/run-20261213_052656.jQnc1F"
+    },
+    {
+      "trial": "2",
+      "distance_x_m": 0.512475,
+      "final_absolute_world_x_m": 0.44520291686058044,
+      "native_instruction_relative_delta_x_pass": true,
+      "prior_absolute_interpretation_preserved": true,
+      "original_measurement": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/evidence/S06/runs/run-20261213_052749.TPTA8J"
+    }
+  ],
+  "ENV-06": "PASS under explicitly supplied start-relative world-X criterion; no new movement",
+  "ENV-09": "BLOCKED until team approval/real-node integration",
+  "prior_reports_overwritten": false
+}

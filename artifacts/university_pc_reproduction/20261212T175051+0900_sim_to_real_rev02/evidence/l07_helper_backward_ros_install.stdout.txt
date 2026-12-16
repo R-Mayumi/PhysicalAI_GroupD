@@ -1,0 +1,12 @@
+-- Install configuration: "Release"
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/lib/libbackward.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/lib/libbackward.so" to ""
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/include
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/include/backward_ros
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/include/backward_ros/backward.hpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/backward_ros/cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/backward_ros/cmake/BackwardConfigAment.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/backward_ros/cmake/BackwardConfig.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/backward_ros/package.xml
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/backward_ros/cmake/BackwardConfig.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/backward_ros/cmake/backward_rosConfig.cmake

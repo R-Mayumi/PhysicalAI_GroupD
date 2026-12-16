@@ -1,0 +1,6 @@
+{
+  "child_processes": [],
+  "tcp_udp_listeners": [],
+  "status": "PASS",
+  "scope": "owned isolated contract experiment"
+}

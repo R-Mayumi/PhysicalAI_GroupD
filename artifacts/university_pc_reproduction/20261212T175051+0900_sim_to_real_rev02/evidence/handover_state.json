@@ -1,0 +1,10 @@
+{
+  "written_jst": "2026-12-13 05:41 JST",
+  "overall": "BLOCKED",
+  "bundled_SIM_VERIFY": "2/2 PASS",
+  "literal_absolute_world_x": "2/2 FAIL; clarification pending",
+  "ENV-09": "BLOCKED",
+  "project_report": "/home/scg-hp2/pyhai_go2_workspace/docs/university_pc_reproduction/UNIVERSITY_PC_REPRODUCTION_REPORT.md",
+  "rebuild_guide": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/REBUILD_AND_OPERATE.md",
+  "user_confirmation_pending": true
+}

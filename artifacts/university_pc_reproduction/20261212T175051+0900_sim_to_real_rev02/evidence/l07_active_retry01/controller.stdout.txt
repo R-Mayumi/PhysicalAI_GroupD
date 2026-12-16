@@ -1,0 +1,47 @@
+[INFO] [launch]: All log files can be found below /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/evidence/l07_active_retry01/ros_logs/2026-12-13-05-21-20-081894-scg-HP2-33
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [34]
+[INFO] [ros2_control_node-2]: process started with pid [36]
+[ros2_control_node-2] [INFO] [1797106880.217696219] [controller_manager]: Subscribing to '~/robot_description' topic for robot description file.
+[ros2_control_node-2] [INFO] [1797106880.218167281] [controller_manager]: update rate is 1000 Hz
+[ros2_control_node-2] [INFO] [1797106880.218176358] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-2] [WARN] [1797106880.218236241] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[robot_state_publisher-1] [INFO] [1797106880.218389963] [robot_state_publisher]: got segment FL_calf
+[robot_state_publisher-1] [INFO] [1797106880.218433846] [robot_state_publisher]: got segment FL_foot
+[robot_state_publisher-1] [INFO] [1797106880.218437543] [robot_state_publisher]: got segment FL_hip
+[robot_state_publisher-1] [INFO] [1797106880.218440548] [robot_state_publisher]: got segment FL_thigh
+[robot_state_publisher-1] [INFO] [1797106880.218442943] [robot_state_publisher]: got segment FR_calf
+[robot_state_publisher-1] [INFO] [1797106880.218445227] [robot_state_publisher]: got segment FR_foot
+[robot_state_publisher-1] [INFO] [1797106880.218447542] [robot_state_publisher]: got segment FR_hip
+[robot_state_publisher-1] [INFO] [1797106880.218449876] [robot_state_publisher]: got segment FR_thigh
+[robot_state_publisher-1] [INFO] [1797106880.218452130] [robot_state_publisher]: got segment RL_calf
+[robot_state_publisher-1] [INFO] [1797106880.218454344] [robot_state_publisher]: got segment RL_foot
+[robot_state_publisher-1] [INFO] [1797106880.218456669] [robot_state_publisher]: got segment RL_hip
+[robot_state_publisher-1] [INFO] [1797106880.218458873] [robot_state_publisher]: got segment RL_thigh
+[robot_state_publisher-1] [INFO] [1797106880.218461127] [robot_state_publisher]: got segment RR_calf
+[robot_state_publisher-1] [INFO] [1797106880.218463201] [robot_state_publisher]: got segment RR_foot
+[robot_state_publisher-1] [INFO] [1797106880.218465305] [robot_state_publisher]: got segment RR_hip
+[robot_state_publisher-1] [INFO] [1797106880.218467840] [robot_state_publisher]: got segment RR_thigh
+[robot_state_publisher-1] [INFO] [1797106880.218470004] [robot_state_publisher]: got segment base
+[robot_state_publisher-1] [INFO] [1797106880.218472419] [robot_state_publisher]: got segment front_camera
+[robot_state_publisher-1] [INFO] [1797106880.218474923] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-1] [INFO] [1797106880.218477298] [robot_state_publisher]: got segment lidar
+[robot_state_publisher-1] [INFO] [1797106880.218479562] [robot_state_publisher]: got segment trunk
+[ros2_control_node-2] [INFO] [1797106880.365462024] [controller_manager]: Received robot description file.
+[ros2_control_node-2] [INFO] [1797106880.365883372] [resource_manager]: Loading hardware 'UnitreeSystem' 
+[ros2_control_node-2] [INFO] [1797106880.368558006] [resource_manager]: Initialize hardware 'UnitreeSystem' 
+[ros2_control_node-2] [INFO] [1797106880.368596820] [unitree_hardware]:  network_interface: lo, domain: 1
+[ros2_control_node-2] 1797106880.369677 [1] ros2_contr: selected interface "lo" is not multicast-capable: disabling multicast
+[ros2_control_node-2] [INFO] [1797106880.473157345] [resource_manager]: Successful initialization of hardware 'UnitreeSystem'
+[ros2_control_node-2] [INFO] [1797106880.473373144] [resource_manager]: 'configure' hardware 'UnitreeSystem' 
+[ros2_control_node-2] [INFO] [1797106880.473380288] [resource_manager]: Successful 'configure' of hardware 'UnitreeSystem'
+[ros2_control_node-2] [INFO] [1797106880.473395526] [resource_manager]: 'activate' hardware 'UnitreeSystem' 
+[ros2_control_node-2] [INFO] [1797106880.473400065] [resource_manager]: Successful 'activate' of hardware 'UnitreeSystem'
+[ros2_control_node-2] [INFO] [1797106882.556690833] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1797106882.575622400] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1797106882.575719864] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[ros2_control_node-2] [INFO] [1797106883.985484588] [controller_manager]: Loading controller 'unitree_guide_controller'
+[ros2_control_node-2] [INFO] [1797106883.989956365] [unitree_guide_controller]: Controller Manager Update Rate: 200 Hz
+[ros2_control_node-2] dt: 0.005
+[ros2_control_node-2] [INFO] [1797106883.992429518] [controller_manager]: Configuring controller 'unitree_guide_controller'
+[ros2_control_node-2] robot_legs_.size(): 4

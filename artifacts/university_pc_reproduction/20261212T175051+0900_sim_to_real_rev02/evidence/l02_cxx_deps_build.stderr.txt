@@ -1,0 +1,8 @@
+In file included from /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/scripts/cxx_deps_smoke/main.cpp:1:
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/glfw/usr/include/GLFW/glfw3.h:241:12: fatal error: GL/gl.h: No such file or directory
+  241 |   #include <GL/gl.h>
+      |            ^~~~~~~~~
+compilation terminated.
+gmake[2]: *** [CMakeFiles/cxx_deps_smoke.dir/build.make:76: CMakeFiles/cxx_deps_smoke.dir/main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:83: CMakeFiles/cxx_deps_smoke.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2

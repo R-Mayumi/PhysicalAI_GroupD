@@ -1,0 +1,439 @@
+55b620a15000-55b620a17000 r--p 00000000 103:05 12601934                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/llama-server
+55b620a17000-55b620a1a000 r-xp 00002000 103:05 12601934                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/llama-server
+55b620a1a000-55b620a1b000 r--p 00005000 103:05 12601934                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/llama-server
+55b620a1b000-55b620a1c000 r--p 00005000 103:05 12601934                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/llama-server
+55b620a1c000-55b620a1d000 rw-p 00006000 103:05 12601934                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/llama-server
+55b64c2d3000-55b672a0f000 rw-p 00000000 00:00 0                          [heap]
+73d230000000-73d230045000 rw-p 00000000 00:00 0 
+73d230045000-73d234000000 ---p 00000000 00:00 0 
+73d238000000-73d238081000 rw-p 00000000 00:00 0 
+73d238081000-73d23c000000 ---p 00000000 00:00 0 
+73d23c000000-73d23c0bd000 rw-p 00000000 00:00 0 
+73d23c0bd000-73d240000000 ---p 00000000 00:00 0 
+73d240000000-73d240021000 rw-p 00000000 00:00 0 
+73d240021000-73d244000000 ---p 00000000 00:00 0 
+73d244000000-73d244021000 rw-p 00000000 00:00 0 
+73d244021000-73d248000000 ---p 00000000 00:00 0 
+73d248000000-73d248021000 rw-p 00000000 00:00 0 
+73d248021000-73d24c000000 ---p 00000000 00:00 0 
+73d24c000000-73d24c021000 rw-p 00000000 00:00 0 
+73d24c021000-73d250000000 ---p 00000000 00:00 0 
+73d250000000-73d250021000 rw-p 00000000 00:00 0 
+73d250021000-73d254000000 ---p 00000000 00:00 0 
+73d256aaf000-73d25b8b5000 rw-s 20db2c000 00:07 946                       /dev/dri/renderD128
+73d25b8b5000-73d26c000000 rw-p 00000000 00:00 0 
+73d26c000000-73d274000000 rw-s 205b2c000 00:07 946                       /dev/dri/renderD128
+73d274000000-73d274021000 rw-p 00000000 00:00 0 
+73d274021000-73d278000000 ---p 00000000 00:00 0 
+73d278ff3000-73d278ff4000 ---p 00000000 00:00 0 
+73d278ff4000-73d2797f4000 rw-p 00000000 00:00 0 
+73d2797f4000-73d2797f5000 ---p 00000000 00:00 0 
+73d2797f5000-73d279ff5000 rw-p 00000000 00:00 0 
+73d279ff5000-73d279ff6000 ---p 00000000 00:00 0 
+73d279ff6000-73d27a7f6000 rw-p 00000000 00:00 0 
+73d27a7f6000-73d27c000000 rw-s 1378bb000 00:07 946                       /dev/dri/renderD128
+73d27c000000-73d27c021000 rw-p 00000000 00:00 0 
+73d27c021000-73d280000000 ---p 00000000 00:00 0 
+73d28030b000-73d29f45d000 rw-s 1e69da000 00:07 946                       /dev/dri/renderD128
+73d29f45d000-73d2c065d000 rw-s 1c57da000 00:07 946                       /dev/dri/renderD128
+73d2c065d000-73d3001cb000 rw-s 185c6c000 00:07 946                       /dev/dri/renderD128
+73d3001cb000-73d340000000 rw-s 145e37000 00:07 946                       /dev/dri/renderD128
+73d340000000-73d340021000 rw-p 00000000 00:00 0 
+73d340021000-73d344000000 ---p 00000000 00:00 0 
+73d344000000-73d344021000 rw-p 00000000 00:00 0 
+73d344021000-73d348000000 ---p 00000000 00:00 0 
+73d348000000-73d348021000 rw-p 00000000 00:00 0 
+73d348021000-73d34c000000 ---p 00000000 00:00 0 
+73d34c000000-73d34c021000 rw-p 00000000 00:00 0 
+73d34c021000-73d350000000 ---p 00000000 00:00 0 
+73d350000000-73d350021000 rw-p 00000000 00:00 0 
+73d350021000-73d354000000 ---p 00000000 00:00 0 
+73d3545b7000-73d3545b8000 ---p 00000000 00:00 0 
+73d3545b8000-73d354db8000 rw-p 00000000 00:00 0 
+73d354db8000-73d357ff8000 rw-s 13a403000 00:07 946                       /dev/dri/renderD128
+73d357ff8000-73d357ff9000 ---p 00000000 00:00 0 
+73d357ff9000-73d3587f9000 rw-p 00000000 00:00 0 
+73d3587f9000-73d3587fa000 ---p 00000000 00:00 0 
+73d3587fa000-73d358ffa000 rw-p 00000000 00:00 0 
+73d358ffa000-73d358ffb000 ---p 00000000 00:00 0 
+73d358ffb000-73d3597fb000 rw-p 00000000 00:00 0 
+73d3597fb000-73d3597fc000 ---p 00000000 00:00 0 
+73d3597fc000-73d359ffc000 rw-p 00000000 00:00 0 
+73d359ffc000-73d359ffd000 ---p 00000000 00:00 0 
+73d359ffd000-73d35a7fd000 rw-p 00000000 00:00 0 
+73d35a7fd000-73d35a7fe000 ---p 00000000 00:00 0 
+73d35a7fe000-73d35affe000 rw-p 00000000 00:00 0 
+73d35affe000-73d35afff000 ---p 00000000 00:00 0 
+73d35afff000-73d35b7ff000 rw-p 00000000 00:00 0 
+73d35b7ff000-73d35b800000 ---p 00000000 00:00 0 
+73d35b800000-73d35c000000 rw-p 00000000 00:00 0 
+73d35c000000-73d35c021000 rw-p 00000000 00:00 0 
+73d35c021000-73d360000000 ---p 00000000 00:00 0 
+73d3607fa000-73d3607fb000 ---p 00000000 00:00 0 
+73d3607fb000-73d360ffb000 rw-p 00000000 00:00 0 
+73d360ffb000-73d360ffc000 ---p 00000000 00:00 0 
+73d360ffc000-73d3617fc000 rw-p 00000000 00:00 0 
+73d3617fc000-73d3617fd000 ---p 00000000 00:00 0 
+73d3617fd000-73d361ffd000 rw-p 00000000 00:00 0 
+73d361ffd000-73d361ffe000 ---p 00000000 00:00 0 
+73d361ffe000-73d3627fe000 rw-p 00000000 00:00 0 
+73d3627fe000-73d3627ff000 ---p 00000000 00:00 0 
+73d3627ff000-73d362fff000 rw-p 00000000 00:00 0 
+73d362fff000-73d363000000 ---p 00000000 00:00 0 
+73d363000000-73d363800000 rw-p 00000000 00:00 0 
+73d363800000-73d36385a000 r--p 00000000 103:05 16525829                  /usr/lib/x86_64-linux-gnu/libvulkan_asahi.so
+73d36385a000-73d363bd0000 r-xp 0005a000 103:05 16525829                  /usr/lib/x86_64-linux-gnu/libvulkan_asahi.so
+73d363bd0000-73d36428b000 r--p 003d0000 103:05 16525829                  /usr/lib/x86_64-linux-gnu/libvulkan_asahi.so
+73d36428b000-73d364342000 r--p 00a8b000 103:05 16525829                  /usr/lib/x86_64-linux-gnu/libvulkan_asahi.so
+73d364342000-73d36434a000 rw-p 00b42000 103:05 16525829                  /usr/lib/x86_64-linux-gnu/libvulkan_asahi.so
+73d36434a000-73d364351000 rw-p 00000000 00:00 0 
+73d364400000-73d36445b000 r--p 00000000 103:05 16525837                  /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+73d36445b000-73d36486b000 r-xp 0005b000 103:05 16525837                  /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+73d36486b000-73d364ec6000 r--p 0046b000 103:05 16525837                  /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+73d364ec6000-73d364f5c000 r--p 00ac5000 103:05 16525837                  /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+73d364f5c000-73d364f61000 rw-p 00b5b000 103:05 16525837                  /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+73d364f61000-73d364f8d000 rw-p 00000000 00:00 0 
+73d365000000-73d3650c9000 r--p 00000000 103:05 16525840                  /usr/lib/x86_64-linux-gnu/libvulkan_nouveau.so
+73d3650c9000-73d365690000 r-xp 000c9000 103:05 16525840                  /usr/lib/x86_64-linux-gnu/libvulkan_nouveau.so
+73d365690000-73d365e73000 r--p 00690000 103:05 16525840                  /usr/lib/x86_64-linux-gnu/libvulkan_nouveau.so
+73d365e73000-73d365f31000 r--p 00e72000 103:05 16525840                  /usr/lib/x86_64-linux-gnu/libvulkan_nouveau.so
+73d365f31000-73d365f34000 rw-p 00f30000 103:05 16525840                  /usr/lib/x86_64-linux-gnu/libvulkan_nouveau.so
+73d365f34000-73d365f37000 rw-p 00000000 00:00 0 
+73d366000000-73d36604b000 r--p 00000000 103:05 16525833                  /usr/lib/x86_64-linux-gnu/libvulkan_intel.so
+73d36604b000-73d36690a000 r-xp 0004b000 103:05 16525833                  /usr/lib/x86_64-linux-gnu/libvulkan_intel.so
+73d36690a000-73d367384000 r--p 0090a000 103:05 16525833                  /usr/lib/x86_64-linux-gnu/libvulkan_intel.so
+73d367384000-73d36742f000 r--p 01383000 103:05 16525833                  /usr/lib/x86_64-linux-gnu/libvulkan_intel.so
+73d36742f000-73d367433000 rw-p 0142e000 103:05 16525833                  /usr/lib/x86_64-linux-gnu/libvulkan_intel.so
+73d367433000-73d367439000 rw-p 00000000 00:00 0 
+73d367600000-73d367601000 r--p 00000000 103:05 16526864                  /usr/lib/x86_64-linux-gnu/libicudata.so.74.2
+73d367601000-73d367602000 r-xp 00001000 103:05 16526864                  /usr/lib/x86_64-linux-gnu/libicudata.so.74.2
+73d367602000-73d36935e000 r--p 00002000 103:05 16526864                  /usr/lib/x86_64-linux-gnu/libicudata.so.74.2
+73d36935e000-73d36935f000 r--p 01d5d000 103:05 16526864                  /usr/lib/x86_64-linux-gnu/libicudata.so.74.2
+73d36935f000-73d369360000 rw-p 01d5e000 103:05 16526864                  /usr/lib/x86_64-linux-gnu/libicudata.so.74.2
+73d369400000-73d371608000 r-xp 00000000 103:05 16523877                  /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+73d371608000-73d371609000 ---p 08208000 103:05 16523877                  /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+73d371609000-73d371c9e000 r--p 08208000 103:05 16523877                  /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+73d371c9e000-73d371ce6000 rw-p 0889d000 103:05 16523877                  /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+73d371ce6000-73d371d8e000 rw-p 00000000 00:00 0 
+73d371e00000-73d371e5d000 r--p 00000000 103:05 16525842                  /usr/lib/x86_64-linux-gnu/libvulkan_radeon.so
+73d371e5d000-73d3723da000 r-xp 0005d000 103:05 16525842                  /usr/lib/x86_64-linux-gnu/libvulkan_radeon.so
+73d3723da000-73d372bd3000 r--p 005da000 103:05 16525842                  /usr/lib/x86_64-linux-gnu/libvulkan_radeon.so
+73d372bd3000-73d372c6a000 r--p 00dd3000 103:05 16525842                  /usr/lib/x86_64-linux-gnu/libvulkan_radeon.so
+73d372c6a000-73d372c82000 rw-p 00e6a000 103:05 16525842                  /usr/lib/x86_64-linux-gnu/libvulkan_radeon.so
+73d372c82000-73d372c87000 rw-p 00000000 00:00 0 
+73d372e00000-73d372e48000 r--p 00000000 103:05 16525835                  /usr/lib/x86_64-linux-gnu/libvulkan_intel_hasvk.so
+73d372e48000-73d373459000 r-xp 00048000 103:05 16525835                  /usr/lib/x86_64-linux-gnu/libvulkan_intel_hasvk.so
+73d373459000-73d373dd1000 r--p 00659000 103:05 16525835                  /usr/lib/x86_64-linux-gnu/libvulkan_intel_hasvk.so
+73d373dd1000-73d373e6a000 r--p 00fd0000 103:05 16525835                  /usr/lib/x86_64-linux-gnu/libvulkan_intel_hasvk.so
+73d373e6a000-73d373e6d000 rw-p 01069000 103:05 16525835                  /usr/lib/x86_64-linux-gnu/libvulkan_intel_hasvk.so
+73d373e6d000-73d373e70000 rw-p 00000000 00:00 0 
+73d374000000-73d3740bd000 rw-p 00000000 00:00 0 
+73d3740bd000-73d378000000 ---p 00000000 00:00 0 
+73d378291000-73d378384000 rw-s 103505000 00:07 946                       /dev/dri/renderD128
+73d378384000-73d3784c5000 rw-s 00000000 103:05 12601967                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/cache/radv_builtin_shaders/index
+73d3784c5000-73d378606000 rw-s 00000000 103:05 12601964                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/cache/mesa_shader_cache/index
+73d378606000-73d37861f000 r--p 00000000 103:05 16525831                  /usr/lib/x86_64-linux-gnu/libvulkan_gfxstream.so
+73d37861f000-73d378763000 r-xp 00019000 103:05 16525831                  /usr/lib/x86_64-linux-gnu/libvulkan_gfxstream.so
+73d378763000-73d3787ec000 r--p 0015d000 103:05 16525831                  /usr/lib/x86_64-linux-gnu/libvulkan_gfxstream.so
+73d3787ec000-73d3787fd000 r--p 001e5000 103:05 16525831                  /usr/lib/x86_64-linux-gnu/libvulkan_gfxstream.so
+73d3787fd000-73d378800000 rw-p 001f6000 103:05 16525831                  /usr/lib/x86_64-linux-gnu/libvulkan_gfxstream.so
+73d378800000-73d378868000 r--p 00000000 103:05 16526869                  /usr/lib/x86_64-linux-gnu/libicuuc.so.74.2
+73d378868000-73d37896d000 r-xp 00068000 103:05 16526869                  /usr/lib/x86_64-linux-gnu/libicuuc.so.74.2
+73d37896d000-73d3789f7000 r--p 0016d000 103:05 16526869                  /usr/lib/x86_64-linux-gnu/libicuuc.so.74.2
+73d3789f7000-73d378a0a000 r--p 001f7000 103:05 16526869                  /usr/lib/x86_64-linux-gnu/libicuuc.so.74.2
+73d378a0a000-73d378a0b000 rw-p 0020a000 103:05 16526869                  /usr/lib/x86_64-linux-gnu/libicuuc.so.74.2
+73d378a0b000-73d378a0d000 rw-p 00000000 00:00 0 
+73d378a82000-73d378a86000 rw-s 1035f8000 00:07 946                       /dev/dri/renderD128
+73d378a86000-73d378a9c000 r--p 00000000 103:05 16525844                  /usr/lib/x86_64-linux-gnu/libvulkan_virtio.so
+73d378a9c000-73d378b89000 r-xp 00016000 103:05 16525844                  /usr/lib/x86_64-linux-gnu/libvulkan_virtio.so
+73d378b89000-73d378be9000 r--p 00103000 103:05 16525844                  /usr/lib/x86_64-linux-gnu/libvulkan_virtio.so
+73d378be9000-73d378bfa000 r--p 00162000 103:05 16525844                  /usr/lib/x86_64-linux-gnu/libvulkan_virtio.so
+73d378bfa000-73d378bfd000 rw-p 00173000 103:05 16525844                  /usr/lib/x86_64-linux-gnu/libvulkan_virtio.so
+73d378bfd000-73d378bfe000 rw-p 00000000 00:00 0 
+73d378bfe000-73d378bff000 ---p 00000000 00:00 0 
+73d378bff000-73d3793ff000 rw-p 00000000 00:00 0 
+73d3793ff000-73d379400000 ---p 00000000 00:00 0 
+73d379400000-73d379c00000 rw-p 00000000 00:00 0 
+73d379c00000-73d379c0d000 r--p 00000000 103:05 12601379                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-vulkan.so.1.1.1
+73d379c0d000-73d379d70000 r-xp 0000d000 103:05 12601379                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-vulkan.so.1.1.1
+73d379d70000-73d37bb27000 r--p 00170000 103:05 12601379                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-vulkan.so.1.1.1
+73d37bb27000-73d37bb2a000 r--p 01f26000 103:05 12601379                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-vulkan.so.1.1.1
+73d37bb2a000-73d37bb2c000 rw-p 01f29000 103:05 12601379                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-vulkan.so.1.1.1
+73d37bb2c000-73d37bb2e000 rw-p 00000000 00:00 0 
+73d37bb2e000-73d37bb42000 rw-s 117a36000 00:07 946                       /dev/dri/renderD128
+73d37bb42000-73d37bb46000 rw-s 11d1f6000 00:07 946                       /dev/dri/renderD128
+73d37bb46000-73d37bb5a000 rw-s 128c3c000 00:07 946                       /dev/dri/renderD128
+73d37bb5a000-73d37bb5e000 rw-s 11d1f2000 00:07 946                       /dev/dri/renderD128
+73d37bb5e000-73d37bb72000 rw-s 128c28000 00:07 946                       /dev/dri/renderD128
+73d37bb72000-73d37bb86000 rw-s 128c14000 00:07 946                       /dev/dri/renderD128
+73d37bb86000-73d37bb94000 rw-s 107cd2000 00:07 946                       /dev/dri/renderD128
+73d37bb94000-73d37bba2000 rw-s 107cc4000 00:07 946                       /dev/dri/renderD128
+73d37bba2000-73d37bbb6000 rw-s 107cb0000 00:07 946                       /dev/dri/renderD128
+73d37bbb6000-73d37bbca000 rw-s 115f68000 00:07 946                       /dev/dri/renderD128
+73d37bbca000-73d37bbd8000 rw-s 115f5a000 00:07 946                       /dev/dri/renderD128
+73d37bbd8000-73d37bbec000 rw-s 115f46000 00:07 946                       /dev/dri/renderD128
+73d37bbec000-73d37bc00000 rw-s 11dc32000 00:07 946                       /dev/dri/renderD128
+73d37bc00000-73d37bc13000 r--p 00000000 103:05 12600995                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-cpu.so.1.1.1
+73d37bc13000-73d37bd50000 r-xp 00013000 103:05 12600995                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-cpu.so.1.1.1
+73d37bd50000-73d37bd7e000 r--p 00150000 103:05 12600995                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-cpu.so.1.1.1
+73d37bd7e000-73d37bd80000 r--p 0017d000 103:05 12600995                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-cpu.so.1.1.1
+73d37bd80000-73d37bd81000 rw-p 0017f000 103:05 12600995                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-cpu.so.1.1.1
+73d37bd81000-73d37be06000 rw-p 00000000 00:00 0 
+73d37be08000-73d37be0c000 rw-s 115f80000 00:07 946                       /dev/dri/renderD128
+73d37be0c000-73d37be10000 rw-s 115f7c000 00:07 946                       /dev/dri/renderD128
+73d37be10000-73d37be1e000 rw-s 11dc24000 00:07 946                       /dev/dri/renderD128
+73d37be1e000-73d37be4d000 r--p 00000000 103:05 16518634                  /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14
+73d37be4d000-73d37bfb3000 r-xp 0002f000 103:05 16518634                  /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14
+73d37bfb3000-73d37bff5000 r--p 00195000 103:05 16518634                  /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14
+73d37bff5000-73d37bffe000 r--p 001d6000 103:05 16518634                  /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14
+73d37bffe000-73d37bfff000 rw-p 001df000 103:05 16518634                  /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14
+73d37bfff000-73d37c000000 rw-p 00000000 00:00 0 
+73d37c000000-73d37c0bd000 r--p 00000000 103:05 11295949                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libcrypto.so.3
+73d37c0bd000-73d37c3cf000 r-xp 000bd000 103:05 11295949                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libcrypto.so.3
+73d37c3cf000-73d37c4ac000 r--p 003cf000 103:05 11295949                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libcrypto.so.3
+73d37c4ac000-73d37c50b000 r--p 004ab000 103:05 11295949                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libcrypto.so.3
+73d37c50b000-73d37c50e000 rw-p 0050a000 103:05 11295949                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libcrypto.so.3
+73d37c50e000-73d37c511000 rw-p 00000000 00:00 0 
+73d37c511000-73d37c515000 rw-s 11dc46000 00:07 946                       /dev/dri/renderD128
+73d37c515000-73d37c519000 rw-s 101ef4000 00:07 946                       /dev/dri/renderD128
+73d37c519000-73d37c51d000 rw-s 1390c5000 00:07 946                       /dev/dri/renderD128
+73d37c51d000-73d37c521000 rw-s 1017d5000 00:07 946                       /dev/dri/renderD128
+73d37c521000-73d37c535000 rw-s 11dc10000 00:07 946                       /dev/dri/renderD128
+73d37c535000-73d37c546000 rw-s 11cc06000 00:07 946                       /dev/dri/renderD128
+73d37c546000-73d37c54a000 rw-s 10a961000 00:07 946                       /dev/dri/renderD128
+73d37c54a000-73d37c55e000 rw-s 110048000 00:07 946                       /dev/dri/renderD128
+73d37c55e000-73d37c5de000 rw-s 10a8e1000 00:07 946                       /dev/dri/renderD128
+73d37c5de000-73d37c5f2000 rw-s 110034000 00:07 946                       /dev/dri/renderD128
+73d37c5f2000-73d37c600000 rw-s 11cbf8000 00:07 946                       /dev/dri/renderD128
+73d37c600000-73d37c6d8000 r--p 00000000 103:05 12601445                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama.so.1.1.0
+73d37c6d8000-73d37ca4c000 r-xp 000d8000 103:05 12601445                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama.so.1.1.0
+73d37ca4c000-73d37cb07000 r--p 0044c000 103:05 12601445                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama.so.1.1.0
+73d37cb07000-73d37cb16000 r--p 00507000 103:05 12601445                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama.so.1.1.0
+73d37cb16000-73d37cb1d000 rw-p 00516000 103:05 12601445                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama.so.1.1.0
+73d37cb1d000-73d37cb20000 rw-p 00000000 00:00 0 
+73d37cb20000-73d37cb24000 rw-s 101ddb000 00:07 946                       /dev/dri/renderD128
+73d37cb24000-73d37cb38000 rw-s 11d7ed000 00:07 946                       /dev/dri/renderD128
+73d37cb38000-73d37cb4c000 rw-s 11d1de000 00:07 946                       /dev/dri/renderD128
+73d37cb4c000-73d37cb60000 rw-s 101ee0000 00:07 946                       /dev/dri/renderD128
+73d37cb60000-73d37cba0000 rw-s 10118b000 00:07 946                       /dev/dri/renderD128
+73d37cba0000-73d37cbb4000 rw-s 11b0ca000 00:07 946                       /dev/dri/renderD128
+73d37cbb4000-73d37cbb7000 r--p 00000000 103:05 16525825                  /usr/lib/x86_64-linux-gnu/libVkLayer_MESA_device_select.so
+73d37cbb7000-73d37cbc6000 r-xp 00003000 103:05 16525825                  /usr/lib/x86_64-linux-gnu/libVkLayer_MESA_device_select.so
+73d37cbc6000-73d37cbca000 r--p 00012000 103:05 16525825                  /usr/lib/x86_64-linux-gnu/libVkLayer_MESA_device_select.so
+73d37cbca000-73d37cbcb000 r--p 00016000 103:05 16525825                  /usr/lib/x86_64-linux-gnu/libVkLayer_MESA_device_select.so
+73d37cbcb000-73d37cbcc000 rw-p 00017000 103:05 16525825                  /usr/lib/x86_64-linux-gnu/libVkLayer_MESA_device_select.so
+73d37cbcc000-73d37cbce000 rw-p 00000000 00:00 0 
+73d37cbce000-73d37cbd1000 r--p 00000000 103:05 16516077                  /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5
+73d37cbd1000-73d37cbf3000 r-xp 00003000 103:05 16516077                  /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5
+73d37cbf3000-73d37cbfe000 r--p 00025000 103:05 16516077                  /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5
+73d37cbfe000-73d37cbff000 r--p 00030000 103:05 16516077                  /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5
+73d37cbff000-73d37cc00000 rw-p 00031000 103:05 16516077                  /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5
+73d37cc00000-73d37cc46000 r--p 00000000 103:05 12601684                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libmtmd.so.1.1.0
+73d37cc46000-73d37ce41000 r-xp 00046000 103:05 12601684                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libmtmd.so.1.1.0
+73d37ce41000-73d37ce95000 r--p 00241000 103:05 12601684                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libmtmd.so.1.1.0
+73d37ce95000-73d37ce9a000 r--p 00294000 103:05 12601684                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libmtmd.so.1.1.0
+73d37ce9a000-73d37ce9d000 rw-p 00299000 103:05 12601684                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libmtmd.so.1.1.0
+73d37ce9d000-73d37ceab000 r--p 00000000 103:05 16517907                  /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+73d37ceab000-73d37cebe000 r-xp 0000e000 103:05 16517907                  /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+73d37cebe000-73d37cecc000 r--p 00021000 103:05 16517907                  /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+73d37cecc000-73d37ced0000 r--p 0002e000 103:05 16517907                  /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+73d37ced0000-73d37ced1000 rw-p 00032000 103:05 16517907                  /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+73d37ced1000-73d37ced9000 r--p 00000000 103:05 16526699                  /usr/lib/x86_64-linux-gnu/libedit.so.2.0.72
+73d37ced9000-73d37cef8000 r-xp 00008000 103:05 16526699                  /usr/lib/x86_64-linux-gnu/libedit.so.2.0.72
+73d37cef8000-73d37cf04000 r--p 00027000 103:05 16526699                  /usr/lib/x86_64-linux-gnu/libedit.so.2.0.72
+73d37cf04000-73d37cf06000 r--p 00033000 103:05 16526699                  /usr/lib/x86_64-linux-gnu/libedit.so.2.0.72
+73d37cf06000-73d37cf07000 rw-p 00035000 103:05 16526699                  /usr/lib/x86_64-linux-gnu/libedit.so.2.0.72
+73d37cf07000-73d37cf0b000 rw-p 00000000 00:00 0 
+73d37cf0b000-73d37cf0e000 r--p 00000000 103:05 16523867                  /usr/lib/x86_64-linux-gnu/libdrm_amdgpu.so.1.125.0
+73d37cf0e000-73d37cf14000 r-xp 00003000 103:05 16523867                  /usr/lib/x86_64-linux-gnu/libdrm_amdgpu.so.1.125.0
+73d37cf14000-73d37cf16000 r--p 00009000 103:05 16523867                  /usr/lib/x86_64-linux-gnu/libdrm_amdgpu.so.1.125.0
+73d37cf16000-73d37cf17000 r--p 0000a000 103:05 16523867                  /usr/lib/x86_64-linux-gnu/libdrm_amdgpu.so.1.125.0
+73d37cf17000-73d37cf18000 rw-p 0000b000 103:05 16523867                  /usr/lib/x86_64-linux-gnu/libdrm_amdgpu.so.1.125.0
+73d37cf18000-73d37cf1b000 r--p 00000000 103:05 16526706                  /usr/lib/x86_64-linux-gnu/libelf-0.190.so
+73d37cf1b000-73d37cf31000 r-xp 00003000 103:05 16526706                  /usr/lib/x86_64-linux-gnu/libelf-0.190.so
+73d37cf31000-73d37cf35000 r--p 00019000 103:05 16526706                  /usr/lib/x86_64-linux-gnu/libelf-0.190.so
+73d37cf35000-73d37cf36000 r--p 0001c000 103:05 16526706                  /usr/lib/x86_64-linux-gnu/libelf-0.190.so
+73d37cf36000-73d37cf37000 rw-p 0001d000 103:05 16526706                  /usr/lib/x86_64-linux-gnu/libelf-0.190.so
+73d37cf37000-73d37cf39000 r--p 00000000 103:05 16526935                  /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0
+73d37cf39000-73d37cf42000 r-xp 00002000 103:05 16526935                  /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0
+73d37cf42000-73d37cf44000 r--p 0000b000 103:05 16526935                  /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0
+73d37cf44000-73d37cf45000 r--p 0000c000 103:05 16526935                  /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0
+73d37cf45000-73d37cf46000 rw-p 0000d000 103:05 16526935                  /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0
+73d37cf46000-73d37cf4a000 r--p 00000000 103:05 16527280                  /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+73d37cf4a000-73d37cff1000 r-xp 00004000 103:05 16527280                  /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+73d37cff1000-73d37cffe000 r--p 000ab000 103:05 16527280                  /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+73d37cffe000-73d37cfff000 r--p 000b7000 103:05 16527280                  /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+73d37cfff000-73d37d000000 rw-p 000b8000 103:05 16527280                  /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+73d37d000000-73d37d0ca000 r--p 00000000 103:05 12601889                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-common.so.1.1.0
+73d37d0ca000-73d37d4a3000 r-xp 000ca000 103:05 12601889                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-common.so.1.1.0
+73d37d4a3000-73d37d572000 r--p 004a3000 103:05 12601889                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-common.so.1.1.0
+73d37d572000-73d37d57a000 r--p 00571000 103:05 12601889                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-common.so.1.1.0
+73d37d57a000-73d37d580000 rw-p 00579000 103:05 12601889                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-common.so.1.1.0
+73d37d580000-73d37d5a1000 rw-p 00000000 00:00 0 
+73d37d5a2000-73d37d5a6000 r--p 00000000 103:05 16526615                  /usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1
+73d37d5a6000-73d37d5b2000 r-xp 00004000 103:05 16526615                  /usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1
+73d37d5b2000-73d37d5b5000 r--p 00010000 103:05 16526615                  /usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1
+73d37d5b5000-73d37d5b6000 r--p 00012000 103:05 16526615                  /usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1
+73d37d5b6000-73d37d5b7000 rw-p 00013000 103:05 16526615                  /usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1
+73d37d5b7000-73d37d5b8000 rw-p 00000000 00:00 0 
+73d37d5b8000-73d37d5ba000 r--p 00000000 103:05 16526723                  /usr/lib/x86_64-linux-gnu/libffi.so.8.1.4
+73d37d5ba000-73d37d5c1000 r-xp 00002000 103:05 16526723                  /usr/lib/x86_64-linux-gnu/libffi.so.8.1.4
+73d37d5c1000-73d37d5c2000 r--p 00009000 103:05 16526723                  /usr/lib/x86_64-linux-gnu/libffi.so.8.1.4
+73d37d5c2000-73d37d5c3000 r--p 0000a000 103:05 16526723                  /usr/lib/x86_64-linux-gnu/libffi.so.8.1.4
+73d37d5c3000-73d37d5c4000 rw-p 0000b000 103:05 16526723                  /usr/lib/x86_64-linux-gnu/libffi.so.8.1.4
+73d37d5c4000-73d37d5c6000 r--p 00000000 103:05 16526473                  /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+73d37d5c6000-73d37d5c8000 r-xp 00002000 103:05 16526473                  /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+73d37d5c8000-73d37d5ca000 r--p 00004000 103:05 16526473                  /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+73d37d5ca000-73d37d5cb000 r--p 00005000 103:05 16526473                  /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+73d37d5cb000-73d37d5cc000 rw-p 00006000 103:05 16526473                  /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+73d37d5cc000-73d37d5cd000 r--p 00000000 103:05 16526468                  /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+73d37d5cd000-73d37d5cf000 r-xp 00001000 103:05 16526468                  /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+73d37d5cf000-73d37d5d0000 r--p 00003000 103:05 16526468                  /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+73d37d5d0000-73d37d5d1000 r--p 00003000 103:05 16526468                  /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+73d37d5d1000-73d37d5d2000 rw-p 00004000 103:05 16526468                  /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+73d37d5d2000-73d37d5d6000 r--p 00000000 103:05 16524570                  /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+73d37d5d6000-73d37d5f5000 r-xp 00004000 103:05 16524570                  /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+73d37d5f5000-73d37d5fd000 r--p 00023000 103:05 16524570                  /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+73d37d5fd000-73d37d5ff000 r--p 0002b000 103:05 16524570                  /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+73d37d5ff000-73d37d600000 rw-p 0002d000 103:05 16524570                  /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+73d37d600000-73d37d628000 r--p 00000000 103:05 16529993                  /usr/lib/x86_64-linux-gnu/libc.so.6
+73d37d628000-73d37d7b1000 r-xp 00028000 103:05 16529993                  /usr/lib/x86_64-linux-gnu/libc.so.6
+73d37d7b1000-73d37d800000 r--p 001b1000 103:05 16529993                  /usr/lib/x86_64-linux-gnu/libc.so.6
+73d37d800000-73d37d804000 r--p 001ff000 103:05 16529993                  /usr/lib/x86_64-linux-gnu/libc.so.6
+73d37d804000-73d37d806000 rw-p 00203000 103:05 16529993                  /usr/lib/x86_64-linux-gnu/libc.so.6
+73d37d806000-73d37d813000 rw-p 00000000 00:00 0 
+73d37d816000-73d37d81b000 r--p 00000000 103:05 16527222                  /usr/lib/x86_64-linux-gnu/libwayland-client.so.0.22.0
+73d37d81b000-73d37d821000 r-xp 00005000 103:05 16527222                  /usr/lib/x86_64-linux-gnu/libwayland-client.so.0.22.0
+73d37d821000-73d37d823000 r--p 0000b000 103:05 16527222                  /usr/lib/x86_64-linux-gnu/libwayland-client.so.0.22.0
+73d37d823000-73d37d825000 r--p 0000d000 103:05 16527222                  /usr/lib/x86_64-linux-gnu/libwayland-client.so.0.22.0
+73d37d825000-73d37d826000 rw-p 0000f000 103:05 16527222                  /usr/lib/x86_64-linux-gnu/libwayland-client.so.0.22.0
+73d37d826000-73d37d827000 r--p 00000000 103:05 16527273                  /usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0
+73d37d827000-73d37d828000 r-xp 00001000 103:05 16527273                  /usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0
+73d37d828000-73d37d829000 r--p 00002000 103:05 16527273                  /usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0
+73d37d829000-73d37d82a000 r--p 00002000 103:05 16527273                  /usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0
+73d37d82a000-73d37d82b000 rw-p 00003000 103:05 16527273                  /usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0
+73d37d82b000-73d37d82c000 r--p 00000000 103:05 16527258                  /usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0
+73d37d82c000-73d37d82d000 r-xp 00001000 103:05 16527258                  /usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0
+73d37d82d000-73d37d82e000 r--p 00002000 103:05 16527258                  /usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0
+73d37d82e000-73d37d82f000 r--p 00002000 103:05 16527258                  /usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0
+73d37d82f000-73d37d830000 rw-p 00003000 103:05 16527258                  /usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0
+73d37d830000-73d37d837000 r--p 00000000 103:05 16527253                  /usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0
+73d37d837000-73d37d83c000 r-xp 00007000 103:05 16527253                  /usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0
+73d37d83c000-73d37d83f000 r--p 0000c000 103:05 16527253                  /usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0
+73d37d83f000-73d37d840000 r--p 0000f000 103:05 16527253                  /usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0
+73d37d840000-73d37d841000 rw-p 00010000 103:05 16527253                  /usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0
+73d37d841000-73d37d844000 r--p 00000000 103:05 16527259                  /usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0
+73d37d844000-73d37d847000 r-xp 00003000 103:05 16527259                  /usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0
+73d37d847000-73d37d848000 r--p 00006000 103:05 16527259                  /usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0
+73d37d848000-73d37d849000 r--p 00007000 103:05 16527259                  /usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0
+73d37d849000-73d37d84a000 rw-p 00008000 103:05 16527259                  /usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0
+73d37d84a000-73d37d84d000 r--p 00000000 103:05 16527261                  /usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0
+73d37d84d000-73d37d850000 r-xp 00003000 103:05 16527261                  /usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0
+73d37d850000-73d37d852000 r--p 00006000 103:05 16527261                  /usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0
+73d37d852000-73d37d853000 r--p 00007000 103:05 16527261                  /usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0
+73d37d853000-73d37d854000 rw-p 00008000 103:05 16527261                  /usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0
+73d37d854000-73d37d85f000 r--p 00000000 103:05 16527264                  /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+73d37d85f000-73d37d872000 r-xp 0000b000 103:05 16527264                  /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+73d37d872000-73d37d87b000 r--p 0001e000 103:05 16527264                  /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+73d37d87b000-73d37d87c000 r--p 00026000 103:05 16527264                  /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+73d37d87c000-73d37d87d000 rw-p 00027000 103:05 16527264                  /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+73d37d87d000-73d37d87f000 r--p 00000000 103:05 16516167                  /usr/lib/x86_64-linux-gnu/libz.so.1.3
+73d37d87f000-73d37d891000 r-xp 00002000 103:05 16516167                  /usr/lib/x86_64-linux-gnu/libz.so.1.3
+73d37d891000-73d37d897000 r--p 00014000 103:05 16516167                  /usr/lib/x86_64-linux-gnu/libz.so.1.3
+73d37d897000-73d37d898000 r--p 0001a000 103:05 16516167                  /usr/lib/x86_64-linux-gnu/libz.so.1.3
+73d37d898000-73d37d899000 rw-p 0001b000 103:05 16516167                  /usr/lib/x86_64-linux-gnu/libz.so.1.3
+73d37d899000-73d37d89f000 r--p 00000000 103:05 16527211                  /usr/lib/x86_64-linux-gnu/libvulkan.so.1.3.275
+73d37d89f000-73d37d8eb000 r-xp 00006000 103:05 16527211                  /usr/lib/x86_64-linux-gnu/libvulkan.so.1.3.275
+73d37d8eb000-73d37d915000 r--p 00052000 103:05 16527211                  /usr/lib/x86_64-linux-gnu/libvulkan.so.1.3.275
+73d37d915000-73d37d916000 r--p 0007b000 103:05 16527211                  /usr/lib/x86_64-linux-gnu/libvulkan.so.1.3.275
+73d37d916000-73d37d917000 rw-p 0007c000 103:05 16527211                  /usr/lib/x86_64-linux-gnu/libvulkan.so.1.3.275
+73d37d917000-73d37d927000 r--p 00000000 103:05 16529996                  /usr/lib/x86_64-linux-gnu/libm.so.6
+73d37d927000-73d37d9a6000 r-xp 00010000 103:05 16529996                  /usr/lib/x86_64-linux-gnu/libm.so.6
+73d37d9a6000-73d37d9fe000 r--p 0008f000 103:05 16529996                  /usr/lib/x86_64-linux-gnu/libm.so.6
+73d37d9fe000-73d37d9ff000 r--p 000e7000 103:05 16529996                  /usr/lib/x86_64-linux-gnu/libm.so.6
+73d37d9ff000-73d37da00000 rw-p 000e8000 103:05 16529996                  /usr/lib/x86_64-linux-gnu/libm.so.6
+73d37da00000-73d37daae000 r--p 00000000 103:05 10751387                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libstdc++.so.6.0.36
+73d37daae000-73d37dc0b000 r-xp 000ae000 103:05 10751387                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libstdc++.so.6.0.36
+73d37dc0b000-73d37dc9f000 r--p 0020b000 103:05 10751387                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libstdc++.so.6.0.36
+73d37dc9f000-73d37dcae000 r--p 0029f000 103:05 10751387                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libstdc++.so.6.0.36
+73d37dcae000-73d37dcb1000 rw-p 002ae000 103:05 10751387                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libstdc++.so.6.0.36
+73d37dcb1000-73d37dcb5000 rw-p 00000000 00:00 0 
+73d37dcb6000-73d37dcbb000 r--p 00000000 103:05 16517249                  /usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0
+73d37dcbb000-73d37dcc7000 r-xp 00005000 103:05 16517249                  /usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0
+73d37dcc7000-73d37dccb000 r--p 00011000 103:05 16517249                  /usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0
+73d37dccb000-73d37dccc000 r--p 00015000 103:05 16517249                  /usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0
+73d37dccc000-73d37dccd000 rw-p 00016000 103:05 16517249                  /usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0
+73d37dccd000-73d37dcd8000 r--p 00000000 103:05 16516086                  /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+73d37dcd8000-73d37dd14000 r-xp 0000b000 103:05 16516086                  /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+73d37dd14000-73d37dd21000 r--p 00047000 103:05 16516086                  /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+73d37dd21000-73d37dd22000 r--p 00054000 103:05 16516086                  /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+73d37dd22000-73d37dd23000 rw-p 00055000 103:05 16516086                  /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+73d37dd23000-73d37dd34000 r--p 00000000 103:05 12599173                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-base.so.1.1.1
+73d37dd34000-73d37ddd6000 r-xp 00011000 103:05 12599173                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-base.so.1.1.1
+73d37ddd6000-73d37ddfc000 r--p 000b3000 103:05 12599173                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-base.so.1.1.1
+73d37ddfc000-73d37ddfe000 r--p 000d8000 103:05 12599173                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-base.so.1.1.1
+73d37ddfe000-73d37ddff000 rw-p 000da000 103:05 12599173                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-base.so.1.1.1
+73d37ddff000-73d37de00000 rw-p 00000000 00:00 0 
+73d37de00000-73d37dea1000 r--p 00000000 103:05 12601930                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-server-impl.so
+73d37dea1000-73d37e16b000 r-xp 000a1000 103:05 12601930                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-server-impl.so
+73d37e16b000-73d37e1f9000 r--p 0036b000 103:05 12601930                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-server-impl.so
+73d37e1f9000-73d37e1ff000 r--p 003f9000 103:05 12601930                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-server-impl.so
+73d37e1ff000-73d37e205000 rw-p 003ff000 103:05 12601930                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-server-impl.so
+73d37e208000-73d37e209000 r--p 00000000 103:05 16527252                  /usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0
+73d37e209000-73d37e20a000 r-xp 00001000 103:05 16527252                  /usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0
+73d37e20a000-73d37e20b000 r--p 00002000 103:05 16527252                  /usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0
+73d37e20b000-73d37e20c000 r--p 00002000 103:05 16527252                  /usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0
+73d37e20c000-73d37e20d000 rw-p 00003000 103:05 16527252                  /usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0
+73d37e20d000-73d37e20f000 r--p 00000000 103:05 16527247                  /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0
+73d37e20f000-73d37e211000 r-xp 00002000 103:05 16527247                  /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0
+73d37e211000-73d37e212000 r--p 00004000 103:05 16527247                  /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0
+73d37e212000-73d37e213000 r--p 00004000 103:05 16527247                  /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0
+73d37e213000-73d37e214000 rw-p 00005000 103:05 16527247                  /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0
+73d37e214000-73d37e215000 r--p 00000000 103:05 16519806                  /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0
+73d37e215000-73d37e216000 r-xp 00001000 103:05 16519806                  /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0
+73d37e216000-73d37e217000 r--p 00002000 103:05 16519806                  /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0
+73d37e217000-73d37e218000 r--p 00002000 103:05 16519806                  /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0
+73d37e218000-73d37e219000 rw-p 00003000 103:05 16519806                  /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0
+73d37e219000-73d37e22a000 rw-p 00000000 00:00 0 
+73d37e22a000-73d37e22b000 r--p 00000000 103:05 16530005                  /usr/lib/x86_64-linux-gnu/libpthread.so.0
+73d37e22b000-73d37e22c000 r-xp 00001000 103:05 16530005                  /usr/lib/x86_64-linux-gnu/libpthread.so.0
+73d37e22c000-73d37e22d000 r--p 00002000 103:05 16530005                  /usr/lib/x86_64-linux-gnu/libpthread.so.0
+73d37e22d000-73d37e22e000 r--p 00002000 103:05 16530005                  /usr/lib/x86_64-linux-gnu/libpthread.so.0
+73d37e22e000-73d37e22f000 rw-p 00003000 103:05 16530005                  /usr/lib/x86_64-linux-gnu/libpthread.so.0
+73d37e22f000-73d37e231000 rw-p 00000000 00:00 0 
+73d37e231000-73d37e232000 r--p 00000000 103:05 16529995                  /usr/lib/x86_64-linux-gnu/libdl.so.2
+73d37e232000-73d37e233000 r-xp 00001000 103:05 16529995                  /usr/lib/x86_64-linux-gnu/libdl.so.2
+73d37e233000-73d37e234000 r--p 00002000 103:05 16529995                  /usr/lib/x86_64-linux-gnu/libdl.so.2
+73d37e234000-73d37e235000 r--p 00002000 103:05 16529995                  /usr/lib/x86_64-linux-gnu/libdl.so.2
+73d37e235000-73d37e236000 rw-p 00003000 103:05 16529995                  /usr/lib/x86_64-linux-gnu/libdl.so.2
+73d37e236000-73d37e257000 r--p 00000000 103:05 11024030                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libssl.so.3
+73d37e257000-73d37e2ad000 r-xp 00021000 103:05 11024030                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libssl.so.3
+73d37e2ad000-73d37e2cb000 r--p 00077000 103:05 11024030                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libssl.so.3
+73d37e2cb000-73d37e2d5000 r--p 00095000 103:05 11024030                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libssl.so.3
+73d37e2d5000-73d37e2d9000 rw-p 0009f000 103:05 11024030                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libssl.so.3
+73d37e2d9000-73d37e2db000 rw-p 00000000 00:00 0 
+73d37e2db000-73d37e2de000 r--p 00000000 103:05 12601386                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml.so.1.1.1
+73d37e2de000-73d37e2e4000 r-xp 00003000 103:05 12601386                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml.so.1.1.1
+73d37e2e4000-73d37e2e6000 r--p 00009000 103:05 12601386                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml.so.1.1.1
+73d37e2e6000-73d37e2e7000 r--p 0000a000 103:05 12601386                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml.so.1.1.1
+73d37e2e7000-73d37e2e8000 rw-p 0000b000 103:05 12601386                  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml.so.1.1.1
+73d37e2e8000-73d37e2ea000 rw-p 00000000 00:00 0 
+73d37e2ed000-73d37e2f1000 rw-s 11d204000 00:07 946                       /dev/dri/renderD128
+73d37e2f1000-73d37e2f2000 rw-s 132d23000 00:07 946                       /dev/dri/renderD128
+73d37e2f2000-73d37e2fa000 rw-s 11d1fc000 00:07 946                       /dev/dri/renderD128
+73d37e2fa000-73d37e2fe000 r--p 00000000 103:05 10750573                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libgcc_s.so.1
+73d37e2fe000-73d37e322000 r-xp 00004000 103:05 10750573                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libgcc_s.so.1
+73d37e322000-73d37e326000 r--p 00028000 103:05 10750573                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libgcc_s.so.1
+73d37e326000-73d37e327000 r--p 0002c000 103:05 10750573                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libgcc_s.so.1
+73d37e327000-73d37e328000 rw-p 0002d000 103:05 10750573                  /home/scg-hp2/miniforge3/envs/ros_ai/lib/libgcc_s.so.1
+73d37e328000-73d37e32a000 rw-p 00000000 00:00 0 
+73d37e32a000-73d37e32e000 r--p 00000000 00:00 0                          [vvar]
+73d37e32e000-73d37e330000 r--p 00000000 00:00 0                          [vvar_vclock]
+73d37e330000-73d37e332000 r-xp 00000000 00:00 0                          [vdso]
+73d37e332000-73d37e333000 r--p 00000000 103:05 16529990                  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+73d37e333000-73d37e35e000 r-xp 00001000 103:05 16529990                  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+73d37e35e000-73d37e368000 r--p 0002c000 103:05 16529990                  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+73d37e368000-73d37e36a000 r--p 00036000 103:05 16529990                  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+73d37e36a000-73d37e36c000 rw-p 00038000 103:05 16529990                  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7ffd2808f000-7ffd28101000 rw-p 00000000 00:00 0                          [stack]
+ffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                  [vsyscall]

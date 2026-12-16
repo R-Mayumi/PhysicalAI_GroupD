@@ -1,0 +1,11 @@
+schema_sha256 cc8a30527e19d4d46d25a16413f060fbe0d4624c6e195186b470f354d660ccfe
+receive age ns (valid): 539083
+/groupd/detection: 2/2 byte-identical UTF-8; valid accepted; invalid rejected: ["'timestamp_ns' is a required property"]
+receive age ns (valid): 651161
+/groupd/robot_state: 2/2 byte-identical UTF-8; valid accepted; invalid rejected: ["'timestamp_ns' is a required property"]
+receive age ns (valid): 968171
+/groupd/world_state: 2/2 byte-identical UTF-8; valid accepted; invalid rejected: ["'timestamp_ns' is a required property"]
+receive age ns (valid): 1009758
+/groupd/action_request: 2/2 byte-identical UTF-8; valid accepted; invalid rejected: ["{'schema_version': '1.0', 'clock': 'system', 'frame_id': 'map', 'request_id': 'S07-R2-mock', 'profile': 'mock', 'timeout_s': 1, 'action': 'stand', 'target': {}} is not valid under any of the given schemas"]
+receive age ns (valid): 1047618
+/groupd/action_result: 2/2 byte-identical UTF-8; valid accepted; invalid rejected: ["'timestamp_ns' is a required property"]

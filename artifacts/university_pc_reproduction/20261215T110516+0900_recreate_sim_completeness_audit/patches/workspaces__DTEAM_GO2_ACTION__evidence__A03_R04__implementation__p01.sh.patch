@@ -1,0 +1,10 @@
+--- a/workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh
++++ b/workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh
+@@ -149,6 +149,7 @@
+   [[ $mode != fixture ]] || client_mode=fixture
+   "$python" -u "$i/client.py" "$target" "p01-$name" "$outer_net" "$outer_pid" --mode "$client_mode" "${args[@]}" \
+     > "$target/client.log" 2>&1 || actual=$?
++  [[ ! -e $out/stop.request ]] || exit 130
+   printf '%s\n' "$actual" > "$target/client.exit"
+   if [[ -n $peer ]]; then
+     kill -TERM "$peer"

@@ -1,0 +1,212 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found rosidl_default_generators: 1.2.0 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_default_generators/cmake)
+-- Found ament_cmake_core: 1.3.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/ament_cmake_core/cmake)
+-- Found Python3: /home/scg-hp2/miniforge3/envs/ros_ai/bin/python (found version "3.10.13") found components: Interpreter 
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Found rosidl_adapter: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_adapter/cmake)
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found ament_cmake_ros: 0.10.0 (/home/scg-hp2/miniforge3/envs/ros_ai/share/ament_cmake_ros/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found PythonInterp: /home/scg-hp2/miniforge3/envs/ros_ai/bin/python (found suitable version "3.10.13", minimum required is "3.6") 
+-- Found python_cmake_module: 0.10.0 (/home/scg-hp2/miniforge3/envs/ros_ai/share/python_cmake_module/cmake)
+-- Found PythonLibs: /home/scg-hp2/miniforge3/envs/ros_ai/lib/libpython3.10.so (found suitable version "3.10.13", minimum required is "3.5") 
+-- Using PYTHON_EXECUTABLE: /home/scg-hp2/miniforge3/envs/ros_ai/bin/python
+-- Using PYTHON_INCLUDE_DIRS: /home/scg-hp2/miniforge3/envs/ros_ai/include/python3.10
+-- Using PYTHON_LIBRARIES: /home/scg-hp2/miniforge3/envs/ros_ai/lib/libpython3.10.so
+-- Found PythonExtra: .so  
+-- Found Python3: /home/scg-hp2/miniforge3/envs/ros_ai/include/python3.10 (found version "3.10.13") found components: Development NumPy Interpreter Development.Module Development.Embed 
+-- Configuring done (1.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/control_input_msgs
+[  3%] Generating C code for ROS interfaces
+[  6%] Generating C++ code for ROS interfaces
+[  6%] Built target control_input_msgs__cpp
+[  6%] Built target ament_cmake_python_copy_control_input_msgs
+[  9%] Building C object CMakeFiles/control_input_msgs__rosidl_generator_c.dir/rosidl_generator_c/control_input_msgs/msg/detail/inputs__functions.c.o
+[ 12%] Generating C++ type support for eProsima Fast-RTPS
+[ 16%] Linking C shared library libcontrol_input_msgs__rosidl_generator_c.so
+[ 16%] Built target control_input_msgs__rosidl_generator_c
+[ 19%] Generating C++ introspection for ROS interfaces
+[ 22%] Building CXX object CMakeFiles/control_input_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/control_input_msgs/msg/detail/dds_fastrtps/inputs__type_support.cpp.o
+[ 25%] Building CXX object CMakeFiles/control_input_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/control_input_msgs/msg/detail/inputs__type_support.cpp.o
+[ 29%] Linking CXX shared library libcontrol_input_msgs__rosidl_typesupport_fastrtps_cpp.so
+[ 32%] Linking CXX shared library libcontrol_input_msgs__rosidl_typesupport_introspection_cpp.so
+[ 32%] Built target control_input_msgs__rosidl_typesupport_fastrtps_cpp
+[ 35%] Generating C++ type support dispatch for ROS interfaces
+[ 35%] Built target control_input_msgs__rosidl_typesupport_introspection_cpp
+[ 38%] Generating C type support for eProsima Fast-RTPS
+[ 41%] Building CXX object CMakeFiles/control_input_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/control_input_msgs/msg/inputs__type_support.cpp.o
+[ 45%] Building CXX object CMakeFiles/control_input_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/control_input_msgs/msg/detail/inputs__type_support_c.cpp.o
+[ 48%] Linking CXX shared library libcontrol_input_msgs__rosidl_typesupport_cpp.so
+[ 48%] Built target control_input_msgs__rosidl_typesupport_cpp
+[ 51%] Generating C introspection for ROS interfaces
+[ 54%] Linking CXX shared library libcontrol_input_msgs__rosidl_typesupport_fastrtps_c.so
+[ 54%] Built target control_input_msgs__rosidl_typesupport_fastrtps_c
+[ 58%] Generating C type support dispatch for ROS interfaces
+[ 61%] Building C object CMakeFiles/control_input_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/control_input_msgs/msg/detail/inputs__type_support.c.o
+[ 64%] Linking C shared library libcontrol_input_msgs__rosidl_typesupport_introspection_c.so
+[ 64%] Built target control_input_msgs__rosidl_typesupport_introspection_c
+[ 67%] Building CXX object CMakeFiles/control_input_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/control_input_msgs/msg/inputs__type_support.cpp.o
+running egg_info
+[ 70%] Linking CXX shared library libcontrol_input_msgs__rosidl_typesupport_c.so
+creating control_input_msgs.egg-info
+writing control_input_msgs.egg-info/PKG-INFO
+writing dependency_links to control_input_msgs.egg-info/dependency_links.txt
+writing top-level names to control_input_msgs.egg-info/top_level.txt
+writing manifest file 'control_input_msgs.egg-info/SOURCES.txt'
+reading manifest file 'control_input_msgs.egg-info/SOURCES.txt'
+[ 70%] Built target control_input_msgs__rosidl_typesupport_c
+writing manifest file 'control_input_msgs.egg-info/SOURCES.txt'
+[ 70%] Built target control_input_msgs
+[ 74%] Generating Python code for ROS interfaces
+[ 74%] Built target ament_cmake_python_build_control_input_msgs_egg
+[ 74%] Built target control_input_msgs__py
+[ 77%] Building C object CMakeFiles/control_input_msgs__rosidl_generator_py.dir/rosidl_generator_py/control_input_msgs/msg/_inputs_s.c.o
+[ 80%] Linking C shared library rosidl_generator_py/control_input_msgs/libcontrol_input_msgs__rosidl_generator_py.so
+[ 80%] Built target control_input_msgs__rosidl_generator_py
+[ 83%] Building C object CMakeFiles/control_input_msgs__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/control_input_msgs/_control_input_msgs_s.ep.rosidl_typesupport_introspection_c.c.o
+[ 87%] Building C object CMakeFiles/control_input_msgs__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/control_input_msgs/_control_input_msgs_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[ 90%] Linking C shared library rosidl_generator_py/control_input_msgs/control_input_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[ 93%] Linking C shared library rosidl_generator_py/control_input_msgs/control_input_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[ 93%] Built target control_input_msgs__rosidl_typesupport_fastrtps_c__pyext
+[ 93%] Built target control_input_msgs__rosidl_typesupport_introspection_c__pyext
+[ 96%] Building C object CMakeFiles/control_input_msgs__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/control_input_msgs/_control_input_msgs_s.ep.rosidl_typesupport_c.c.o
+[100%] Linking C shared library rosidl_generator_py/control_input_msgs/control_input_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[100%] Built target control_input_msgs__rosidl_typesupport_c__pyext
+-- Install configuration: "Release"
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/ament_index/resource_index/rosidl_interfaces/control_input_msgs
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/inputs.h
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__functions.c
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__type_support.h
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__functions.h
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__struct.h
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/rosidl_generator_c__visibility_control.h
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_generator_c.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_generator_c.so" to ""
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_fastrtps_c.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_fastrtps_c.so" to ""
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__rosidl_typesupport_introspection_c.h
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__type_support.c
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_introspection_c.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_introspection_c.so" to ""
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_c.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_c.so" to ""
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/inputs.hpp
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__struct.hpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__builder.hpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__traits.hpp
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/dds_fastrtps
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_fastrtps_cpp.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_fastrtps_cpp.so" to ""
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__type_support.cpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/control_input_msgs/control_input_msgs/msg/detail/inputs__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_introspection_cpp.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_introspection_cpp.so" to ""
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_cpp.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_typesupport_cpp.so" to ""
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/environment/pythonpath.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/environment/pythonpath.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs-0.0.0-py3.10.egg-info
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs-0.0.0-py3.10.egg-info/PKG-INFO
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs-0.0.0-py3.10.egg-info/top_level.txt
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs-0.0.0-py3.10.egg-info/dependency_links.txt
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs-0.0.0-py3.10.egg-info/SOURCES.txt
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/control_input_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/msg
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/msg/_inputs.py
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/msg/__init__.py
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/msg/_inputs_s.c
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/_control_input_msgs_s.ep.rosidl_typesupport_c.c
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/control_input_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/_control_input_msgs_s.ep.rosidl_typesupport_fastrtps_c.c
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/__init__.py
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/control_input_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/libcontrol_input_msgs__rosidl_generator_py.so
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/_control_input_msgs_s.ep.rosidl_typesupport_introspection_c.c
+Listing 'lib/python3.10/site-packages/control_input_msgs'...
+Can't list 'lib/python3.10/site-packages/control_input_msgs'
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/control_input_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/control_input_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so" to ""
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/control_input_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/control_input_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so" to ""
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/control_input_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/python3.10/site-packages/control_input_msgs/control_input_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so" to ""
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_generator_py.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libcontrol_input_msgs__rosidl_generator_py.so" to ""
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/msg/Inputs.idl
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/msg/Inputs.msg
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/ament_index/resource_index/package_run_dependencies/control_input_msgs
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/ament_index/resource_index/parent_prefix_path/control_input_msgs
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/environment/ament_prefix_path.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/environment/ament_prefix_path.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/environment/path.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/environment/path.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/local_setup.bash
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/local_setup.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/local_setup.zsh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/local_setup.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/package.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/ament_index/resource_index/packages/control_input_msgs
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/export_control_input_msgs__rosidl_generator_cExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/export_control_input_msgs__rosidl_generator_cExport-release.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/export_control_input_msgs__rosidl_typesupport_fastrtps_cExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/export_control_input_msgs__rosidl_typesupport_fastrtps_cExport-release.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/control_input_msgs__rosidl_typesupport_introspection_cExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/control_input_msgs__rosidl_typesupport_introspection_cExport-release.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/control_input_msgs__rosidl_typesupport_cExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/control_input_msgs__rosidl_typesupport_cExport-release.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/export_control_input_msgs__rosidl_generator_cppExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/export_control_input_msgs__rosidl_typesupport_fastrtps_cppExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/export_control_input_msgs__rosidl_typesupport_fastrtps_cppExport-release.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/control_input_msgs__rosidl_typesupport_introspection_cppExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/control_input_msgs__rosidl_typesupport_introspection_cppExport-release.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/control_input_msgs__rosidl_typesupport_cppExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/control_input_msgs__rosidl_typesupport_cppExport-release.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/export_control_input_msgs__rosidl_generator_pyExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/export_control_input_msgs__rosidl_generator_pyExport-release.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/rosidl_cmake-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/ament_cmake_export_libraries-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/control_input_msgsConfig.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/cmake/control_input_msgsConfig-version.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/control_input_msgs/package.xml

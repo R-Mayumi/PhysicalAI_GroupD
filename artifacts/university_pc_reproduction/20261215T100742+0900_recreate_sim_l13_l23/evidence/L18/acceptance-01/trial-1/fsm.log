@@ -1,0 +1,4 @@
+[ros2_control_node-2] [INFO] [1797298437.684982511] [unitree_guide_controller]: Switched from passive to fixed down
+[ros2_control_node-2] [INFO] [1797298442.609998899] [unitree_guide_controller]: Switched from fixed down to fixed stand
+[ros2_control_node-2] [INFO] [1797298464.749952841] [unitree_guide_controller]: Switched from fixed stand to trotting
+[ros2_control_node-2] [INFO] [1797298472.475290976] [unitree_guide_controller]: Switched from trotting to fixed stand

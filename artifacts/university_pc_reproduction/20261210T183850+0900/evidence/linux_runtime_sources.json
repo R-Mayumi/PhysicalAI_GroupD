@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/59b716523f1ba73be12a9f0f51eb4c072b7fa523/docs/build.md",
+    "file": "llama_build_reference.md",
+    "sha256": "418f6e503ebe3c3b55a32b00e9425481440c1d2ee71738957d20adcc7ae015d4",
+    "exit_code": 0,
+    "scope": "documentation only"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/59b716523f1ba73be12a9f0f51eb4c072b7fa523/tools/server/README.md",
+    "file": "llama_server_reference.md",
+    "sha256": "561ff89392ba6874d11f6a7fed401c02a5f65e3a7afee11f01ff79b0f8f0c3c5",
+    "exit_code": 0,
+    "scope": "documentation only"
+  }
+]

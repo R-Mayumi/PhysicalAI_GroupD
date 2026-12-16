@@ -1,0 +1,13 @@
+{
+  "branch": "investigate/sim-to-real",
+  "HEAD": "0b8f1f090250112c9426d79797708abbc0fd8cea",
+  "head_unchanged": true,
+  "branch_unchanged": true,
+  "tracked_changes": [
+    ".gitignore"
+  ],
+  "git_diff_check_exit_code": 0,
+  "diagnostic_sources_parse": "PASS",
+  "preexisting_untracked_assets": "not written by this task; no initial byte-hash baseline",
+  ".env_content_read": false
+}

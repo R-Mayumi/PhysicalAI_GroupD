@@ -1,0 +1,20 @@
+valid_DetectionResult: PASS
+valid_RobotState: PASS
+valid_WorldState: PASS
+valid_ActionRequest: PASS
+valid_ActionResult: PASS
+missing_id: PASS
+unknown_field: PASS
+wrong_type: PASS
+stale: PASS
+future: PASS
+bbox_order: PASS
+missing_detection: PASS
+invalid_robot: PASS
+frame_mismatch: PASS
+unsupported_goto: PASS
+inconsistent_speed: PASS
+nan: PASS
+mock_success: PASS
+unverified_stop: PASS
+OFFLINE CONTRACT: 19/19 PASS

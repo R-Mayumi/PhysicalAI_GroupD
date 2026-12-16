@@ -1,0 +1,8 @@
+{"loop": "L14", "label": "contract_19", "exit_code": 0}
+{"loop": "L14", "label": "native_abi", "exit_code": 0}
+{"loop": "L14", "label": "sdk_abi", "exit_code": 0}
+{"loop": "L14", "label": "passive_render", "exit_code": 0}
+{"loop": "L14", "label": "fourth-sixth-unset-xml_pub", "exit_code": 0}
+{"loop": "L14", "label": "fourth-sixth-unset-xml_check", "exit_code": 0}
+{"loop": "L14", "label": "fifth-explicit-xml_pub", "exit_code": 0}
+{"loop": "L14", "label": "fifth-explicit-xml_check", "exit_code": 0}

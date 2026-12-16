@@ -1,0 +1,61 @@
+[0.007s] Invoking command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/rosidl_host/rosidl_generator_dds_idl': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/dependency_sources/rosidl_dds/rosidl_generator_dds_idl -DBUILD_TESTING=OFF -DPython3_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python -DCMAKE_INSTALL_PREFIX=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl
+[0.020s] -- Found ament_cmake: 1.3.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/ament_cmake/cmake)
+[0.287s] -- Found Python3: /home/scg-hp2/miniforge3/envs/ros_ai/bin/python (found version "3.10.13") found components: Interpreter 
+[0.495s] -- Configuring done (0.5s)
+[0.497s] -- Generating done (0.0s)
+[0.499s] -- Build files have been written to: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/rosidl_host/rosidl_generator_dds_idl
+[0.501s] Invoked command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/rosidl_host/rosidl_generator_dds_idl' returned '0': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/dependency_sources/rosidl_dds/rosidl_generator_dds_idl -DBUILD_TESTING=OFF -DPython3_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python -DCMAKE_INSTALL_PREFIX=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl
+[0.502s] Invoking command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/rosidl_host/rosidl_generator_dds_idl': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --build /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/rosidl_host/rosidl_generator_dds_idl
+[0.527s] Built target ament_cmake_python_copy_rosidl_generator_dds_idl_setup
+[0.528s] Built target ament_cmake_python_copy_rosidl_generator_dds_idl
+[0.644s] running egg_info
+[0.650s] creating rosidl_generator_dds_idl.egg-info
+[0.650s] writing rosidl_generator_dds_idl.egg-info/PKG-INFO
+[0.650s] writing dependency_links to rosidl_generator_dds_idl.egg-info/dependency_links.txt
+[0.650s] writing entry points to rosidl_generator_dds_idl.egg-info/entry_points.txt
+[0.650s] writing top-level names to rosidl_generator_dds_idl.egg-info/top_level.txt
+[0.651s] writing manifest file 'rosidl_generator_dds_idl.egg-info/SOURCES.txt'
+[0.670s] reading manifest file 'rosidl_generator_dds_idl.egg-info/SOURCES.txt'
+[0.670s] writing manifest file 'rosidl_generator_dds_idl.egg-info/SOURCES.txt'
+[0.691s] Built target ament_cmake_python_build_rosidl_generator_dds_idl_egg
+[0.696s] Invoked command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/rosidl_host/rosidl_generator_dds_idl' returned '0': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --build /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/rosidl_host/rosidl_generator_dds_idl
+[0.701s] Invoking command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/rosidl_host/rosidl_generator_dds_idl': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --install /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/rosidl_host/rosidl_generator_dds_idl
+[0.704s] -- Install configuration: ""
+[0.704s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/environment/pythonpath.sh
+[0.704s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/environment/pythonpath.dsv
+[0.704s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/lib/python3.10/site-packages/rosidl_generator_dds_idl-0.8.1-py3.10.egg-info
+[0.705s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/lib/python3.10/site-packages/rosidl_generator_dds_idl-0.8.1-py3.10.egg-info/PKG-INFO
+[0.705s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/lib/python3.10/site-packages/rosidl_generator_dds_idl-0.8.1-py3.10.egg-info/top_level.txt
+[0.705s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/lib/python3.10/site-packages/rosidl_generator_dds_idl-0.8.1-py3.10.egg-info/entry_points.txt
+[0.705s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/lib/python3.10/site-packages/rosidl_generator_dds_idl-0.8.1-py3.10.egg-info/dependency_links.txt
+[0.705s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/lib/python3.10/site-packages/rosidl_generator_dds_idl-0.8.1-py3.10.egg-info/SOURCES.txt
+[0.705s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/lib/python3.10/site-packages/rosidl_generator_dds_idl
+[0.705s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/lib/python3.10/site-packages/rosidl_generator_dds_idl/cli.py
+[0.705s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/lib/python3.10/site-packages/rosidl_generator_dds_idl/__init__.py
+[0.724s] Listing 'lib/python3.10/site-packages/rosidl_generator_dds_idl'...
+[0.724s] Can't list 'lib/python3.10/site-packages/rosidl_generator_dds_idl'
+[0.727s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/ament_index/resource_index/package_run_dependencies/rosidl_generator_dds_idl
+[0.727s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/ament_index/resource_index/parent_prefix_path/rosidl_generator_dds_idl
+[0.727s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/environment/ament_prefix_path.sh
+[0.727s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/environment/ament_prefix_path.dsv
+[0.727s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/environment/path.sh
+[0.727s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/environment/path.dsv
+[0.727s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/local_setup.bash
+[0.727s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/local_setup.sh
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/local_setup.zsh
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/local_setup.dsv
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/package.dsv
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/ament_index/resource_index/packages/rosidl_generator_dds_idl
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/cmake/rosidl_generator_dds_idl-extras.cmake
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/cmake/rosidl_generator_dds_idlConfig.cmake
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/cmake/rosidl_generator_dds_idlConfig-version.cmake
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/package.xml
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/lib/rosidl_generator_dds_idl/rosidl_generator_dds_idl
+[0.728s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/cmake
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/cmake/rosidl_generate_dds_interfaces.cmake
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/resource
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/resource/action.idl.em
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/resource/idl.idl.em
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/resource/msg.idl.em
+[0.728s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/resource/srv.idl.em
+[0.729s] Invoked command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/rosidl_host/rosidl_generator_dds_idl' returned '0': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --install /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/rosidl_host/rosidl_generator_dds_idl

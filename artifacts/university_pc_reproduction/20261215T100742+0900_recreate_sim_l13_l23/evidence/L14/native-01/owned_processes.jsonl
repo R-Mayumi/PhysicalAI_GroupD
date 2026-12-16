@@ -1,0 +1,9 @@
+{"label": "namespace", "pid": 66005, "pgid": 66005, "started_jst": "2026-12-15T10:17:37.954259+09:00", "namespace": {"user": "user:[4026531837]", "pid": "pid:[4026531836]", "net": "net:[4026531833]"}}
+{"label": "contract_19", "pid": 16, "pgid": 16, "started_jst": "2026-12-15T10:17:38.068689+09:00", "namespace": {"user": "user:[4026532808]", "pid": "pid:[4026533273]", "net": "net:[4026533274]"}}
+{"label": "native_abi", "pid": 17, "pgid": 17, "started_jst": "2026-12-15T10:17:38.234037+09:00", "namespace": {"user": "user:[4026532808]", "pid": "pid:[4026533273]", "net": "net:[4026533274]"}}
+{"label": "sdk_abi", "pid": 40, "pgid": 40, "started_jst": "2026-12-15T10:17:38.599677+09:00", "namespace": {"user": "user:[4026532808]", "pid": "pid:[4026533273]", "net": "net:[4026533274]"}}
+{"label": "passive_render", "pid": 53, "pgid": 53, "started_jst": "2026-12-15T10:17:39.016261+09:00", "namespace": {"user": "user:[4026532808]", "pid": "pid:[4026533273]", "net": "net:[4026533274]"}}
+{"label": "fourth-sixth-unset-xml_pub", "pid": 96, "pgid": 96, "started_jst": "2026-12-15T10:17:39.833550+09:00", "namespace": {"user": "user:[4026532808]", "pid": "pid:[4026533273]", "net": "net:[4026533274]"}}
+{"label": "fourth-sixth-unset-xml_check", "pid": 120, "pgid": 120, "started_jst": "2026-12-15T10:17:40.299341+09:00", "namespace": {"user": "user:[4026532808]", "pid": "pid:[4026533273]", "net": "net:[4026533274]"}}
+{"label": "fifth-explicit-xml_pub", "pid": 122, "pgid": 122, "started_jst": "2026-12-15T10:17:40.515464+09:00", "namespace": {"user": "user:[4026532808]", "pid": "pid:[4026533273]", "net": "net:[4026533274]"}}
+{"label": "fifth-explicit-xml_check", "pid": 140, "pgid": 140, "started_jst": "2026-12-15T10:17:40.881258+09:00", "namespace": {"user": "user:[4026532808]", "pid": "pid:[4026533273]", "net": "net:[4026533274]"}}

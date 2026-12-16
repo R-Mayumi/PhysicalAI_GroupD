@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "stop_requested_wall_ns": 1797298679834211624,
+  "request_started_before_stop": true,
+  "answer_present_at_stop": false,
+  "inference_elapsed_s": 7.559726473999035,
+  "cleanup": {
+    "server_exit": 0,
+    "server_pid": 74505,
+    "server_proc_exists": false,
+    "port_listeners": [],
+    "status": "PASS"
+  },
+  "physical_dispatches": 0
+}

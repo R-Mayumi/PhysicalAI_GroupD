@@ -1,0 +1,26 @@
+[0.222s] colcon.colcon_ros.prefix_path.ament WARNING The path '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+--- stderr: realtime_tools
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+In file included from /home/scg-hp2/miniforge3/envs/ros_ai/include/rclcpp/rclcpp/contexts/default_context.hpp:18,
+                 from /home/scg-hp2/miniforge3/envs/ros_ai/include/rclcpp/rclcpp/clock.hpp:22,
+                 from /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/dependency_sources/realtime_tools/include/realtime_tools/realtime_clock.hpp:39,
+                 from /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/dependency_sources/realtime_tools/src/realtime_clock.cpp:38:
+/home/scg-hp2/miniforge3/envs/ros_ai/include/rclcpp/rclcpp/context.hpp:42:1: error: expected class-name before ‘{’ token
+   42 | {
+      | ^
+/home/scg-hp2/miniforge3/envs/ros_ai/include/rclcpp/rclcpp/context.hpp: In constructor ‘rclcpp::ContextAlreadyInitialized::ContextAlreadyInitialized()’:
+/home/scg-hp2/miniforge3/envs/ros_ai/include/rclcpp/rclcpp/context.hpp:45:23: error: expected class-name before ‘(’ token
+   45 |   : std::runtime_error("context is already initialized") {}
+      |                       ^
+/home/scg-hp2/miniforge3/envs/ros_ai/include/rclcpp/rclcpp/context.hpp:45:23: error: expected ‘{’ before ‘(’ token
+gmake[2]: *** [CMakeFiles/realtime_tools.dir/build.make:76: CMakeFiles/realtime_tools.dir/src/realtime_clock.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:139: CMakeFiles/realtime_tools.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+gmake: *** [Makefile:146: all] Error 2
+---
+Failed   <<< realtime_tools [1.52s, exited with code 2]

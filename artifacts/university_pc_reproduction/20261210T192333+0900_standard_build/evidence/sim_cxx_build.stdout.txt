@@ -1,0 +1,3 @@
+[ 18%] Building CXX object CMakeFiles/jstest.dir/src/joystick/jstest.cc.o
+[ 18%] Building CXX object CMakeFiles/unitree_mujoco.dir/mujoco/simulate/glfw_adapter.cc.o
+[ 27%] Building CXX object CMakeFiles/jstest.dir/src/joystick/joystick.cc.o

@@ -1,0 +1,20 @@
+{
+  "pid": 84061,
+  "pgid": 84061,
+  "argv": [
+    "unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--net",
+    "--pid",
+    "--fork",
+    "--kill-child",
+    "--mount-proc",
+    "/usr/bin/python3",
+    "-B",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/scripts/protocol_transport.py",
+    "baseline"
+  ],
+  "started_jst": "2026-12-15T11:12:27.977681+09:00"
+}

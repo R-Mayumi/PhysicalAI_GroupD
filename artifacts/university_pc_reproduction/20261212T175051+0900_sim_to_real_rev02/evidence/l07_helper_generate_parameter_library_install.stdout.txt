@@ -1,0 +1,19 @@
+-- Install configuration: "Release"
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/cmake/generate_parameter_library.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/ament_index/resource_index/package_run_dependencies/generate_parameter_library
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/ament_index/resource_index/parent_prefix_path/generate_parameter_library
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/environment/ament_prefix_path.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/environment/ament_prefix_path.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/environment/path.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/environment/path.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/local_setup.bash
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/local_setup.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/local_setup.zsh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/local_setup.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/package.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/ament_index/resource_index/packages/generate_parameter_library
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/cmake/generate_parameter_library-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/cmake/generate_parameter_libraryConfig.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/cmake/generate_parameter_libraryConfig-version.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/package.xml

@@ -1,0 +1,117 @@
+{
+  "measured_jst": "2026-12-15T10:12:01.944260+09:00",
+  "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+  "kernel": {
+    "system": "Linux",
+    "node": "scg-HP2",
+    "release": "7.0.0-42-generic",
+    "version": "#42~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Oct 19 14:43:01 UTC 2",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen AI 5 340 w/ Radeon 840M\nCPU family:                              26\nModel:                                   96\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                0\nFrequency boost:                         enabled\nCPU(s) scaling MHz:                      40%\nCPU max MHz:                             4900.0000\nCPU min MHz:                             625.0000\nBogoMIPS:                                3992.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d amd_lbr_pmc_freeze\nVirtualization:                          AMD-V\nL1d cache:                               288 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                6 MiB (6 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; IBPB on VMEXIT only\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB on VMEXIT\n",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "memory": {
+    "MemTotal": "14065784 kB",
+    "MemAvailable": "10226336 kB",
+    "SwapTotal": "4194300 kB",
+    "SwapFree": "4193864 kB"
+  },
+  "disk": {
+    "total": 277534498816,
+    "used": 56843530240,
+    "free": 206518415360
+  },
+  "display": {
+    "DISPLAY": ":0",
+    "WAYLAND_DISPLAY": "wayland-0",
+    "XDG_RUNTIME_DIR": "/run/user/1000",
+    "XDG_SESSION_TYPE": "wayland"
+  },
+  "underlay": "/home/scg-hp2/miniforge3/envs/ros_ai",
+  "base_versions": [
+    {
+      "name": "yaml-cpp",
+      "version": "0.7.0",
+      "build": "h59595ed_3",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/yaml-cpp-0.7.0-h59595ed_3.conda",
+      "sha256": "303cf63b7414549ff7f9ad9aa6914a97731e052b63584524c13743bfd9228dab",
+      "license": "MIT"
+    },
+    {
+      "name": "fmt",
+      "version": "9.1.0",
+      "build": "h924138e_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/fmt-9.1.0-h924138e_0.tar.bz2",
+      "sha256": "bd48506faffa86e07f7b40d54f2d7e13b0fc956eda9760236750f5ea20db7129",
+      "license": "MIT"
+    },
+    {
+      "name": "cmake",
+      "version": "3.26.3",
+      "build": "h077f3f9_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/cmake-3.26.3-h077f3f9_0.conda",
+      "sha256": "3bb9d7c35d5297d85516769eb0517c83f7fc2ed7ab944a8c028871bb375bed51",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "eigen",
+      "version": "3.4.0",
+      "build": "h54a6638_2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/eigen-3.4.0-h54a6638_2.conda",
+      "sha256": "a627704a4dc57459dbcdec8296c3f7f1801e53d441b7cadb56a2caa57920a5b3",
+      "license": "MPL-2.0"
+    },
+    {
+      "name": "ros-humble-rclpy",
+      "version": "3.3.7",
+      "build": "py310h7c61026_3",
+      "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-rclpy-3.3.7-py310h7c61026_3.tar.bz2",
+      "sha256": "f8cc0e815e40b6fb221750463bd2eed037797f085c1644af34922d7dd18aba95",
+      "license": ""
+    },
+    {
+      "name": "python",
+      "version": "3.10.13",
+      "build": "hd12c33a_0_cpython",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.10.13-hd12c33a_0_cpython.conda",
+      "sha256": "a53410f459f314537b379982717b1c5911efc2f0cc26d63c4d6f831bcb31c964",
+      "license": "Python-2.0"
+    },
+    {
+      "name": "boost-cpp",
+      "version": "1.78.0",
+      "build": "h5adbc97_2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/boost-cpp-1.78.0-h5adbc97_2.conda",
+      "sha256": "7f88fff764eee5c95afa8d71864caa1a9fe862940699bceee1ec1f8e1e023174",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "ros-humble-rclcpp",
+      "version": "16.0.3",
+      "build": "py310h7c61026_3",
+      "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-rclcpp-16.0.3-py310h7c61026_3.tar.bz2",
+      "sha256": "5078c5cf665674ec48fd1278349094e361c82e9e600c247ccfa443d9f1a24832",
+      "license": ""
+    },
+    {
+      "name": "ros-humble-fastrtps",
+      "version": "2.6.4",
+      "build": "py310h061b161_3",
+      "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-fastrtps-2.6.4-py310h061b161_3.tar.bz2",
+      "sha256": "34189cdba9c37a8f7e58d13777f84e48a3a5db40da56e95b62cae4cbae70b3d1",
+      "license": ""
+    }
+  ],
+  "existing_third_part": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD",
+  "venvs": {
+    "go2_sim": {
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/envs/go2_sim",
+      "realpath": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/envs/go2_sim"
+    },
+    "go2_contract": {
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/envs/go2_contract",
+      "realpath": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/envs/go2_contract"
+    }
+  }
+}

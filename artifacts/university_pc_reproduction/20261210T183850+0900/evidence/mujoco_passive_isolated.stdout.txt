@@ -1,0 +1,1 @@
+{"status": "PASS", "mujoco": "3.17.0", "nq": 19, "nv": 18, "nu": 12, "max_contacts": 19, "render": "PASS", "viewer": "NOT_TESTED"}

@@ -1,0 +1,4 @@
+[  9%] Linking CXX executable jstest
+[ 18%] Linking CXX executable unitree_mujoco
+[ 36%] Built target jstest
+[100%] Built target unitree_mujoco

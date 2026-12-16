@@ -1,0 +1,58 @@
+Collecting absl-py==2.5.1
+  Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.7/137.7 kB 738.2 kB/s eta 0:00:00
+Collecting click==8.1.8
+  Downloading click-8.1.8-py3-none-any.whl (98 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.2/98.2 kB 4.8 MB/s eta 0:00:00
+Collecting cyclonedds==0.10.2
+  Downloading cyclonedds-0.10.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (6.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 6.1 MB/s eta 0:00:00
+Collecting etils==1.13.0
+  Downloading etils-1.13.0-py3-none-any.whl (170 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.6/170.6 kB 8.9 MB/s eta 0:00:00
+Collecting fsspec==2026.9.0
+  Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 20.5 MB/s eta 0:00:00
+Collecting glfw==2.11.0
+  Downloading glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl (248 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 248.5/248.5 kB 17.0 MB/s eta 0:00:00
+Collecting importlib_resources==7.1.0
+  Downloading importlib_resources-7.1.0-py3-none-any.whl (37 kB)
+Collecting markdown-it-py==3.0.0
+  Downloading markdown_it_py-3.0.0-py3-none-any.whl (87 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.5/87.5 kB 6.9 MB/s eta 0:00:00
+Collecting mdurl==0.1.2
+  Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Collecting mujoco==3.17.0
+  Downloading mujoco-3.17.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (26.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.5/26.5 MB 9.8 MB/s eta 0:00:00
+Collecting numpy==2.2.6
+  Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 23.4 MB/s eta 0:00:00
+Collecting opencv-python==4.12.0.88
+  Downloading opencv_python-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (67.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.0/67.0 MB 8.6 MB/s eta 0:00:00
+Collecting pygame==2.6.1
+  Downloading pygame-2.6.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 5.6 MB/s eta 0:00:00
+Collecting Pygments==2.19.2
+  Downloading pygments-2.19.2-py3-none-any.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 2.7 MB/s eta 0:00:00
+Collecting PyOpenGL==3.1.10
+  Downloading pyopengl-3.1.10-py3-none-any.whl (3.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 6.1 MB/s eta 0:00:00
+Collecting rich==13.9.4
+  Downloading rich-13.9.4-py3-none-any.whl (242 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 242.4/242.4 kB 8.8 MB/s eta 0:00:00
+Collecting rich-click==1.8.9
+  Downloading rich_click-1.8.9-py3-none-any.whl (36 kB)
+Collecting typing_extensions==4.16.0
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 11.3 MB/s eta 0:00:00
+Collecting websockets==16.1.1
+  Downloading websockets-16.1.1-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (186 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 186.0/186.0 kB 21.9 MB/s eta 0:00:00
+Collecting zipp==4.1.2
+  Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Installing collected packages: PyOpenGL, glfw, zipp, websockets, typing_extensions, Pygments, pygame, numpy, mdurl, importlib_resources, fsspec, etils, click, absl-py, opencv-python, markdown-it-py, rich, rich-click, mujoco, cyclonedds
+Successfully installed PyOpenGL-3.1.10 Pygments-2.19.2 absl-py-2.5.1 click-8.1.8 cyclonedds-0.10.2 etils-1.13.0 fsspec-2026.9.0 glfw-2.11.0 importlib_resources-7.1.0 markdown-it-py-3.0.0 mdurl-0.1.2 mujoco-3.17.0 numpy-2.2.6 opencv-python-4.12.0.88 pygame-2.6.1 rich-13.9.4 rich-click-1.8.9 typing_extensions-4.16.0 websockets-16.1.1 zipp-4.1.2

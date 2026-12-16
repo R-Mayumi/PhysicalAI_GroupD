@@ -1,0 +1,53 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/ament_cmake/cmake)
+-- Found Python3: /home/scg-hp2/miniforge3/envs/ros_ai/bin/python (found version "3.10.13") found components: Interpreter 
+-- Found rclcpp: 16.0.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Checking for module 'yaml-0.1'
+--   Found yaml-0.1, version 0.2.5
+-- Found rmw_implementation_cmake: 6.1.1 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.2 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /home/scg-hp2/miniforge3/envs/ros_ai/lib/libcrypto.so (found version "3.1.8")  
+-- Found FastRTPS: /home/scg-hp2/miniforge3/envs/ros_ai/include  
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found rclcpp_lifecycle: 16.0.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rclcpp_lifecycle/cmake)
+-- Found urdf: 2.6.0 (/home/scg-hp2/miniforge3/envs/ros_ai/share/urdf/cmake)
+-- Configuring done (1.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/joint_limits
+-- Install configuration: "Release"
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/include/joint_limits
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/include/joint_limits/joint_limits
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/include/joint_limits/joint_limits/joint_limits_urdf.hpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/include/joint_limits/joint_limits/joint_limits.hpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/include/joint_limits/joint_limits/joint_limits_rosparam.hpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/ament_index/resource_index/package_run_dependencies/joint_limits
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/ament_index/resource_index/parent_prefix_path/joint_limits
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/environment/ament_prefix_path.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/environment/ament_prefix_path.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/environment/path.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/environment/path.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/local_setup.bash
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/local_setup.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/local_setup.zsh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/local_setup.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/package.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/ament_index/resource_index/packages/joint_limits
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/cmake/export_joint_limitsExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/cmake/joint_limitsConfig.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/cmake/joint_limitsConfig-version.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/joint_limits/package.xml

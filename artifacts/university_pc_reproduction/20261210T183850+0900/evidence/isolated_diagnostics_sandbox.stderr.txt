@@ -1,0 +1,7 @@
+Cannot open netlink socket: Operation not permitted
+Traceback (most recent call last):
+  File "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900/evidence/isolated_diagnostics.py", line 20, in <module>
+    subprocess.run(['ip','link','set','lo','up'], check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ip', 'link', 'set', 'lo', 'up']' returned non-zero exit status 1.

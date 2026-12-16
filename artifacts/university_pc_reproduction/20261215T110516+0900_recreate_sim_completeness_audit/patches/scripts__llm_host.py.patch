@@ -1,0 +1,11 @@
+--- a/scripts/llm_host.py
++++ b/scripts/llm_host.py
+@@ -120,6 +120,8 @@
+             f.write(json.dumps(dict(utc=utc(),server_status={k:v for k,v in (l.split(':',1) for l in status.splitlines() if ':' in l) if k in ['VmRSS','VmSize','Threads']},meminfo=Path('/proc/meminfo').read_text()))+'\n')
+         time.sleep(.125)
+ finally:
++    # Ready cannot remain usable after normal expiry or an error.
++    (mailbox/'done').touch()
+     if server is not None:
+         if server.poll() is None:os.killpg(server.pid,signal.SIGTERM)
+         try:code=server.wait(timeout=15)

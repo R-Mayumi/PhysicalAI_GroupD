@@ -1,0 +1,11 @@
+--- original/PhysicalAI_GroupD/simulation/GO2_VERIFY.sh
++++ native/PhysicalAI_GroupD/simulation/GO2_VERIFY.sh
+@@ -129,7 +129,7 @@
+ source "$ROOT/env/dds.sh" r7
+ # Humble Cyclone RMW adds lo for ROS_LOCALHOST_ONLY; keep one interface declaration.
+ unset CYCLONEDDS_URI
+-if ! timeout 27s /usr/bin/python3 -u "$TESTS/verify_ros.py" > "$OUT/ros.log" 2>&1; then
++if ! timeout 27s python3 -u "$TESTS/verify_ros.py" > "$OUT/ros.log" 2>&1; then
+   cat "$OUT/ros.log"
+   echo 'ROS2_STATE_FAIL'
+   exit 1

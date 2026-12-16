@@ -1,0 +1,12 @@
+--- a/DTEAM_GO2_ACTION/src/ros_node.py
++++ b/DTEAM_GO2_ACTION/src/ros_node.py
+@@ -12,7 +12,8 @@
+ from executors import isolation
+ 
+ # ROS-generated Humble messages need the OS NumPy. The contract venv stays first.
+-sys.path.append("/usr/lib/python3/dist-packages")
++import os
++sys.path.append(os.environ["DTEAM_ROS_PYTHON_SITE"])
+ import rclpy
+ from rclpy.qos import QoSProfile, HistoryPolicy, ReliabilityPolicy, DurabilityPolicy
+ from std_msgs.msg import String

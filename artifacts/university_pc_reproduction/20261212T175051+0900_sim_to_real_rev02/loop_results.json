@@ -1,0 +1,62 @@
+{
+  "L01": {
+    "status": "PASS",
+    "detail": "固定入力・新規ext4作業先・native経路確定。隔離とEGL描画成功。L01報告と依存台帳を保存済み。",
+    "updated_jst": "2026-12-13T05:44:14.688308+09:00"
+  },
+  "L03": {
+    "status": "PASS",
+    "detail": "読取り専用Conda Humble/Fast DDS。隔離内5 Topic/10件の原文・型・QoS・意味検査成功。回収はnamespace evidence参照。",
+    "updated_jst": "2026-12-13T04:47:09.954874+09:00"
+  },
+  "L02": {
+    "status": "PASS",
+    "detail": "固定Python依存・pip check成功。GLFW3.3.6/yaml-cpp0.7/Boost1.78/fmt9.1/Eigen3.4を実compile/link/run。GL開発headerも独立prefixへ配置。",
+    "updated_jst": "2026-12-13T04:52:08.535931+09:00"
+  },
+  "L12": {
+    "status": "BLOCKED",
+    "detail": "最終構成で契約19/19・5 Topic/10件と回収/保全監査PASS。ENV-06の座標基準確認、ENV-09の班承認・実担当統合が未解決。",
+    "updated_jst": "2026-12-13T05:41:20.583721+09:00"
+  },
+  "L05": {
+    "status": "PASS",
+    "detail": "固定SDK C++配置・最小実リンク/実行・局所DDS送受信とPython1.0.1送受信に成功。隔離回収はl05_isolated/cleanup.json参照。",
+    "updated_jst": "2026-12-13T05:01:08.565539+09:00"
+  },
+  "L04": {
+    "status": "PASS",
+    "detail": "固定3 package・必要型列挙/import/serialize成功。Fast/Cyclone各4型12件の全フィールド一致、隔離・回収確認。",
+    "updated_jst": "2026-12-13T05:12:33.140826+09:00"
+  },
+  "L06": {
+    "status": "PASS",
+    "detail": "MuJoCo3.3.6 C++固定scene起動、SDK LowState/Sport各30件以上・12関節/IMU有限。配布停止方式SIGTERMで回収。受動試験で立位判定なし。",
+    "updated_jst": "2026-12-13T05:12:41.829642+09:00"
+  },
+  "L07": {
+    "status": "PASS",
+    "detail": "固定Guide6 packageと依存15 package構築、隔離内load/configure/activate、2 controller active、12関節/odometer/IMU有限を確認。立位はL09。",
+    "updated_jst": "2026-12-13T05:21:27.077995+09:00"
+  },
+  "L08": {
+    "status": "PASS",
+    "detail": "R7公式入口のSDK LowState・ROS LowState・ROS SportModeState各3件以上を確認。L07のactive/有限状態と合わせENV-03/04成立。",
+    "updated_jst": "2026-12-13T05:22:39.931166+09:00"
+  },
+  "L09": {
+    "status": "PASS",
+    "detail": "配布SIM_START/STOPで固定立位6秒、最後3秒の水平/Z変動各0.005m以下。実姿勢・Viewer表示/resize/終了確認。",
+    "updated_jst": "2026-12-13T05:25:11.551507+09:00"
+  },
+  "L11": {
+    "status": "PASS",
+    "detail": "通常Viewerの表示・resize/復元・停止、独立再起動後ENV-04/固定立位を確認。全体の正式収束はL10の座標基準確認待ち。",
+    "updated_jst": "2026-12-13T05:41:20.583285+09:00"
+  },
+  "L10": {
+    "status": "FAIL",
+    "detail": "配布検収器は独立2回PASS（ΔX=0.503088/0.512475m）。指示書を絶対世界Xと読むと0.435176/0.445203mで未達。基準の回答待ち。",
+    "updated_jst": "2026-12-13T05:41:20.582930+09:00"
+  }
+}

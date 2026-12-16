@@ -1,0 +1,1 @@
+fatal: unable to access 'https://github.com/R-Mayumi/PhysicalAI_GroupD.git/': Could not resolve host: github.com

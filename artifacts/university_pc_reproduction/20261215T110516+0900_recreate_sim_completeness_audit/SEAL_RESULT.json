@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "requirements": 40,
+  "audit_evidence_files": 470,
+  "runtime_files": 8587,
+  "runtime_manifest_sha256": "ef44e0e68c8f96704d7204229de189b69fecdf780618bf4bebf0f64d0fd5d0fb",
+  "audit_manifest_sha256": "3360d05675610095fc4dd51e36ff2fdfd4c10c2b0e15a77955319c92790b2170",
+  "archive": {
+    "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/N01_RECREATE_NATIVE_INPUTS_R2.tar.gz",
+    "bytes": 363467306,
+    "sha256": "f6e2d0a04d1030fb1eb4fcb021dbe72b81afe98f64dade0510c3ee599314b261",
+    "GGUF_included": false
+  },
+  "note": "mutable commands index and seal verification logs excluded; does not assert full formal acceptance"
+}

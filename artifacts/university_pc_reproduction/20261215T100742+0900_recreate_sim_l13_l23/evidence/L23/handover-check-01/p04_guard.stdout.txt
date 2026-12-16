@@ -1,0 +1,27 @@
+{
+  "status": "BLOCKED",
+  "formal_motion_run": false,
+  "reason": "Royの別途明示承認がない。L23指示は承認そのものではない。",
+  "instruction": "instructions/L23_第六部 正式仮想検収・総合引渡し.md",
+  "local_P01": "PASS",
+  "local_P02": "PASS",
+  "local_freeze": "evidence/L22/NATIVE_IMPLEMENTATION_FREEZE.sha256",
+  "baseline_N02": {
+    "ACT_01": "PARTIAL_VALIDATED",
+    "A03": "FAIL",
+    "T01": "PASS",
+    "T02": "FAIL",
+    "T03": "BLOCKED"
+  },
+  "native_formal_results": {
+    "T01": "BLOCKED",
+    "T02": "BLOCKED",
+    "T03": "BLOCKED"
+  },
+  "resumption": "Royの承認範囲を記録→現地P01/P02・時計/回廊/停止・新freeze確認→原本T01から順序実行、異常で後続停止。",
+  "ENV09": "BLOCKED: 班承認・実担当統合は別",
+  "current_fourth_motion": "FAIL: 0.499826m",
+  "seventh_part": "out of scope",
+  "robot_connection": "none"
+}
+

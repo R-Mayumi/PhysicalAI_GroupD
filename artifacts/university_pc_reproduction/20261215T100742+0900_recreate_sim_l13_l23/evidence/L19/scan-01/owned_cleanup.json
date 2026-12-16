@@ -1,0 +1,22 @@
+[
+  {
+    "name": "publisher",
+    "pid": 16,
+    "exit": 0
+  },
+  {
+    "name": "subscriber",
+    "pid": 15,
+    "exit": 0
+  },
+  {
+    "name": "sim",
+    "pid": 14,
+    "exit": 0
+  },
+  {
+    "name": "capture",
+    "pid": 13,
+    "exit": 0
+  }
+]

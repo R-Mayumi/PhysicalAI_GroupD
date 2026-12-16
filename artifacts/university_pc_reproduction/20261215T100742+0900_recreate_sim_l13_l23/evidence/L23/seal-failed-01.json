@@ -1,0 +1,6 @@
+{
+  "stage": "manifest link audit",
+  "failure": "The extracted libvulkan-dev documentation changelog symlink refers to libvulkan1 documentation, which was not independently extracted.",
+  "resolution": "Preserve package symlink; classify share/doc links as optional metadata. All required runtime links must resolve. Host libvulkan.so.1 runtime link is valid.",
+  "runtime_change": false
+}

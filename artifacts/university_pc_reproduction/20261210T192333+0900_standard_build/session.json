@@ -1,0 +1,20 @@
+{
+  "run_root": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build",
+  "standard_workspace": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD",
+  "archive": "/home/scg-hp2/Downloads/DTEAM_GO2_STANDARD_Rev1.1.zip",
+  "expected_sha256": "a43fa2f5940e97c53f4c3c520ebe2d3aae84c12bd37ef7c8a9d25d124c2ba39b",
+  "expected_sha256_source": "User explicitly confirmed match to distributor expected value in conversation: 一致する",
+  "user_confirmation_date_jst": "2026-12-10",
+  "archive_crc": "PASS",
+  "safe_paths_and_modes": "PASS",
+  "release_manifest": "PASS",
+  "fixed_assets_manifest": "PASS",
+  "archive_uncompressed_bytes": 302677054,
+  "preserved_initial_evidence": true,
+  "overall": "BLOCKED",
+  "archive_and_asset_verification": "PASS",
+  "finished_jst": "2026-12-10T19:39:04.321857+09:00",
+  "formal_simulator_trials": 0,
+  "assessment": "evidence/assessment.json",
+  "report": "/home/scg-hp2/pyhai_go2_workspace/UNIVERSITY_PC_REPRODUCTION_REPORT.md"
+}

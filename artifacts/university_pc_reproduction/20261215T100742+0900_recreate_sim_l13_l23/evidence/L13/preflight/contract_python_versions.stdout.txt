@@ -1,0 +1,2 @@
+3.10.13 | packaged by conda-forge | (main, Oct 26 2023, 18:07:37) [GCC 12.3.0] /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/envs/go2_contract
+{'jsonschema': '4.23.0', 'attrs': '26.1.0', 'referencing': '0.37.0', 'rpds-py': '0.30.0'}

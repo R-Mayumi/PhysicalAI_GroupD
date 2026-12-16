@@ -1,0 +1,42 @@
+{
+  "base_sealed_root": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23",
+  "changes": [
+    {
+      "path": "scripts/native_entry.py",
+      "before_sha256": "dd5b4874ed2a0fa1cee934c6cacada75eac0f378c3790f87c05be079d11c51f5",
+      "normalized_after_sha256": "61a479781ad16edc5ba3b6e9876bc23438fcb674443a0265e3d0e3d47de26bf1",
+      "live_after_sha256": "61a479781ad16edc5ba3b6e9876bc23438fcb674443a0265e3d0e3d47de26bf1",
+      "patch": "patches/cumulative__scripts__native_entry.py.patch"
+    },
+    {
+      "path": "scripts/llm_host.py",
+      "before_sha256": "d055a2a50ec1a90967d7f697b26cd4723cdbe873163f99cf94e3917815dd29cc",
+      "normalized_after_sha256": "76b00ee270b4b118fbd2c2ac951244b6418c5ad678bbbdddd93241ab36742d53",
+      "live_after_sha256": "76b00ee270b4b118fbd2c2ac951244b6418c5ad678bbbdddd93241ab36742d53",
+      "patch": "patches/cumulative__scripts__llm_host.py.patch"
+    },
+    {
+      "path": "scripts/capture_local_fingerprints.py",
+      "before_sha256": null,
+      "normalized_after_sha256": "e665453ae1a544103226df320982e4668a23d33cf8aff32ae3f329ef077bc44b",
+      "live_after_sha256": "e665453ae1a544103226df320982e4668a23d33cf8aff32ae3f329ef077bc44b",
+      "patch": "patches/cumulative__scripts__capture_local_fingerprints.py.patch"
+    },
+    {
+      "path": "workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/client.py",
+      "before_sha256": "4648b0498ba2768ae4a0e1af566b5aec47e195f55c102bbac6652fb84f7cfe97",
+      "normalized_after_sha256": "71c7ab666812b59a06e1c8fda73ac15d5f1b910f0373770d9a8d6bf1917e77da",
+      "live_after_sha256": "71c7ab666812b59a06e1c8fda73ac15d5f1b910f0373770d9a8d6bf1917e77da",
+      "patch": "patches/cumulative__workspaces__DTEAM_GO2_ACTION__evidence__A03_R04__implementation__client.py.patch"
+    },
+    {
+      "path": "workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh",
+      "before_sha256": "9a3c2700e688a91355fcab563abea9dca4f772ac1a3f77f01734457b335b30c7",
+      "normalized_after_sha256": "313a6fa777134815650ecfe13a63dee86efd92f52e7d0f4bd24ab58d0e8175e9",
+      "live_after_sha256": "5a9cccb9eb09c82b83fdc929955e3a128d7bd98d81d4671826a4902de543601e",
+      "patch": "patches/cumulative__workspaces__DTEAM_GO2_ACTION__evidence__A03_R04__implementation__p01.sh.patch"
+    }
+  ],
+  "scope": "Lifecycle, raw-error logging, total HTTP deadline and prospective P02 metadata only. Fixed model/prompt/schema/control/criteria unchanged.",
+  "not_inherited": "No local P01/P02 PASS files copied"
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "DISPLAY": ":0",
+    "WAYLAND_DISPLAY": "wayland-0",
+    "XDG_SESSION_TYPE": "wayland"
+  },
+  "container_executables": {
+    "docker": null,
+    "podman": null
+  },
+  "container_sockets": {
+    "/var/run/docker.sock": false,
+    "/run/user/1000/podman/podman.sock": false
+  },
+  "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02",
+  "underlay": "/home/scg-hp2/miniforge3/envs/ros_ai",
+  "cmake": "/home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake",
+  "chosen_route": "native Ubuntu24.04, read-only Conda Humble underlay plus independent source/dependency prefixes",
+  "alternative": "independent Ubuntu22.04 rootfs/container; no existing Docker/Podman executable/socket. Revisit if native ABI cannot be resolved.",
+  "estimate": "source/dependency build <=15 GiB disk initially, 2 concurrent compiler jobs; see measured l01_memory/l01_disk",
+  "rmw_policy": "Fast DDS for contract; Cyclone DDS for R7 official communication; separate sessions",
+  "initial_materialization_failure": "tar wrapper assumption corrected after tar member inspection; no upstream source modification"
+}

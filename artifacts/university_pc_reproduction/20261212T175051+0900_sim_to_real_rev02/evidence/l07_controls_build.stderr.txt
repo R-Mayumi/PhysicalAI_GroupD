@@ -1,0 +1,17 @@
+[0.225s] colcon.colcon_ros.prefix_path.ament WARNING The path '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+[0.225s] colcon.colcon_ros.prefix_path.ament WARNING The path '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+--- stderr: joint_limits
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+CMake Error at cmake_install.cmake:137 (file):
+  file INSTALL cannot find
+  "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/joint_limits/ament_generate_version_header/joint_limits/joint_limits/version.h":
+  No such file or directory.
+
+
+---
+Failed   <<< joint_limits [1.14s, exited with code 1]

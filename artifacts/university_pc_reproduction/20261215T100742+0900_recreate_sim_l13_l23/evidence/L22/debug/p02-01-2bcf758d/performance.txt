@@ -1,0 +1,7 @@
+    PID    PPID %CPU   RSS ELAPSED COMMAND
+     35       1 29.1 469600     22 ./unitree_mujoco -r go2 -s scene.xml
+     67       1  1.5 44608      20 /home/scg-hp2/miniforge3/envs/ros_ai/bin/python /home/scg-hp2/miniforge3/envs/ros_ai/bin/ros2 launch /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/r9_c10_hardware_only.launch.py
+     80      67 22.6 44208      19 /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/controller_manager/ros2_control_node --ros-args --params-file /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/go2_description/config/robot_control.yaml -r ~/robot_description:=/robot_description
+               total        used        free      shared  buff/cache   available
+Mem:     14403362816  5431644160   242298880    81027072  9108783104  8971718656
+Swap:     4294963200      462848  4294500352

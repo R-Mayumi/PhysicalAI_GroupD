@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/scripts/l04_test_v2.py", line 16, in <module>
+    run('l04_publish_'+kind+'_v2',[UNDERLAY/'bin/python','-B',ROOT/'scripts/l04_message_probe_v2.py','pub',out],env=env,timeout=15)
+  File "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/scripts/ops.py", line 55, in run
+    raise RuntimeError(f'{label}: exit {code}; {err}')
+RuntimeError: l04_publish_cyclone_v2: exit 1; /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/evidence/l04_publish_cyclone_v2.stderr.txt

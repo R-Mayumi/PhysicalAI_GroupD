@@ -1,0 +1,20 @@
+--- a/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh
++++ b/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh
+@@ -1,11 +1,12 @@
+ #!/bin/bash
+ set -Eeuo pipefail
+ set -C
+-w=/home/spic/DTEAM_GO2_ACTION
+-s=/home/spic/DTEAM_GO2_STANDARD
+-e="$w/evidence/A03_R04"
+-out="$e/debug/$P01_RUN"
+-i="$e/implementation"
++source "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/scripts/native_env.sh"
++w="/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/DTEAM_GO2_ACTION"
++s="/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD"
++e="$RECREATE_ROOT/evidence/L21"
++out="$e/$P01_RUN"
++i="$w/evidence/A03_R04/implementation"
+ export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 LC_ALL=C.UTF-8
+ [[ $P01_RUN =~ ^p01-[0-9]+$ ]]
+ if [[ $# == 0 ]]; then

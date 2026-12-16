@@ -1,0 +1,18 @@
+{
+  "pid": 3,
+  "pgid": 3,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/portable_r2_final/bootstrap_native.py",
+    "--bundle",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/portable_r2_final",
+    "--destination",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/bootstrap_r2_final",
+    "--third-root",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD",
+    "--ros-prefix",
+    "/home/scg-hp2/miniforge3/envs/ros_ai"
+  ],
+  "started_jst": "2026-12-15T11:31:38.491076+09:00"
+}

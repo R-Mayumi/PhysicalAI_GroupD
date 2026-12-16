@@ -1,0 +1,138 @@
+{
+  "run_root": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T195949+0900_documentation_update",
+  "created_jst": "2026-12-10T19:59:49.392184+09:00",
+  "purpose": "Update reproduction report and create missing-items/open-questions document from verified existing evidence",
+  "scope": "Documentation update; no new runtime trials or environment installation",
+  "verified_existing_evidence": [
+    {
+      "phase": "initial",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900/session.json",
+      "sha256": "bd65e5a4b26789855e97a3d97b361ffa6326845e4bc0d3ff7df12e374de71ec8",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "initial",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900/evidence/environment.json",
+      "sha256": "1b3094e6286193f1584fb41cfaf428f751d8b75c8f0bfde4ccfb05ebda14437b",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "initial",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900/evidence/host_facts.json",
+      "sha256": "be1d256bda40df9ec5418c34d1cf28a034a423133d287a0b08dd3a844eeef62f",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "initial",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900/evidence/memory.stdout.txt",
+      "sha256": "ed91c302dc4bf5e0ce65f5d0d430a2662aa63b5082b43a18d846119adf9f8bf6",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "initial",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900/evidence/disk.stdout.txt",
+      "sha256": "d8c91c32625fd61fcb47308b092aa3eeba24536745507d81bb2ceeae9d3e94ec",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "initial",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900/evidence/model_inventory.json",
+      "sha256": "227d516955272b126c86a928e55785b32b0da5f891d3e4a941c7e19f243f83eb",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/session.json",
+      "sha256": "987f49399f82a4f672f70cc5166fe6f548f72aea9282f7a6511de7c6a61c39d8",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/assessment.json",
+      "sha256": "1d945bc65b6c89ac7b57eb83bd37d88d4fd1bfc7441e4db88eb2998d47b64d98",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/materialized_sources.json",
+      "sha256": "e0a57c34d99056df566182664254942a611623da0ed0bcaea04fcbf5ae26708c",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/lock_comparison_go2_sim.json",
+      "sha256": "3a2d293e1092ef02fe2a247d9dd7f3d90651b806ea603e453d967d86e20db73a",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/lock_comparison_go2_contract.json",
+      "sha256": "68c476e35f345b15db47ddc248fddccdc5106c65ecd09fb7e044c9b225ab1148",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/offline_contract_19.stdout.txt",
+      "sha256": "acc198c0568fe5cd79204986e3b37978ab05d94c777be0423d0d2f5a68db9e13",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/contract_check_compatibility.stdout.txt",
+      "sha256": "78c620bb1eab36644d13c94cd8b6575b8ae7207df3dbaf400b3ed0ecb7ffb472",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/sim_cxx_build.stderr.txt",
+      "sha256": "8a1daf620cacd22bc2ddadc775789d2711ee3f15a2987321b7cd05123e1d277d",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/ros_overlay_compatibility_host.stderr.txt",
+      "sha256": "db949fc97ef32b03dd14eeacf9e0253d416a1e33a47fd39ce86af942839c9e98",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/controller_prerequisites.json",
+      "sha256": "49a3e9c88a826ce6441765fa2843fa76dccb3fe9927ae1a74d0b5b9452689b88",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/fresh_passive.json",
+      "sha256": "9fd942f112c434c6c92aabab619de587ed6d828f4a00a95de20eb1d64415f65f",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "build",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/cleanup_verification.json",
+      "sha256": "2b34c982938dff8eb9040d03baa98631267b84c27236f17f56b5a8360e8cabd3",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "branches",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T195010+0900_branch_audit/session.json",
+      "sha256": "c9b5c6d0bbd57b9c26623e1b5fcd9420ef06bcdbd463fd3a9c2174cf226e38c7",
+      "matches_frozen_manifest": true
+    },
+    {
+      "phase": "branches",
+      "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T195010+0900_branch_audit/evidence/branch_asset_audit.json",
+      "sha256": "ecaa4e140118bb121f32c621ff371c2fee684f87bab96d319f5e159affe0e4b6",
+      "matches_frozen_manifest": true
+    }
+  ],
+  "instruction_file": "docs/Project 04：Unitree Go2_大学PC環境再現_Codex施工指示.md",
+  "instruction_sha256": "4c06f10e34db513bea3210e16adb77279db37397d3b6b1ff4688579fd66106f4",
+  "finished_jst": "2026-12-10T20:08:13.220005+09:00",
+  "documents": [
+    "UNIVERSITY_PC_REPRODUCTION_REPORT.md",
+    "docs/university_pc_reproduction/MISSING_ITEMS_AND_OPEN_QUESTIONS.md",
+    "docs/university_pc_reproduction/README.md"
+  ],
+  "status": "Documentation update completed; reproduction remains BLOCKED as documented",
+  "verification": "evidence/document_validation.json"
+}

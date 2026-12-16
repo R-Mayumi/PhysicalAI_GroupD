@@ -1,0 +1,11 @@
+--- a/l07/gate_replay.py
++++ b/l07/gate_replay.py
+@@ -13,7 +13,7 @@
+ session = Path(sys.argv[1])
+ output = Path(sys.argv[2])
+ output.mkdir(parents=True, exist_ok=True)
+-standard = Path.home() / "DTEAM_GO2_STANDARD"
++standard = Path(os.environ["DTEAM_GO2_WORKSPACE"])
+ parts = root / "l06"
+ sys.path.insert(0, str(parts))
+ sys.argv = [str(parts / "live.py"), str(output), str(output), str(standard), "motion"]

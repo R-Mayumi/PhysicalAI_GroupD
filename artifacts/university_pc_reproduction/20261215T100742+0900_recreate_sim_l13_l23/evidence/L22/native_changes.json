@@ -1,0 +1,14 @@
+[
+  {
+    "path": "workspaces/DTEAM_GO2_ACTION/evidence/A03_R06/implementation/run_trial.sh",
+    "before_sha256": "99f9881f6bbd7502183fe0e7da2b375e37cd1a1ae6963d4cca5d6e1f731b847c",
+    "after_sha256": "723f25100436437e73f41a7c57645ca78addf9d0e9d2532a2cb826d9050d5ee0",
+    "patch": "patches/L22_run_trial.sh.patch"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_ACTION/evidence/A03_R06/implementation/supervisor.sh",
+    "before_sha256": "8b0afdd42c5809de2335bab2ac88d2706c5a043ab96a333c4ac44e2e682c88b4",
+    "after_sha256": "244319af933ec0465189cdb82d9ff27f1221c21e96a0212efb53882c59e5d133",
+    "patch": "patches/L22_supervisor.sh.patch"
+  }
+]

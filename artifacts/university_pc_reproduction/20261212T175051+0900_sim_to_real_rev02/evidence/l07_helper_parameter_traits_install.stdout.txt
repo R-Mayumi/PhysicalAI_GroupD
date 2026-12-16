@@ -1,0 +1,22 @@
+-- Install configuration: "Release"
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/include/parameter_traits
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/include/parameter_traits/parameter_traits
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/include/parameter_traits/parameter_traits/parameter_traits.hpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/ament_index/resource_index/package_run_dependencies/parameter_traits
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/ament_index/resource_index/parent_prefix_path/parameter_traits
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/environment/ament_prefix_path.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/environment/ament_prefix_path.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/environment/path.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/environment/path.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/local_setup.bash
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/local_setup.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/local_setup.zsh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/local_setup.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/package.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/ament_index/resource_index/packages/parameter_traits
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/cmake/export_parameter_traitsExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/cmake/parameter_traitsConfig.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/cmake/parameter_traitsConfig-version.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/package.xml

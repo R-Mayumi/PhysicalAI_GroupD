@@ -1,0 +1,52 @@
+{
+  "updated_jst": "2026-12-10T20:08:13.220005+09:00",
+  "assessment_type": "Consolidated documentation from existing measurements; no new runtime trials",
+  "U01": "PASS (diagnosis only)",
+  "U02": {
+    "overall": "BLOCKED",
+    "part03": "PASS (receipt, archive/manifests/source checks)",
+    "parts04_06": "BLOCKED (not received)"
+  },
+  "U03": "BLOCKED (partial construction/contract tests pass; native ROS overlay and C++ simulator build attempts fail)",
+  "U04": "BLOCKED",
+  "U05": "BLOCKED",
+  "U06": "BLOCKED",
+  "U07": "PASS (read-only reference scope)",
+  "ENV": {
+    "ENV-01": "BLOCKED",
+    "ENV-02": "PASS",
+    "ENV-03": "BLOCKED",
+    "ENV-04": "BLOCKED",
+    "ENV-05": "BLOCKED",
+    "ENV-06": "BLOCKED",
+    "ENV-07": "BLOCKED",
+    "ENV-08": "BLOCKED",
+    "ENV-09": "BLOCKED"
+  },
+  "formal_trials_executed": {
+    "part03_go2_verify": 0,
+    "part03_sim_start": 0,
+    "part03_sim_verify": 0,
+    "part04": 0,
+    "part05": 0,
+    "part06_P01": 0,
+    "part06_P02": 0,
+    "part06_P04": 0
+  },
+  "successful_limited_tests": {
+    "offline_contract": "19/19",
+    "test_node_transport": "5 Topics, 10/10 byte-identical, valid accepted/invalid rejected; conda Humble compatibility test",
+    "passive_model": "12 actuators, 2s, 640x480 EGL; not a standing controller test"
+  },
+  "document_paths": [
+    "UNIVERSITY_PC_REPRODUCTION_REPORT.md",
+    "docs/university_pc_reproduction/MISSING_ITEMS_AND_OPEN_QUESTIONS.md",
+    "docs/university_pc_reproduction/README.md"
+  ],
+  "missing_items": {
+    "M-01_to_M-07": "PC dependencies and configuration",
+    "A-01_to_A-06": "unreceived or source-unconfirmed distribution/runtime/model files",
+    "Q-01_to_Q-07": "conditions, versions, distribution location, approval evidence and report destination"
+  },
+  "OneDrive_copy_performed": false
+}

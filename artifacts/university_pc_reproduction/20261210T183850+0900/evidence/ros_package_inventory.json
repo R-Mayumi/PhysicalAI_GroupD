@@ -1,0 +1,57 @@
+[
+  {
+    "name": "rclpy",
+    "path": "/home/scg-hp2/miniforge3/envs/ros_ai/share/rclpy/package.xml",
+    "version": "3.3.7"
+  },
+  {
+    "name": "rmw_fastrtps_cpp",
+    "path": "/home/scg-hp2/miniforge3/envs/ros_ai/share/rmw_fastrtps_cpp/package.xml",
+    "version": "6.2.2"
+  },
+  {
+    "name": "rmw_cyclonedds_cpp",
+    "path": "/home/scg-hp2/miniforge3/envs/ros_ai/share/rmw_cyclonedds_cpp/package.xml",
+    "version": "1.3.4"
+  },
+  {
+    "name": "controller_manager",
+    "path": "/home/scg-hp2/miniforge3/envs/ros_ai/share/controller_manager/package.xml",
+    "version": null
+  },
+  {
+    "name": "ros_environment",
+    "path": "/home/scg-hp2/miniforge3/envs/ros_ai/share/ros_environment/package.xml",
+    "version": "3.2.2"
+  },
+  {
+    "name": "ros-humble-ros-core",
+    "version": "0.10.0",
+    "build": "py310h7c61026_3"
+  },
+  {
+    "name": "ros-humble-cyclonedds",
+    "version": "0.9.1",
+    "build": "py310h24b8eba_3"
+  },
+  {
+    "name": "cmake",
+    "version": "3.26.3",
+    "build": "h077f3f9_0"
+  },
+  {
+    "name": "ros-humble-fastrtps-cmake-module",
+    "version": "2.2.0",
+    "build": "py310h7c61026_3"
+  },
+  {
+    "name": "numpy",
+    "version": "1.26.4",
+    "build": "py310hb13e2d6_0"
+  },
+  {
+    "name": "ros-humble-fastrtps",
+    "version": "2.6.4",
+    "build": "py310h061b161_3"
+  }
+]

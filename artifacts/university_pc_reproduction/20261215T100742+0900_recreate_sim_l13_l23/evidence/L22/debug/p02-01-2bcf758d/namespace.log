@@ -1,0 +1,6 @@
+outer=net:[4026531833]
+inner=net:[4026533275]
+outer_pid=pid:[4026531836]
+inner_pid=pid:[4026533274]
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 ::1/128 

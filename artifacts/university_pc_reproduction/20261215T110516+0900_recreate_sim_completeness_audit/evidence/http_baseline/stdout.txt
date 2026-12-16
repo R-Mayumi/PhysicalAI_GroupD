@@ -1,0 +1,35 @@
+[
+  {
+    "case": "bad_json",
+    "elapsed_s": 0.0022475010009657126,
+    "error": "JSONDecodeError: Expecting value: line 1 column 11 (char 10)",
+    "finish": null,
+    "raw_preserved": false,
+    "http_status": null,
+    "real_network": true,
+    "LLM_inference": false,
+    "duplicate_reissued": false
+  },
+  {
+    "case": "bad_shape",
+    "elapsed_s": 0.0012486160012485925,
+    "error": "KeyError: 'choices'",
+    "finish": null,
+    "raw_preserved": false,
+    "http_status": null,
+    "real_network": true,
+    "LLM_inference": false,
+    "duplicate_reissued": false
+  },
+  {
+    "case": "http_error",
+    "elapsed_s": 0.0010349730000598356,
+    "error": "HTTPError: HTTP Error 503: Service Unavailable",
+    "finish": null,
+    "raw_preserved": false,
+    "http_status": null,
+    "real_network": true,
+    "LLM_inference": false,
+    "duplicate_reissued": false
+  }
+]

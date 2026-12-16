@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "cases": {
+    "normal": {
+      "code": 0,
+      "context_before_shutdown": true,
+      "context_after_shutdown": false,
+      "executor_shutdown": true,
+      "stop_signal": null
+    },
+    "discovery-timeout": {
+      "code": 21,
+      "context_before_shutdown": true,
+      "context_after_shutdown": false,
+      "executor_shutdown": true,
+      "stop_signal": null
+    },
+    "before-send": {
+      "code": 22,
+      "context_before_shutdown": true,
+      "context_after_shutdown": false,
+      "executor_shutdown": true,
+      "stop_signal": null
+    },
+    "response-timeout": {
+      "code": 23,
+      "context_before_shutdown": true,
+      "context_after_shutdown": false,
+      "executor_shutdown": true,
+      "stop_signal": null
+    }
+  },
+  "request_byte_equal": true,
+  "result_byte_equal": true,
+  "request_id": "p01-normal:fixed",
+  "fixture_result": {
+    "clock": "system",
+    "distance_m": null,
+    "elapsed_s": 0.0006432039990613703,
+    "frame_id": "odom",
+    "measured_pose": null,
+    "profile": "simulation",
+    "reason": "NON_MOTION_FIXTURE",
+    "request_id": "p01-normal:fixed",
+    "schema_version": "1.0",
+    "status": "FAILED",
+    "stop_confirmed": null,
+    "timestamp_ns": 1797300795616937442
+  },
+  "pcap": {
+    "frames": 61,
+    "rtps": 49,
+    "non_loopback": [],
+    "multicast_captured_on_lo": {
+      "127.0.0.1 -> 239.255.0.1": 49,
+      "0.0.0.0 -> 224.0.0.22": 12
+    },
+    "drops": 0
+  },
+  "fixed_skill_dispatches": 0,
+  "physical_publishers": 0,
+  "residual_udp": 0,
+  "residual_processes": 0
+}

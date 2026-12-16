@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900/evidence/ros_diagnostic.py", line 33, in <module>
+    assert publisher.get_subscription_count() >= 1, 'Discovery timed out'
+AssertionError: Discovery timed out

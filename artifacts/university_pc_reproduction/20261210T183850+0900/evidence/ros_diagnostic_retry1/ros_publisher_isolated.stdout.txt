@@ -1,0 +1,1 @@
+{"status": "PASS", "role": "publisher", "sent": ["{\"probe\":\"environment_only\",\"index\":0}", "{\"probe\":\"environment_only\",\"index\":1}", "{\"probe\":\"environment_only\",\"index\":2}"], "formal_acceptance": false}

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "fixture_only": true,
+  "results": [
+    {
+      "case": "normal_and_duplicate_id",
+      "pass_": true,
+      "http_calls": 1
+    },
+    {
+      "case": "preexisting_answer_and_started_never_reused",
+      "pass_": true
+    },
+    {
+      "case": "HTTP80s_timeout_handler_fault_injection",
+      "pass_": true,
+      "real_80s_wait": false
+    },
+    {
+      "case": "abnormal_HTTP_response_and_atomic_rename",
+      "pass_": true
+    }
+  ],
+  "original_contract_rows": 9,
+  "physical_dispatches": 0,
+  "real_llm": "separate evidence/L15 and L17 actual mailbox"
+}

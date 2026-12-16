@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "measured_jst": "2026-12-15T11:32:04.219391+09:00",
+  "namespace_sources": [
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/http_transport_baseline/isolation.json",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/http_transport_patched-deadline/isolation.json",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/evidence/http_transport_patched/isolation.json"
+  ],
+  "residual_processes": [],
+  "llm_listeners": [],
+  "owned_models": [
+    {
+      "file": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/evidence/L15/user-1797301324376968921/cleanup.json",
+      "result": {
+        "server_exit": 0,
+        "server_pid": 85769,
+        "server_proc_exists": false,
+        "port_listeners": [],
+        "status": "PASS"
+      }
+    },
+    {
+      "file": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/evidence/L15/user-1797300982061034704/cleanup.json",
+      "result": {
+        "server_exit": 0,
+        "server_pid": 85470,
+        "server_proc_exists": false,
+        "port_listeners": [],
+        "status": "PASS"
+      }
+    }
+  ],
+  "additional_Simulator_runs": 0,
+  "additional_Controller_runs": 0,
+  "real_robot_connections": 0
+}

@@ -1,0 +1,4 @@
+{
+  "baseline": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23",
+  "scope": "instruction-by-instruction completeness audit; no movement or real robot; preserve sealed baseline"
+}

@@ -1,0 +1,81 @@
+[0.003s] Invoking command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/hardware_unitree_mujoco': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/hardwares/hardware_unitree_mujoco -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release -DPython3_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python -DPYTHON_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python -DCMAKE_SHARED_LINKER_FLAGS=-L/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/lib/x86_64-linux-gnu -DCMAKE_CXX_FLAGS=-I/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/include -include stdexcept -DCMAKE_EXE_LINKER_FLAGS=-L/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/lib/x86_64-linux-gnu -Dament_cmake_gen_version_h_DIR=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/ament_cmake_gen_version_h/cmake -DCMAKE_INSTALL_PREFIX=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9
+[0.035s] -- The C compiler identification is GNU 13.3.0
+[0.129s] -- The CXX compiler identification is GNU 13.3.0
+[0.134s] -- Detecting C compiler ABI info
+[0.175s] -- Detecting C compiler ABI info - done
+[0.180s] -- Check for working C compiler: /usr/bin/gcc - skipped
+[0.180s] -- Detecting C compile features
+[0.180s] -- Detecting C compile features - done
+[0.182s] -- Detecting CXX compiler ABI info
+[0.294s] -- Detecting CXX compiler ABI info - done
+[0.299s] -- Check for working CXX compiler: /usr/bin/g++ - skipped
+[0.299s] -- Detecting CXX compile features
+[0.299s] -- Detecting CXX compile features - done
+[0.302s] -- Found ament_cmake: 1.3.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/ament_cmake/cmake)
+[0.510s] -- Found Python3: /home/scg-hp2/miniforge3/envs/ros_ai/bin/python (found version "3.10.13") found components: Interpreter 
+[0.568s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[0.629s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[0.630s] -- Found Threads: TRUE  
+[0.630s] -- Found hardware_interface: 2.54.4 (/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/hardware_interface/cmake)
+[0.660s] -- Found rosidl_generator_c: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_generator_c/cmake)
+[0.664s] -- Found rosidl_adapter: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_adapter/cmake)
+[0.670s] -- Found rosidl_generator_cpp: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_generator_cpp/cmake)
+[0.678s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.691s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.998s] -- Found TinyXML2 via Config file: /home/scg-hp2/miniforge3/envs/ros_ai/lib/cmake/tinyxml2
+[1.050s] -- Checking for module 'yaml-0.1'
+[1.090s] --   Found yaml-0.1, version 0.2.5
+[1.196s] -- Found rmw_implementation_cmake: 6.1.1 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rmw_implementation_cmake/cmake)
+[1.198s] -- Found rmw_fastrtps_cpp: 6.2.2 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rmw_fastrtps_cpp/cmake)
+[1.223s] -- Found TinyXML2 via Config file: /home/scg-hp2/miniforge3/envs/ros_ai/lib/cmake/tinyxml2
+[1.376s] -- Found OpenSSL: /home/scg-hp2/miniforge3/envs/ros_ai/lib/libcrypto.so (found version "3.1.8")  
+[1.378s] -- Found TinyXML2 via Config file: /home/scg-hp2/miniforge3/envs/ros_ai/lib/cmake/tinyxml2
+[1.393s] -- Found FastRTPS: /home/scg-hp2/miniforge3/envs/ros_ai/include  
+[1.398s] -- Found TinyXML2 via Config file: /home/scg-hp2/miniforge3/envs/ros_ai/lib/cmake/tinyxml2
+[1.408s] -- Found TinyXML2 via Config file: /home/scg-hp2/miniforge3/envs/ros_ai/lib/cmake/tinyxml2
+[1.422s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.556s] -- Configuring done (1.5s)
+[1.562s] -- Generating done (0.0s)
+[1.563s] CMake Warning:
+[1.563s]   Manually-specified variables were not used by the project:
+[1.563s] 
+[1.563s]     PYTHON_EXECUTABLE
+[1.563s] 
+[1.563s] 
+[1.565s] -- Build files have been written to: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/hardware_unitree_mujoco
+[1.571s] Invoked command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/hardware_unitree_mujoco' returned '0': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/hardwares/hardware_unitree_mujoco -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release -DPython3_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python -DPYTHON_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python -DCMAKE_SHARED_LINKER_FLAGS=-L/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/lib/x86_64-linux-gnu -DCMAKE_CXX_FLAGS=-I/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/include -include stdexcept -DCMAKE_EXE_LINKER_FLAGS=-L/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/lib/x86_64-linux-gnu -Dament_cmake_gen_version_h_DIR=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/ament_cmake_gen_version_h/cmake -DCMAKE_INSTALL_PREFIX=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9
+[1.572s] Invoking command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/hardware_unitree_mujoco': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --build /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/hardware_unitree_mujoco
+[1.596s] [ 50%] Building CXX object CMakeFiles/hardware_unitree_mujoco.dir/src/HardwareUnitree.cpp.o
+[8.249s] [100%] Linking CXX shared library libhardware_unitree_mujoco.so
+[8.447s] [100%] Built target hardware_unitree_mujoco
+[8.451s] Invoked command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/hardware_unitree_mujoco' returned '0': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --build /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/hardware_unitree_mujoco
+[8.452s] Invoking command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/hardware_unitree_mujoco': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --install /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/hardware_unitree_mujoco
+[8.454s] -- Install configuration: "Release"
+[8.454s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/HardwareUnitree.xml
+[8.454s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/hardware_unitree_mujoco
+[8.454s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/hardware_unitree_mujoco/hardware_unitree_mujoco
+[8.454s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/include/hardware_unitree_mujoco/hardware_unitree_mujoco/HardwareUnitree.h
+[8.454s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libhardware_unitree_mujoco.so
+[8.456s] -- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/lib/libhardware_unitree_mujoco.so" to ""
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco//launch
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco//launch/visualize.launch.py
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/ament_index/resource_index/package_run_dependencies/hardware_unitree_mujoco
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/ament_index/resource_index/parent_prefix_path/hardware_unitree_mujoco
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/environment/ament_prefix_path.sh
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/environment/ament_prefix_path.dsv
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/environment/path.sh
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/environment/path.dsv
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/local_setup.bash
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/local_setup.sh
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/local_setup.zsh
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/local_setup.dsv
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/package.dsv
+[8.456s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/ament_index/resource_index/packages/hardware_unitree_mujoco
+[8.457s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/hardware_unitree_mujoco
+[8.457s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/cmake/export_hardware_unitree_mujocoExport.cmake
+[8.457s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/cmake/export_hardware_unitree_mujocoExport-release.cmake
+[8.457s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/cmake/ament_cmake_export_targets-extras.cmake
+[8.457s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/cmake/hardware_unitree_mujocoConfig.cmake
+[8.457s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/cmake/hardware_unitree_mujocoConfig-version.cmake
+[8.457s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate/install_r9/share/hardware_unitree_mujoco/package.xml
+[8.457s] Invoked command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/hardware_unitree_mujoco' returned '0': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --install /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/guide/hardware_unitree_mujoco

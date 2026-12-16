@@ -1,0 +1,8 @@
+('net:[4026533275]', 'pid:[4026533274]')
+H/I isolated builder: illustrative full metric fixture can satisfy the numerical rules offline
+I 12 blockers + fixture publication guard PASS; no success replay or publish in this test
+D monotonic 45-second session and future wall-stamp rejection PASS
+E eight read-only physical admission cases PASS
+G10 read-only frozen window excludes pre-start and post-cutoff rows; no child spawned
+A–H ROS PASS: normal fixture dispatch, strict contract/meaning, auth, admission, busy, duplicates and result correlation
+Independent ROS subscriber saw 18 schema-valid results; SUCCEEDED 0

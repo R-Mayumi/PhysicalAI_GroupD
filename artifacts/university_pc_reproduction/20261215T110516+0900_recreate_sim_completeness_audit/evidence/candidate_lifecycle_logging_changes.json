@@ -1,0 +1,68 @@
+[
+  {
+    "file": "scripts/llm_host.py",
+    "before": "d055a2a50ec1a90967d7f697b26cd4723cdbe873163f99cf94e3917815dd29cc",
+    "after": "9f110d8bac836a2be938d3097c629b0059696215355a14aa2457104eef61cb19",
+    "patch": "patches/scripts__llm_host.py.patch"
+  },
+  {
+    "file": "scripts/llm_host.py",
+    "before": "9f110d8bac836a2be938d3097c629b0059696215355a14aa2457104eef61cb19",
+    "after": "87e6b6c53d3f2490eb46a51f7ba8c6a4239298a28d51750887ad6c67c90877a3",
+    "patch": "patches/scripts__llm_host.py.patch"
+  },
+  {
+    "file": "scripts/llm_host.py",
+    "before": "87e6b6c53d3f2490eb46a51f7ba8c6a4239298a28d51750887ad6c67c90877a3",
+    "after": "e6cf1ee35fab909fb0cb7e85e699c473426c3ab6c8002a890689a92b13784ce9",
+    "patch": "patches/scripts__llm_host.py.patch"
+  },
+  {
+    "file": "scripts/llm_host.py",
+    "before": "e6cf1ee35fab909fb0cb7e85e699c473426c3ab6c8002a890689a92b13784ce9",
+    "after": "98ce20a112e83e99c3f00f80ab01054fe4ab405e20641fd5342a3c321234a367",
+    "patch": "patches/scripts__llm_host.py.patch"
+  },
+  {
+    "file": "scripts/llm_host.py",
+    "before": "98ce20a112e83e99c3f00f80ab01054fe4ab405e20641fd5342a3c321234a367",
+    "after": "52ceb18db084d00b943044498160edc7072d56fc52b52f737a18ebb0d174816c",
+    "patch": "patches/scripts__llm_host.py.patch"
+  },
+  {
+    "file": "scripts/llm_host.py",
+    "before": "52ceb18db084d00b943044498160edc7072d56fc52b52f737a18ebb0d174816c",
+    "after": "42e623c50768ee272264ee5c8f2a43941b112197416ac4917935dd4540ba5dc8",
+    "patch": "patches/scripts__llm_host.py.patch"
+  },
+  {
+    "file": "scripts/native_entry.py",
+    "before": "dd5b4874ed2a0fa1cee934c6cacada75eac0f378c3790f87c05be079d11c51f5",
+    "after": "49baf785a501f35047e6681df91596306855c1d600c72c80cf9d8f755a14cb22",
+    "patch": "patches/scripts__native_entry.py.patch"
+  },
+  {
+    "file": "scripts/native_entry.py",
+    "before": "49baf785a501f35047e6681df91596306855c1d600c72c80cf9d8f755a14cb22",
+    "after": "9659224b8108850acb94a548e4aa1df92a8ff98f382112d3ee4efaaecd4b4580",
+    "patch": "patches/scripts__native_entry.py.patch"
+  },
+  {
+    "file": "workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/client.py",
+    "before": "4648b0498ba2768ae4a0e1af566b5aec47e195f55c102bbac6652fb84f7cfe97",
+    "after": "71c7ab666812b59a06e1c8fda73ac15d5f1b910f0373770d9a8d6bf1917e77da",
+    "patch": "patches/workspaces__DTEAM_GO2_ACTION__evidence__A03_R04__implementation__client.py.patch"
+  },
+  {
+    "file": "workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh",
+    "before": "c4be6efe3faa2ea002ef837611c1000a58966c720e09a000c2cd1825c64dd7fd",
+    "after": "fbdc361cd263a1976872bba39f4d5c62aacc7d94a03a6599548cb98aaad2e1f5",
+    "patch": "patches/workspaces__DTEAM_GO2_ACTION__evidence__A03_R04__implementation__p01.sh.patch"
+  },
+  {
+    "file": "workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh",
+    "before": "fbdc361cd263a1976872bba39f4d5c62aacc7d94a03a6599548cb98aaad2e1f5",
+    "after": "5a9cccb9eb09c82b83fdc929955e3a128d7bd98d81d4671826a4902de543601e",
+    "patch": "patches/workspaces__DTEAM_GO2_ACTION__evidence__A03_R04__implementation__p01.sh.patch"
+  }
+]

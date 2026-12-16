@@ -1,0 +1,51 @@
+{
+  "U01": "PASS (diagnosis)",
+  "U02": "PASS (Part03 delivery, archive and manifests verified)",
+  "U03": "BLOCKED (partial construction and contract tests successful)",
+  "U04": "BLOCKED",
+  "U05": "BLOCKED",
+  "U06": "BLOCKED",
+  "U07": "PASS (references only)",
+  "ENV": {
+    "ENV-01": "BLOCKED",
+    "ENV-02": "PASS",
+    "ENV-03": "BLOCKED",
+    "ENV-04": "BLOCKED",
+    "ENV-05": "BLOCKED",
+    "ENV-06": "BLOCKED",
+    "ENV-07": "BLOCKED",
+    "ENV-08": "BLOCKED",
+    "ENV-09": "BLOCKED"
+  },
+  "construction": {
+    "fixed_checkouts": "PASS (5/5)",
+    "cpp_sdk_prefix": "PASS",
+    "new_go2_sim": "PASS (20 pinned packages + fixed editable SDK)",
+    "new_go2_contract": "PASS (6 pinned packages)",
+    "cpp_simulator": "FAIL (GLFW header missing; jstest uint8_t compiler issue)",
+    "ros_overlay_native_compatibility": "FAIL (rosidl_generator_dds_idl missing)",
+    "guide_controller": "BLOCKED (ROS Control prerequisites missing)"
+  },
+  "tests": {
+    "offline_contract": "19/19 PASS",
+    "distributed_contract_transport": "5 Topics / 10 messages PASS; native conda compatibility test",
+    "fresh_passive_model": "PASS",
+    "formal_go2_verify_trials": 0,
+    "formal_sim_start_trials": 0,
+    "formal_sim_verify_trials": 0,
+    "actual_robot_tests": 0
+  },
+  "preservation": {
+    "branch": "investigate/sim-to-real",
+    "HEAD": "0b8f1f090250112c9426d79797708abbc0fd8cea",
+    "tracked_changes": [
+      ".gitignore"
+    ],
+    "existing_conda_or_venvs_modified": false,
+    "host_configuration_modified": false,
+    "dotenv_read": false,
+    "new_runtime_wrappers": false,
+    "push": false
+  },
+  "finished_jst": "2026-12-10T19:39:04.321857+09:00"
+}

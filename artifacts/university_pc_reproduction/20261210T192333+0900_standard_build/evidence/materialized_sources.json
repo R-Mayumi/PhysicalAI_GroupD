@@ -1,0 +1,47 @@
+[
+  {
+    "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/PhysicalAI_GroupD",
+    "bundle": "groupd-r7.bundle",
+    "branch": "feature/go2-sim-reference",
+    "commit": "c77e5e04d171948858ed5912216bacb43537a41e",
+    "dotenv_excluded": true
+  },
+  {
+    "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/upstream/unitree_ros2",
+    "bundle": "unitree_ros2.bundle",
+    "branch": "master",
+    "commit": "668d1ec5a05d1c38d3306bdca7d59f2ba3581a88",
+    "dotenv_excluded": true
+  },
+  {
+    "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/upstream/unitree_mujoco",
+    "bundle": "unitree_mujoco.bundle",
+    "branch": "main",
+    "commit": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+    "dotenv_excluded": true
+  },
+  {
+    "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/upstream/unitree_sdk2",
+    "bundle": "unitree_sdk2.bundle",
+    "branch": "main",
+    "commit": "b7fec6020eb93d4c059a6edf19905e12a75a8d3d",
+    "dotenv_excluded": true
+  },
+  {
+    "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/upstream/r9_mujoco_controller_candidate",
+    "bundle": "guide-controller-r9.bundle",
+    "branch": "r9/validated-20261202",
+    "commit": "2fb5ca67b2b5e7325baca03cb55553c11218dcf8",
+    "dotenv_excluded": true
+  },
+  {
+    "path": "tools/r1_drive.py",
+    "sha256": "6d4a13bd0234f327b882074bd335db44973d639154bbf3da5f21321ed172d1c1",
+    "university_instruction_match": true
+  },
+  {
+    "path": "contracts/Go2_共通インターフェース.schema.json",
+    "sha256": "cc8a30527e19d4d46d25a16413f060fbe0d4624c6e195186b470f354d660ccfe",
+    "university_instruction_match": true
+  }
+]

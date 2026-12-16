@@ -1,0 +1,78 @@
+{
+  "authorization": "user: .env以外だったら自由にみてよい",
+  "scopes": [
+    "/home/scg-hp2/pyhai_go2_workspace",
+    "/home/scg-hp2/ros_ai_workspace",
+    "/home/scg-hp2/Downloads",
+    "/home/scg-hp2/Documents",
+    "/home/scg-hp2/Desktop"
+  ],
+  "max_depth": 7,
+  "excluded": [
+    ".cache",
+    ".git",
+    ".venv",
+    ".venv-ai",
+    ".venv-mcp",
+    ".venv-physical-ai",
+    "artifacts",
+    "blobs",
+    "build",
+    "install",
+    "log",
+    "logs",
+    "miniforge3",
+    "models",
+    "node_modules",
+    "speaker_env"
+  ],
+  ".env_read": false,
+  "symlinks_followed": false,
+  "matched_files": [
+    {
+      "path": "/home/scg-hp2/pyhai_go2_workspace/vendor/unitree_sdk2_python/unitree_sdk2py/idl/unitree_hg/.idlpy_manifest",
+      "bytes": 187
+    },
+    {
+      "path": "/home/scg-hp2/pyhai_go2_workspace/vendor/unitree_sdk2_python/unitree_sdk2py/idl/unitree_hg/msg/.idlpy_manifest",
+      "bytes": 198
+    },
+    {
+      "path": "/home/scg-hp2/pyhai_go2_workspace/vendor/unitree_sdk2_python/unitree_sdk2py/idl/unitree_hg/msg/dds_/.idlpy_manifest",
+      "bytes": 265
+    },
+    {
+      "path": "/home/scg-hp2/ros_ai_workspace/cyclonedds-11.0.1-backup-20261101.zip",
+      "bytes": 7946300
+    },
+    {
+      "path": "/home/scg-hp2/ros_ai_workspace/unitree_sdk2_python/unitree_sdk2py/idl/unitree_hg/.idlpy_manifest",
+      "bytes": 187
+    },
+    {
+      "path": "/home/scg-hp2/ros_ai_workspace/unitree_sdk2_python/unitree_sdk2py/idl/unitree_hg/msg/.idlpy_manifest",
+      "bytes": 198
+    },
+    {
+      "path": "/home/scg-hp2/ros_ai_workspace/unitree_sdk2_python/unitree_sdk2py/idl/unitree_hg/msg/dds_/.idlpy_manifest",
+      "bytes": 265
+    },
+    {
+      "path": "/home/scg-hp2/ros_ai_workspace/pyhai_go2_workspace/vendor/unitree_sdk2_python/unitree_sdk2py/idl/unitree_hg/.idlpy_manifest",
+      "bytes": 187
+    },
+    {
+      "path": "/home/scg-hp2/ros_ai_workspace/pyhai_go2_workspace/vendor/unitree_sdk2_python/unitree_sdk2py/idl/unitree_hg/msg/.idlpy_manifest",
+      "bytes": 198
+    }
+  ],
+  "examined_file_counts": {
+    "/home/scg-hp2/pyhai_go2_workspace": 1131,
+    "/home/scg-hp2/ros_ai_workspace": 617,
+    "/home/scg-hp2/Downloads": 3,
+    "/home/scg-hp2/Documents": 0,
+    "/home/scg-hp2/Desktop": 1
+  },
+  "errors": [],
+  "onedrive_scope_found": false
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900/evidence/ros_diagnostic.py", line 15, in <module>
+    rclpy.init(args=[])
+  File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rclpy/__init__.py", line 89, in init
+    return context.init(args, domain_id=domain_id)
+  File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rclpy/context.py", line 79, in init
+    _rclpy.rclpy_logging_configure(self.__context)
+rclpy._rclpy_pybind11.RCLError: failed to initialize logging: Failed to create log directory: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900/evidence/ros_diagnostic_logs, at /opt/conda/build_artifacts/ros-humble-rcl-logging-spdlog-0_1675686224608/work/ros-humble-rcl-logging-spdlog/src/work/src/rcl_logging_spdlog.cpp:90

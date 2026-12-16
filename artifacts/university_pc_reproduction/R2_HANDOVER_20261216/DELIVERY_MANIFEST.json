@@ -1,0 +1,91 @@
+{
+  "created_jst": "2026-12-16",
+  "purpose": "Requested R2 handover assets; no new simulation/robot acceptance",
+  "archive": {
+    "status": "PASS",
+    "archive_source": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/N01_RECREATE_NATIVE_INPUTS_R2.tar.gz",
+    "archive_bytes": 363467306,
+    "archive_sha256": "f6e2d0a04d1030fb1eb4fcb021dbe72b81afe98f64dade0510c3ee599314b261",
+    "manifest_entries_verified": 1680,
+    "regular_files_including_manifest": 1681,
+    "directories": 403,
+    "payload_bytes": 418837926,
+    "duplicate_paths": 0,
+    "unsafe_paths_or_links": 0,
+    "all_payload_hashes_match": true,
+    "gguf_entries": [],
+    "r2_updates": [
+      "r2_updates/scripts/capture_local_fingerprints.py",
+      "r2_updates/scripts/llm_host.py",
+      "r2_updates/scripts/native_entry.py",
+      "r2_updates/workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/client.py",
+      "r2_updates/workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh"
+    ]
+  },
+  "delivered_archive": {
+    "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/R2_HANDOVER_20261216/NO1_RECREATE_NATIVE_INPUTS_R2.tar.gz",
+    "name": "NO1_RECREATE_NATIVE_INPUTS_R2.tar.gz",
+    "name_note": "Requested NO1 uses letter O; sealed source N01 uses digit 0.",
+    "identical_to_sealed_source": true,
+    "bytes": 363467306,
+    "sha256": "f6e2d0a04d1030fb1eb4fcb021dbe72b81afe98f64dade0510c3ee599314b261"
+  },
+  "documentation": [
+    {
+      "name": "REBUILD_AND_OPERATE_R2.md",
+      "source": "/home/scg-hp2/pyhai_go2_workspace/docs/university_pc_reproduction/r2_handover/REBUILD_AND_OPERATE_R2.md",
+      "bytes": 18498,
+      "sha256": "ca181f21d04c8823c51e5c24bf181c741e9ebbe6905ad328e77026f05f815b77",
+      "identical_to_docs": true
+    },
+    {
+      "name": "ADDITIONAL_AUDIT_REQUIREMENTS.md",
+      "source": "/home/scg-hp2/pyhai_go2_workspace/docs/university_pc_reproduction/r2_handover/ADDITIONAL_AUDIT_REQUIREMENTS.md",
+      "bytes": 11252,
+      "sha256": "a84127c302e791da7559bcfa1f62a197bb1a6ae058f856ece70c435420c67220",
+      "identical_to_docs": true
+    },
+    {
+      "name": "REQUIREMENT_COVERAGE.md",
+      "source": "/home/scg-hp2/pyhai_go2_workspace/docs/university_pc_reproduction/r2_handover/REQUIREMENT_COVERAGE.md",
+      "bytes": 39920,
+      "sha256": "1d5d777f788a9b238a72dd6534c37dd8fdc2694c09fcc2ebfdbcbbd360947d0d",
+      "identical_to_docs": true
+    },
+    {
+      "name": "REQUIREMENT_COVERAGE.json",
+      "source": "/home/scg-hp2/pyhai_go2_workspace/docs/university_pc_reproduction/r2_handover/REQUIREMENT_COVERAGE.json",
+      "bytes": 50681,
+      "sha256": "94100a80c508014dbd28a37a6cc912127326fd48364ac6b544a00a944111b785",
+      "identical_to_docs": true
+    }
+  ],
+  "requirement_source": {
+    "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/reports/REQUIREMENT_COVERAGE.json",
+    "sha256": "f2468f49bbb116bd35fe631b0fb7a4f0710d0e88e0f8ace3807dea66467a6e79",
+    "rows": 40,
+    "distinct_ids": 40,
+    "original_texts_compared_to_instruction_documents": true,
+    "additional_audit_items": 13
+  },
+  "original_seal": {
+    "path": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/SEAL_RESULT.json",
+    "sha256": "7b9990d7214b4ad46f738fe1f8dee14e51b5cb791fa7b53a39115e7876087676"
+  },
+  "limits": [
+    "L18 physical trial FAIL; later trials stopped",
+    "L20 scene D finish=length",
+    "Historical P02 pre-run snapshots and monitor-window CPU time series missing",
+    "R2 complete cognitive/perception/P02 reacceptance not run",
+    "P04 Roy approval absent",
+    "N01 actual hardware unverified"
+  ],
+  "actions_in_this_delivery": {
+    "sealed_sources_modified": false,
+    "new_builds": 0,
+    "new_LLM_runs": 0,
+    "new_Simulator_runs": 0,
+    "real_robot_connections": 0,
+    "git_push": false
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "document_checks": [
+    {
+      "file": "UNIVERSITY_PC_REPRODUCTION_REPORT.md",
+      "lines": 202,
+      "local_links": [
+        {
+          "target": "docs/Project 04：Unitree Go2_大学PC環境再現_Codex施工指示.md",
+          "exists": true
+        },
+        {
+          "target": "docs/university_pc_reproduction/MISSING_ITEMS_AND_OPEN_QUESTIONS.md",
+          "exists": true
+        },
+        {
+          "target": "docs/university_pc_reproduction/README.md",
+          "exists": true
+        },
+        {
+          "target": "artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/offline_contract_19.stdout.txt",
+          "exists": true
+        },
+        {
+          "target": "artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/contract_check_compatibility.stdout.txt",
+          "exists": true
+        },
+        {
+          "target": "artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/sim_cxx_build.stderr.txt",
+          "exists": true
+        },
+        {
+          "target": "artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/evidence/ros_overlay_compatibility_host.stderr.txt",
+          "exists": true
+        },
+        {
+          "target": "docs/university_pc_reproduction/MISSING_ITEMS_AND_OPEN_QUESTIONS.md",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "file": "docs/university_pc_reproduction/MISSING_ITEMS_AND_OPEN_QUESTIONS.md",
+      "lines": 108,
+      "local_links": [
+        {
+          "target": "../../UNIVERSITY_PC_REPRODUCTION_REPORT.md",
+          "exists": true
+        },
+        {
+          "target": "README.md",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "file": "docs/university_pc_reproduction/README.md",
+      "lines": 71,
+      "local_links": [
+        {
+          "target": "../../UNIVERSITY_PC_REPRODUCTION_REPORT.md",
+          "exists": true
+        },
+        {
+          "target": "MISSING_ITEMS_AND_OPEN_QUESTIONS.md",
+          "exists": true
+        },
+        {
+          "target": "../Project 04：Unitree Go2_大学PC環境再現_Codex施工指示.md",
+          "exists": true
+        }
+      ]
+    }
+  ],
+  "U01_U07_and_ENV01_ENV09_present": true,
+  "missing_items_and_open_questions_index_complete": true,
+  "stale_section_references_removed": true,
+  "git_diff_check_exit_code": 0,
+  "runtime_tests_repeated": false
+}

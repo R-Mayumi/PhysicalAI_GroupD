@@ -1,0 +1,9 @@
+--- a/l06/stage/tools/sim_session.sh
++++ b/l06/stage/tools/sim_session.sh
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env bash
+ set -Eeuo pipefail
++source "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/scripts/native_env.sh"
+ root=$1 out=$2 mode=$3 outer=$4
+ export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+ ip link set lo up

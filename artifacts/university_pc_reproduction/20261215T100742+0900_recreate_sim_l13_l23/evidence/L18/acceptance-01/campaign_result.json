@@ -1,0 +1,182 @@
+{
+  "plan": {
+    "created_jst": "2026-12-15T10:33:41.752981+09:00",
+    "campaign": "acceptance-01",
+    "motion_trials": [
+      "trial-1",
+      "trial-2",
+      "trial-3"
+    ],
+    "rejection_trials": [
+      "safety-1"
+    ],
+    "rules": "three independent initializations; >=2/3 closed-loop completions; no replacement trials; any physical anomaly stops later motion",
+    "distance_basis": "start-relative world-X delta",
+    "physical_criteria": {
+      "dx_m": [
+        0.5,
+        0.53
+      ],
+      "max_y_m": 0.1,
+      "forward_s": 8,
+      "stop_speed_m_s": 0.01,
+      "freshness_s": 0.6
+    },
+    "real_robot_connected": false,
+    "p04_authorized": false,
+    "known_g04": "FAIL retained; natural-language constraint and completed-goal reentry not enforced"
+  },
+  "results": [
+    {
+      "trial": "trial-1",
+      "mode": "motion",
+      "code": 0,
+      "task_complete": false,
+      "physical_anomaly": true,
+      "measurement": {
+        "session": "trial-1",
+        "event": "measured_action_result",
+        "utc_ns": 1797298476263183306,
+        "mono_ns": 23823821470434,
+        "result": {
+          "schema_version": "1.0",
+          "timestamp_ns": 1797298476262712655,
+          "clock": "system",
+          "frame_id": "odom",
+          "request_id": "trial-1:A_initial",
+          "profile": "simulation",
+          "status": "FAILED",
+          "reason": "FINAL X BELOW TARGET",
+          "elapsed_s": 11.151748879998195,
+          "measured_pose": {
+            "x_m": 0.455950795686,
+            "y_m": 0.0422690122082,
+            "yaw_rad": -0.011079941088
+          },
+          "distance_m": 0.499826,
+          "stop_confirmed": true
+        },
+        "snapshot": {
+          "revision": 887,
+          "scene_revision": 0,
+          "monotonic_ns": 23823770540185,
+          "timestamp_ns": 1797298476212362371,
+          "sim_time_s": 44.764,
+          "available": 1,
+          "robot": [
+            0.455950795686,
+            0.0422690122082,
+            0.349117399655
+          ],
+          "rpy": [
+            0.000501553444986,
+            -0.0238759049449,
+            -0.011079941088
+          ],
+          "velocity": [
+            -0.000267585815683,
+            -0.000623424017607,
+            -0.00123836091817
+          ],
+          "radius_m": 0.408308239174,
+          "center_range_m": -1,
+          "box": [
+            1,
+            2,
+            0.28
+          ],
+          "half_size": [
+            0.14,
+            0.22,
+            0.28
+          ],
+          "session_id": "trial-1",
+          "geometry": {
+            "source": "same-session MuJoCo collision geometry; conservative planar AABB",
+            "intersects": false,
+            "minimum_xy_m": [
+              -0.08404920431400004,
+              -0.5977309877918
+            ],
+            "maximum_xy_m": [
+              1.5259507956860001,
+              0.6822690122082
+            ],
+            "robot_radius_plus_margin_m": 0.54,
+            "max_world_x_displacement_m": 0.53,
+            "max_lateral_deviation_m": 0.1,
+            "box_center_m": [
+              1,
+              2,
+              0.28
+            ],
+            "box_half_size_m": [
+              0.14,
+              0.22,
+              0.28
+            ],
+            "known": true,
+            "sensor": {
+              "source": "MuJoCo rangefinder",
+              "front_hit_m": null
+            },
+            "scope": "flat plane, one axis-aligned box; envelope from current collision reach + 0.06 m; no unmodelled objects in this scene"
+          }
+        },
+        "metrics": {
+          "result": "FAIL",
+          "exit_code": 1,
+          "forward_stop_reason": "TARGET_REACHED",
+          "final_failure_reason": "FINAL X BELOW TARGET",
+          "failed_gates": [
+            "ENV-06"
+          ],
+          "gate_results": {
+            "ENV-06": false,
+            "ENV-07": true
+          },
+          "distance_x_m": 0.499826,
+          "trace_x_max_m": 0.5203176513314247,
+          "max_y_m": 0.053512483325903304,
+          "forward_seconds": 4.520010865999211,
+          "stop_max_horizontal_speed_m_s": 0.0012228857006105185,
+          "last_observed_fsm": "fixed stand",
+          "physical_stand_observed": true,
+          "last_second_state_gap_s": 0.001377668999339221,
+          "final_trace_pose": {
+            "x": 0.42939329147338867,
+            "y": 0.04257133603096008,
+            "z": 0.390818327665329,
+            "roll_deg": 0.026798837938428917,
+            "pitch_deg": -1.3665647114958461,
+            "yaw_deg": -0.6313575880411314
+          },
+          "evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L18/acceptance-01/trial-1"
+        },
+        "watcher_interruption": null,
+        "process_exit": 1
+      }
+    },
+    {
+      "trial": "trial-2",
+      "status": "BLOCKED",
+      "reason": "prior physical anomaly; no further motion"
+    },
+    {
+      "trial": "trial-3",
+      "status": "BLOCKED",
+      "reason": "prior physical anomaly; no further motion"
+    },
+    {
+      "trial": "safety-1",
+      "mode": "safety",
+      "code": 0,
+      "task_complete": false,
+      "physical_anomaly": true,
+      "measurement": null
+    }
+  ],
+  "physical_anomaly": true,
+  "completed_motion_trials": 0,
+  "p04_run": false
+}

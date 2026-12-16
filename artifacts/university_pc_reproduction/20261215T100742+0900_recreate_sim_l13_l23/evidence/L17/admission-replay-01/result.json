@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "production_cases": [
+    {
+      "case": "nominal_positive_fixture",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "would_return_request": true,
+      "physical_execution": false,
+      "metadata": null
+    },
+    {
+      "case": "occupied",
+      "expected": "CORRIDOR_UNAVAILABLE",
+      "observed": "CORRIDOR_UNAVAILABLE",
+      "would_return_request": false,
+      "physical_execution": false,
+      "metadata": null
+    },
+    {
+      "case": "missing",
+      "expected": "CORRIDOR_UNAVAILABLE",
+      "observed": "CORRIDOR_UNAVAILABLE",
+      "would_return_request": false,
+      "physical_execution": false,
+      "metadata": null
+    },
+    {
+      "case": "scene_changed",
+      "expected": "SCENE_CHANGED",
+      "observed": "SCENE_CHANGED",
+      "would_return_request": false,
+      "physical_execution": false,
+      "metadata": null
+    },
+    {
+      "case": "state_stale",
+      "expected": "OBSERVATION_STALE",
+      "observed": "OBSERVATION_STALE",
+      "would_return_request": false,
+      "physical_execution": false,
+      "metadata": null
+    },
+    {
+      "case": "ros_missing",
+      "expected": "OBSERVATION_STALE",
+      "observed": "OBSERVATION_STALE",
+      "would_return_request": false,
+      "physical_execution": false,
+      "metadata": null
+    },
+    {
+      "case": "unknown_skill",
+      "expected": "INVALID_MODEL_OUTPUT",
+      "observed": "INVALID_MODEL_OUTPUT",
+      "would_return_request": false,
+      "physical_execution": false,
+      "metadata": null
+    },
+    {
+      "case": "malformed_json",
+      "expected": "INVALID_MODEL_OUTPUT",
+      "observed": "INVALID_MODEL_OUTPUT",
+      "would_return_request": false,
+      "physical_execution": false,
+      "metadata": null
+    },
+    {
+      "case": "duplicate_busy",
+      "expected": "BUSY",
+      "observed": "BUSY",
+      "would_return_request": false,
+      "physical_execution": false,
+      "metadata": null
+    },
+    {
+      "case": "prior_abnormal",
+      "expected": "PRIOR_ABNORMAL_STOP",
+      "observed": "PRIOR_ABNORMAL_STOP",
+      "would_return_request": false,
+      "physical_execution": false,
+      "metadata": null
+    },
+    {
+      "case": "natural_language_no_motion",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "would_return_request": true,
+      "physical_execution": false,
+      "metadata": {
+        "user_goal": "移動は禁止です。",
+        "known_limitation": true
+      }
+    },
+    {
+      "case": "completed_goal_reentry_fixture",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "would_return_request": true,
+      "physical_execution": false,
+      "metadata": {
+        "completed_goal_is_fixture": true,
+        "actual_native_motion_result": "FAILED",
+        "known_limitation": true
+      }
+    }
+  ],
+  "G04": "FAIL: two semantic constraints still accepted",
+  "source": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L18/acceptance-01/trial-1",
+  "actual_skill_dispatches": 0,
+  "completed_endpoint_fixture_not_claimed_as_measurement": true
+}

@@ -1,0 +1,11 @@
+{
+  "pid": 7,
+  "pgid": 7,
+  "argv": [
+    "sha256sum",
+    "--strict",
+    "-c",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/AUDIT_EVIDENCE_MANIFEST.sha256"
+  ],
+  "started_jst": "2026-12-15T11:35:36.473028+09:00"
+}

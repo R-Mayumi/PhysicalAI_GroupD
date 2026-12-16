@@ -1,0 +1,81 @@
+[0.004s] Invoking command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/xacro': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/dependency_sources/xacro -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release -DPython3_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python -DPYTHON_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python -DCMAKE_SHARED_LINKER_FLAGS=-L/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/lib/x86_64-linux-gnu -DCMAKE_CXX_FLAGS=-I/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/include -include stdexcept -DCMAKE_EXE_LINKER_FLAGS=-L/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/lib/x86_64-linux-gnu -Dament_cmake_gen_version_h_DIR=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/ament_cmake_gen_version_h/cmake -DCMAKE_INSTALL_PREFIX=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls
+[0.012s] -- Found ament_cmake: 1.3.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/ament_cmake/cmake)
+[0.174s] -- Configuring done (0.2s)
+[0.175s] -- Generating done (0.0s)
+[0.176s] -- Build files have been written to: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/xacro
+[0.178s] Invoked command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/xacro' returned '0': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/dependency_sources/xacro -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release -DPython3_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python -DPYTHON_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python -DCMAKE_SHARED_LINKER_FLAGS=-L/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/lib/x86_64-linux-gnu -DCMAKE_CXX_FLAGS=-I/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/include -include stdexcept -DCMAKE_EXE_LINKER_FLAGS=-L/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/lib/x86_64-linux-gnu -Dament_cmake_gen_version_h_DIR=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/ament_cmake_gen_version_h/cmake -DCMAKE_INSTALL_PREFIX=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls
+[0.179s] Invoking command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/xacro': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --build /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/xacro
+[0.197s] Built target ament_cmake_python_copy_xacro_setup
+[0.200s] Built target ament_cmake_python_copy_xacro
+[0.282s] running install_scripts
+[0.286s] running egg_info
+[0.291s] writing xacro.egg-info/PKG-INFO
+[0.291s] writing dependency_links to xacro.egg-info/dependency_links.txt
+[0.291s] writing entry points to xacro.egg-info/entry_points.txt
+[0.291s] writing top-level names to xacro.egg-info/top_level.txt
+[0.293s] /home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+[0.293s] !!
+[0.293s] 
+[0.293s]         ********************************************************************************
+[0.293s]         Please avoid running ``setup.py`` directly.
+[0.293s]         Instead, use pypa/build, pypa/installer or other
+[0.293s]         standards-based tools.
+[0.293s] 
+[0.293s]         See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
+[0.293s]         ********************************************************************************
+[0.293s] 
+[0.293s] !!
+[0.293s]   self.initialize_options()
+[0.294s] running egg_info
+[0.304s] writing xacro.egg-info/PKG-INFO
+[0.304s] writing dependency_links to xacro.egg-info/dependency_links.txt
+[0.304s] writing entry points to xacro.egg-info/entry_points.txt
+[0.304s] writing top-level names to xacro.egg-info/top_level.txt
+[0.305s] reading manifest file 'xacro.egg-info/SOURCES.txt'
+[0.305s] writing manifest file 'xacro.egg-info/SOURCES.txt'
+[0.314s] reading manifest file 'xacro.egg-info/SOURCES.txt'
+[0.314s] writing manifest file 'xacro.egg-info/SOURCES.txt'
+[0.322s] Built target ament_cmake_python_build_xacro_egg
+[0.343s] Installing xacro script to scripts
+[0.362s] Built target ament_cmake_python_build_xacro_scripts
+[0.367s] Invoked command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/xacro' returned '0': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --build /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/xacro
+[0.368s] Invoking command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/xacro': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --install /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/xacro
+[0.371s] -- Install configuration: "Release"
+[0.371s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/environment/completion.bash
+[0.371s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/environment/pythonpath.sh
+[0.371s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/environment/pythonpath.dsv
+[0.371s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro-2.0.13-py3.10.egg-info
+[0.371s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro-2.0.13-py3.10.egg-info/PKG-INFO
+[0.371s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro-2.0.13-py3.10.egg-info/top_level.txt
+[0.371s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro-2.0.13-py3.10.egg-info/entry_points.txt
+[0.371s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro-2.0.13-py3.10.egg-info/dependency_links.txt
+[0.371s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro-2.0.13-py3.10.egg-info/SOURCES.txt
+[0.371s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/xacro/
+[0.371s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/xacro//xacro
+[0.372s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro
+[0.372s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro/cli.py
+[0.372s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro/substitution_args.py
+[0.372s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro/__init__.py
+[0.372s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro/xmlutils.py
+[0.372s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/python3.10/site-packages/xacro/color.py
+[0.393s] Listing 'lib/python3.10/site-packages/xacro'...
+[0.393s] Can't list 'lib/python3.10/site-packages/xacro'
+[0.396s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/bin/
+[0.396s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/bin//xacro
+[0.396s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/ament_index/resource_index/package_run_dependencies/xacro
+[0.396s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/ament_index/resource_index/parent_prefix_path/xacro
+[0.396s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/environment/ament_prefix_path.sh
+[0.396s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/environment/ament_prefix_path.dsv
+[0.396s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/environment/path.sh
+[0.396s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/environment/path.dsv
+[0.396s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/local_setup.bash
+[0.397s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/local_setup.sh
+[0.397s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/local_setup.zsh
+[0.397s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/local_setup.dsv
+[0.397s] -- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/package.dsv
+[0.397s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/ament_index/resource_index/packages/xacro
+[0.397s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/cmake/xacro-extras.cmake
+[0.397s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/cmake/xacroConfig.cmake
+[0.397s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/cmake/xacroConfig-version.cmake
+[0.397s] -- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/xacro/package.xml
+[0.398s] Invoked command in '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/xacro' returned '0': /home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake --install /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/xacro

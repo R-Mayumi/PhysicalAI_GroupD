@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "fifth_dependency_expected_sha256": "a4b8e1f34460c18f11a958ef5a15427c16479c1ca6215a00fe857c848e28e9cf",
+  "received_fourth_planner_sha256": "a4b8e1f34460c18f11a958ef5a15427c16479c1ca6215a00fe857c848e28e9cf",
+  "native_planner_sha256": "a4b8e1f34460c18f11a958ef5a15427c16479c1ca6215a00fe857c848e28e9cf",
+  "source_of_expected": "originals/DTEAM_GO2_PERCEPTION/EXTERNAL_ASSETS.tsv",
+  "document_commits": {
+    "old_fifth_reference": "01079e0\u2026",
+    "adopted_fourth_public_document": "e3ee5add13919c59b279c34d204c16305e9197d6"
+  },
+  "interpretation": "Document revisions differ. Adopted executable planner and original Windows worker bytes match the explicit fifth-part dependency hashes; Linux worker API body is separately tested."
+}

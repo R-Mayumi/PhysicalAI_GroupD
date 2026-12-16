@@ -1,0 +1,7 @@
+--- a/src/joystick/jstest.cc
++++ b/src/joystick/jstest.cc
+@@ -1,3 +1,4 @@
++#include <cstdint>
+ #include <unistd.h>
+ #include <iostream>
+ #include <map>

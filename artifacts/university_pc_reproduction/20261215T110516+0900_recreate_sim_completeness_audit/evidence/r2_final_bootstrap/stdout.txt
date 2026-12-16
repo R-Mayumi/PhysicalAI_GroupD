@@ -1,0 +1,1 @@
+{"status": "LAYOUT_PREPARED", "destination": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/bootstrap_r2_final", "measured_loop_passes": 0, "next": "Build L15/L16 in this fresh root, then perform independent local non-motion acceptance. P04 remains blocked."}

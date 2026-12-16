@@ -1,0 +1,1 @@
+{"session": "p01-normal", "netns": "net:[4026533392]", "simulator_ready": true, "controller_ready": true, "observation_valid": true, "scene_verified": true, "corridor_clear": true, "standing": true, "stationary": true, "prior_abnormal": false, "stop_pending": false, "monotonic_ns": 26154336120585, "timestamp_ns": 1797300805026764750, "origin": "non_motion_fixture"}

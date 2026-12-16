@@ -1,0 +1,10 @@
+356e8b718d43df31d0e443e6f9e5f9cd1c00aeba	refs/heads/ObjectAvoidanceByLiDAR
+d53f82f8df56e9819aa7d3f2b8b2aba89e84bba6	refs/heads/feature/go2-owner-call
+674ec0be78d6b4b0feec3ec8ad18887d94cf740d	refs/heads/feature/yoshida-language-actions-v0.3.0
+debfc0f3a0322083d0736b4e2e5818d3c3e9b1a0	refs/heads/hand_tracker_machida
+0b8f1f090250112c9426d79797708abbc0fd8cea	refs/heads/master
+078d6504e7dab4bc97a96b3d6f9044c7ac87be1c	refs/heads/perceptin_machida
+08fc7d725a66be8d106b6e7fa6c017e6e2f46817	refs/heads/第三部
+81dfe3d4e80b1deeb227e0818f675a526822f86a	refs/heads/第五部
+a2414dad055b08dec8c53b0b339f858548ca2c01	refs/heads/第六部
+e3ee5add13919c59b279c34d204c16305e9197d6	refs/heads/第四部

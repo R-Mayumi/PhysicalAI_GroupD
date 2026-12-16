@@ -1,0 +1,11 @@
+1797297939742294039 acceptance_closed work_exit=0
+1797297939947471467 adapter pid=415 exit=0 allowed=0 forced=0
+1797297939958260937 monitor pid=341 exit=0 allowed=0 forced=0
+1797297939962966723 recorder pid=245 signal=TERM
+1797297940104765080 recorder pid=245 exit=0 allowed=0 forced=0
+1797297940110828006 controller_launch pid=67 signal=INT
+1797297940313514583 controller_launch pid=67 exit=0 allowed=0 forced=0
+1797297940320772294 simulator pid=35 signal=TERM
+1797297940359470660 simulator pid=35 exit=143 allowed=143 forced=0
+1797297940363531309 capture pid=29 signal=TERM
+1797297940503860086 capture pid=29 exit=0 allowed=0 forced=0

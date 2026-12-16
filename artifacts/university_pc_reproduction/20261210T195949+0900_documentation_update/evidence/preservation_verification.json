@@ -1,0 +1,8 @@
+{
+  "branch": "investigate/sim-to-real",
+  "HEAD": "0b8f1f090250112c9426d79797708abbc0fd8cea",
+  "branch_and_HEAD_unchanged": true,
+  "runtime_or_environment_changes_in_this_update": false,
+  "dotenv_contents_read": false,
+  "git_diff_check_exit_code": 0
+}

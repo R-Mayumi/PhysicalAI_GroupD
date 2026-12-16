@@ -1,0 +1,242 @@
+[
+  {
+    "path": "prefix/vulkan/usr/include/SPIRV",
+    "target": "spirv/unified1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "prefix/vulkan/usr/share/doc/glslc/changelog.Debian.gz",
+    "target": "../libshaderc1/changelog.Debian.gz",
+    "exists": true,
+    "required": false
+  },
+  {
+    "path": "prefix/vulkan/usr/share/doc/libvulkan-dev/changelog.Debian.gz",
+    "target": "../libvulkan1/changelog.Debian.gz",
+    "exists": false,
+    "required": false
+  },
+  {
+    "path": "prefix/vulkan/usr/lib/x86_64-linux-gnu/libvulkan.so",
+    "target": "libvulkan.so.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "prefix/vulkan/usr/lib/x86_64-linux-gnu/libvulkan.so.1",
+    "target": "/lib/x86_64-linux-gnu/libvulkan.so.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/contracts",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/contracts",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/upstream",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/r9_sdk2",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/r9_sdk2",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/envs",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/envs",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-cpu.so.1",
+    "target": "libggml-cpu.so.1.1.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama.so.1",
+    "target": "libllama.so.1.1.0",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml.so",
+    "target": "libggml.so.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-vulkan.so.1",
+    "target": "libggml-vulkan.so.1.1.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-common.so.1",
+    "target": "libllama-common.so.1.1.0",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama.so",
+    "target": "libllama.so.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libmtmd.so.1",
+    "target": "libmtmd.so.1.1.0",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-vulkan.so",
+    "target": "libggml-vulkan.so.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libllama-common.so",
+    "target": "libllama-common.so.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-base.so.1",
+    "target": "libggml-base.so.1.1.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libmtmd.so",
+    "target": "libmtmd.so.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-cpu.so",
+    "target": "libggml-cpu.so.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml-base.so",
+    "target": "libggml-base.so.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/bin/libggml.so.1",
+    "target": "libggml.so.1.1.1",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/r9_mujoco_cpp/r9_c10_hardware_only.launch.py",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/r9_c10_hardware_only.launch.py",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/r9_mujoco_cpp/observe",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/DTEAM_GO2_COGNITIVE/l06/stage/r9_mujoco_cpp/observe",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/r9_mujoco_cpp/unitree_robots",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/DTEAM_GO2_COGNITIVE/l06/stage/r9_mujoco_cpp/unitree_robots",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/env/cyclonedds-loopback.xml",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/env/cyclonedds-loopback.xml",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/env/sdk.sh",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/env/sdk.sh",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/env/fastdds-loopback.xml",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/env/fastdds-loopback.xml",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/tools/sim_measure_rtf.py",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/tools/sim_measure_rtf.py",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/tools/sim_capture.py",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/DTEAM_GO2_COGNITIVE/l06/stage/tools/sim_capture.py",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/tools/l02_trace.py",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/DTEAM_GO2_COGNITIVE/l06/stage/tools/l02_trace.py",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/tools/sim_acceptance.py",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/tools/sim_acceptance.py",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/tools/sim_session.sh",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/tools/sim_session.sh",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/tools/r1_observe.py",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/tools/r1_observe.py",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/tools/r1_drive.py",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/tools/r1_drive.py",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/tools/sim_interface_probe.py",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/DTEAM_GO2_COGNITIVE/l06/stage/tools/sim_interface_probe.py",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/COGNITIVE_STANDARD/tools/sim_result.py",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/tools/sim_result.py",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_COGNITIVE/l06/stage/r9_mujoco_cpp/observe/mujoco",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/mujoco-3.3.6",
+    "exists": true,
+    "required": true
+  },
+  {
+    "path": "downloads/Qwen3.5-4B-Q4_K_M.gguf",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/downloads/Qwen3.5-4B-Q4_K_M.gguf",
+    "exists": true,
+    "required": true
+  }
+]

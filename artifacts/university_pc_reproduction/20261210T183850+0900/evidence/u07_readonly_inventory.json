@@ -1,0 +1,278 @@
+[
+  {
+    "reference": "machida",
+    "path": "make_code/perception/mode1.py",
+    "sha256": "14dc1995293869e722e7b777bade95f740185efdf793a08139d5f51c71e17e9c",
+    "imports": [
+      "make_code.perception.src.perception_runtime",
+      "pathlib",
+      "sys"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "machida",
+    "path": "make_code/perception/mode2.py",
+    "sha256": "fe51ecf6d7c32e8d4fc94a6704c4f34c78fae7fbec4ed5dfb77cfcb67f687342",
+    "imports": [
+      "make_code.perception.src.perception_runtime",
+      "pathlib",
+      "sys"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "machida",
+    "path": "make_code/perception/mode3.py",
+    "sha256": "697e39b305be62b788d4e547957a37542adabf7218cd21d49cfa76aea567231f",
+    "imports": [
+      "make_code.perception.src.perception_runtime",
+      "pathlib",
+      "sys"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "machida",
+    "path": "make_code/perception/src/perception_runtime.py",
+    "sha256": "470a4c66aa05f213fac978e587473bd1f1e35a0d0bde7484ec044f101103e072",
+    "imports": [
+      "argparse",
+      "asyncio",
+      "collections",
+      "contextlib",
+      "dataclasses",
+      "datetime",
+      "decimal",
+      "ipaddress",
+      "json",
+      "make_code.camera.go2_camera",
+      "os",
+      "pathlib",
+      "perception_settings",
+      "sys",
+      "time",
+      "uuid",
+      "vlm",
+      "world_state",
+      "yaml"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "machida",
+    "path": "make_code/perception/src/perception_settings.py",
+    "sha256": "113d6f19c7f1746f2d55fe664d778657ab3505a75ac634454ae98ff1df1c7a44",
+    "imports": [
+      "dataclasses",
+      "pathlib",
+      "pydantic",
+      "typing",
+      "world_state",
+      "yaml"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "machida",
+    "path": "make_code/perception/src/world_state.py",
+    "sha256": "babb2ba1dea887672620ab53c2f1e2b66b3f1b802075370153e90e120ddec4dc",
+    "imports": [
+      "contextlib",
+      "fcntl",
+      "json",
+      "msvcrt",
+      "os",
+      "pathlib",
+      "pydantic",
+      "sqlite3",
+      "tempfile",
+      "typing"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "machida",
+    "path": "make_code/perception/src/go2_speaker.py",
+    "sha256": "669bc8f84c05bb4d822267c205e3498befb69b683a6e426789a4267cf88954d7",
+    "imports": [
+      "argparse",
+      "asyncio",
+      "dotenv",
+      "ipaddress",
+      "os",
+      "pathlib",
+      "re",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time",
+      "unitree_webrtc_connect",
+      "wave"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "yoshida",
+    "path": "go2_voice_Yoshida.py",
+    "sha256": "39df8b8fea54102e048aefe5ccd368cb1037a0a49bed2d385f5448b59a54b0e0",
+    "imports": [
+      "argparse",
+      "contextlib",
+      "copy",
+      "datetime",
+      "faster_whisper",
+      "faster_whisper.audio",
+      "go2_environment_Yoshida",
+      "hashlib",
+      "ipaddress",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "re",
+      "scipy.signal",
+      "shlex",
+      "sounddevice",
+      "subprocess",
+      "sys",
+      "threading",
+      "time",
+      "unicodedata",
+      "unitree_sdk2py.core.channel",
+      "unitree_sdk2py.go2.sport.sport_client",
+      "unitree_sdk2py.idl.unitree_go.msg.dds_",
+      "urllib.error",
+      "urllib.request",
+      "uuid",
+      "wave"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "yoshida",
+    "path": "go2_environment_Yoshida.py",
+    "sha256": "44b826f75e2cbf1bb36201a26bbbdeb41ea9db33b3d92eb7c513d2fca40f1fc9",
+    "imports": [
+      "collections",
+      "dataclasses",
+      "datetime",
+      "json",
+      "math",
+      "struct",
+      "threading",
+      "time",
+      "unitree_sdk2py.core.channel",
+      "unitree_sdk2py.idl.sensor_msgs.msg.dds_",
+      "unitree_sdk2py.idl.unitree_go.msg.dds_",
+      "zoneinfo"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "uwb",
+    "path": "go2_owner_call.py",
+    "sha256": "6bc3f2cb231795507eefbdd0190908e6f35e96c141869bfde0e20d7a68ce6fa9",
+    "imports": [
+      "argparse",
+      "math",
+      "os",
+      "pathlib",
+      "sys",
+      "threading",
+      "time",
+      "unitree_sdk2py.core.channel",
+      "unitree_sdk2py.idl.unitree_go.msg.dds_"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "lidar",
+    "path": "go2_teleop.py",
+    "sha256": "0f6fe81cd92556a07b6833f373bf289bc83380004baa5ad7305ba8036b16a0c0",
+    "imports": [
+      "argparse",
+      "fcntl",
+      "go2_lidar",
+      "go2_voice",
+      "os",
+      "pathlib",
+      "signal",
+      "sys",
+      "threading",
+      "time",
+      "unitree_sdk2py.core.channel",
+      "unitree_sdk2py.idl.sensor_msgs.msg.dds_"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "lidar",
+    "path": "go2_lidar.py",
+    "sha256": "4ff64b544f0771c4f1a6d700c40e4c5df5f30e77df7ab1b7c7971e655abc795e",
+    "imports": [
+      "collections",
+      "dataclasses",
+      "go2_voice",
+      "json",
+      "math",
+      "struct"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "lidar",
+    "path": "go2_lidar_check.py",
+    "sha256": "4f0eca05ef792414ebf13bf30c317b86a79d47a51c01529a2de88d1028098d28",
+    "imports": [
+      "argparse",
+      "collections",
+      "datetime",
+      "go2_lidar",
+      "go2_teleop",
+      "go2_voice",
+      "json",
+      "math",
+      "pathlib",
+      "sys",
+      "threading",
+      "time",
+      "unitree_sdk2py.core.channel",
+      "unitree_sdk2py.idl.sensor_msgs.msg.dds_",
+      "unitree_sdk2py.idl.unitree_go.msg.dds_",
+      "zoneinfo"
+    ],
+    "executed": false
+  },
+  {
+    "reference": "lidar",
+    "path": "go2_voice.py",
+    "sha256": "eb92403ed47f282670cf0f78650d7b94995d21b692489c3c6b3433a83b253b1e",
+    "imports": [
+      "argparse",
+      "faster_whisper",
+      "ipaddress",
+      "json",
+      "math",
+      "numpy",
+      "ollama",
+      "os",
+      "pathlib",
+      "re",
+      "scipy.signal",
+      "shlex",
+      "socket",
+      "sounddevice",
+      "subprocess",
+      "sys",
+      "threading",
+      "time",
+      "unicodedata",
+      "unitree_sdk2py.core.channel",
+      "unitree_sdk2py.go2.sport.sport_client",
+      "unitree_sdk2py.idl.unitree_go.msg.dds_"
+    ],
+    "executed": false
+  }
+]

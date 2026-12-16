@@ -1,0 +1,3 @@
+{"label": "l04_types_cyclone", "exit_code": 0}
+{"label": "l04_required_type_cyclone", "exit_code": 0}
+{"label": "l04_publish_cyclone", "exit_code": 1}

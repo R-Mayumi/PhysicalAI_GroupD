@@ -1,0 +1,12 @@
+--- a/DTEAM_GO2_PERCEPTION/src/transport.py
++++ b/DTEAM_GO2_PERCEPTION/src/transport.py
+@@ -8,7 +8,8 @@
+ 
+ from jsonschema import Draft202012Validator
+ # Humble message-generated code uses the system NumPy. Keep the contract venv first.
+-sys.path.append("/usr/lib/python3/dist-packages")
++import os
++sys.path.append(os.environ["DTEAM_ROS_PYTHON_SITE"])
+ import rclpy
+ from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
+ from std_msgs.msg import String

@@ -1,0 +1,586 @@
+[  1%] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/hash.cpp.o
+[  1%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[  1%] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/xxhash/xxhash.c.o
+[  1%] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/sha1/sha1.c.o
+[  1%] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/sha256/sha256.c.o
+[  1%] Linking CXX static library libvendor-hash.a
+[  1%] Built target vendor-hash
+[  1%] Creating directories for 'vulkan-shaders-gen'
+[  1%] No download step for 'vulkan-shaders-gen'
+[  2%] No update step for 'vulkan-shaders-gen'
+[  2%] No patch step for 'vulkan-shaders-gen'
+[  2%] Performing configure step for 'vulkan-shaders-gen'
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Enabling coopmat glslc support
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-build
+[  3%] Performing build step for 'vulkan-shaders-gen'
+[  4%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[ 50%] Building CXX object CMakeFiles/vulkan-shaders-gen.dir/vulkan-shaders-gen.cpp.o
+[  4%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+[  4%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[  4%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+[  4%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[  4%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[  5%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[100%] Linking CXX executable vulkan-shaders-gen
+[100%] Built target vulkan-shaders-gen
+[  5%] Performing install step for 'vulkan-shaders-gen'
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/build-vulkan/Release/./vulkan-shaders-gen
+[  5%] Completed 'vulkan-shaders-gen'
+[  5%] Built target vulkan-shaders-gen
+[  5%] Building CXX object vendor/cpp-httplib/CMakeFiles/cpp-httplib.dir/httplib.cpp.o
+[  5%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[  5%] Linking CXX shared library ../../bin/libggml-base.so
+[  5%] Built target ggml-base
+[  5%] Building CXX object common/CMakeFiles/llama-common-base.dir/build-info.cpp.o
+[  5%] Linking CXX static library libllama-common-base.a
+[  5%] Built target llama-common-base
+[  5%] Provisioning UI assets
+-- UI: downloading from b10: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b10/dist.tar.gz
+-- UI: download dist.tar.gz.sha256 from b10 failed: "Couldn't resolve host name"
+-- UI: downloading from latest: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/latest/dist.tar.gz
+-- UI: download dist.tar.gz.sha256 from latest failed: "Couldn't resolve host name"
+-- UI: HF download failed
+-- UI: embedded 0 assets
+[  5%] Built target llama-ui-assets
+[  5%] Generate vulkan shaders for wkv7.comp
+[  5%] Generate vulkan shaders for acc.comp
+[  5%] Generate vulkan shaders for add.comp
+[  6%] Generate vulkan shaders for add1.comp
+[  6%] Generate vulkan shaders for add_id.comp
+[  6%] Generate vulkan shaders for arange.comp
+[  6%] Generate vulkan shaders for argmax.comp
+[  6%] Generate vulkan shaders for argsort.comp
+[  6%] Generate vulkan shaders for argsort_large.comp
+[  7%] Generate vulkan shaders for col2im_1d.comp
+[  7%] Generate vulkan shaders for concat.comp
+[  7%] Generate vulkan shaders for concat_transpose.comp
+[  7%] Generate vulkan shaders for contig_copy.comp
+[  7%] Generate vulkan shaders for conv2d_dw.comp
+[  7%] Generate vulkan shaders for conv2d_mm.comp
+[  8%] Generate vulkan shaders for conv3d_mm.comp
+[  8%] Generate vulkan shaders for conv_halo.comp
+[  8%] Generate vulkan shaders for conv_transpose_1d.comp
+[  8%] Generate vulkan shaders for copy.comp
+[  8%] Generate vulkan shaders for copy_from_quant.comp
+[  8%] Generate vulkan shaders for copy_to_quant.comp
+[  9%] Generate vulkan shaders for copy_transpose.comp
+[  9%] Generate vulkan shaders for copy_transpose_02.comp
+[  9%] Generate vulkan shaders for count_equal.comp
+[  9%] Generate vulkan shaders for count_experts.comp
+[  9%] Generate vulkan shaders for cross_entropy_loss.comp
+[  9%] Generate vulkan shaders for cross_entropy_loss_back.comp
+[ 10%] Generate vulkan shaders for cumsum.comp
+[ 10%] Generate vulkan shaders for cumsum_multipass1.comp
+[ 10%] Generate vulkan shaders for cumsum_multipass2.comp
+[ 10%] Generate vulkan shaders for dequant_f32.comp
+[ 10%] Generate vulkan shaders for dequant_f8_e4m3.comp
+[ 10%] Generate vulkan shaders for dequant_iq1_m.comp
+[ 12%] Generate vulkan shaders for dequant_iq1_s.comp
+[ 12%] Generate vulkan shaders for dequant_iq2_s.comp
+[ 12%] Generate vulkan shaders for dequant_iq2_xs.comp
+[ 12%] Generate vulkan shaders for dequant_iq2_xxs.comp
+[ 12%] Generate vulkan shaders for dequant_iq3_s.comp
+[ 12%] Generate vulkan shaders for dequant_iq3_xxs.comp
+[ 13%] Generate vulkan shaders for dequant_iq4_nl.comp
+[ 13%] Generate vulkan shaders for dequant_iq4_xs.comp
+[ 13%] Generate vulkan shaders for dequant_mxfp4.comp
+[ 13%] Generate vulkan shaders for dequant_nvfp4.comp
+[ 13%] Generate vulkan shaders for dequant_q1_0.comp
+[ 13%] Generate vulkan shaders for dequant_q2_0.comp
+[ 14%] Generate vulkan shaders for dequant_q2_k.comp
+[ 14%] Generate vulkan shaders for dequant_q3_k.comp
+[ 14%] Generate vulkan shaders for dequant_q4_0.comp
+[ 14%] Generate vulkan shaders for dequant_q4_1.comp
+[ 14%] Generate vulkan shaders for dequant_q4_k.comp
+[ 14%] Generate vulkan shaders for dequant_q5_0.comp
+[ 15%] Generate vulkan shaders for dequant_q5_1.comp
+[ 15%] Generate vulkan shaders for dequant_q5_k.comp
+[ 15%] Generate vulkan shaders for dequant_q6_k.comp
+[ 15%] Generate vulkan shaders for dequant_q8_0.comp
+[ 15%] Generate vulkan shaders for dequant_tq1_0.comp
+[ 15%] Generate vulkan shaders for dequant_tq2_0.comp
+[ 16%] Generate vulkan shaders for diag.comp
+[ 16%] Generate vulkan shaders for div.comp
+[ 16%] Generate vulkan shaders for dsv4_hc_comb.comp
+[ 16%] Generate vulkan shaders for dsv4_hc_post.comp
+[ 16%] Generate vulkan shaders for dsv4_hc_pre.comp
+[ 16%] Generate vulkan shaders for fill.comp
+[ 17%] Generate vulkan shaders for flash_attn.comp
+[ 17%] Generate vulkan shaders for flash_attn_cm1.comp
+[ 17%] Generate vulkan shaders for flash_attn_cm1_flip.comp
+[ 17%] Generate vulkan shaders for flash_attn_cm2.comp
+[ 17%] Generate vulkan shaders for flash_attn_decode_phase_1.comp
+[ 17%] Generate vulkan shaders for flash_attn_decode_phase_2.comp
+[ 18%] Generate vulkan shaders for flash_attn_kv_rows_copy.comp
+[ 18%] Generate vulkan shaders for flash_attn_mask_opt.comp
+[ 18%] Generate vulkan shaders for flash_attn_prefill.comp
+[ 18%] Generate vulkan shaders for flash_attn_sparse_compact.comp
+[ 18%] Generate vulkan shaders for flash_attn_split_k_reduce.comp
+[ 18%] Generate vulkan shaders for fwht.comp
+[ 19%] Generate vulkan shaders for gated_delta_net.comp
+[ 19%] Generate vulkan shaders for gated_delta_net_cm.comp
+[ 19%] Generate vulkan shaders for gated_delta_net_cm2.comp
+[ 19%] Generate vulkan shaders for geglu.comp
+[ 19%] Generate vulkan shaders for geglu_erf.comp
+[ 19%] Generate vulkan shaders for geglu_quick.comp
+[ 20%] Generate vulkan shaders for get_rows.comp
+[ 20%] Generate vulkan shaders for get_rows_back.comp
+[ 20%] Generate vulkan shaders for get_rows_quant.comp
+[ 20%] Generate vulkan shaders header
+[ 20%] Generate vulkan shaders for gla.comp
+[ 20%] Generate vulkan shaders for group_norm.comp
+[ 20%] Generate vulkan shaders for im2col.comp
+[ 21%] Generate vulkan shaders for im2col_3d.comp
+[ 21%] Generate vulkan shaders for l2_norm.comp
+[ 21%] Generate vulkan shaders for lightning_indexer.comp
+[ 21%] Generate vulkan shaders for log.comp
+[ 21%] Generate vulkan shaders for mul.comp
+[ 21%] Generate vulkan shaders for mul_mat_scale.comp
+[ 23%] Generate vulkan shaders for mul_mat_split_k_reduce.comp
+[ 23%] Generate vulkan shaders for mul_mat_stream_k_fixup.comp
+[ 23%] Generate vulkan shaders for mul_mat_vec.comp
+[ 23%] Generate vulkan shaders for mul_mat_vec_iq1_m.comp
+[ 23%] Generate vulkan shaders for mul_mat_vec_iq1_s.comp
+[ 23%] Generate vulkan shaders for mul_mat_vec_iq2_s.comp
+[ 24%] Generate vulkan shaders for mul_mat_vec_iq2_xs.comp
+[ 24%] Generate vulkan shaders for mul_mat_vec_iq2_xxs.comp
+[ 24%] Generate vulkan shaders for mul_mat_vec_iq3_s.comp
+[ 24%] Generate vulkan shaders for mul_mat_vec_iq3_xxs.comp
+[ 24%] Generate vulkan shaders for mul_mat_vec_iq4_xs.comp
+[ 24%] Generate vulkan shaders for mul_mat_vec_nc.comp
+[ 25%] Generate vulkan shaders for mul_mat_vec_p021.comp
+[ 25%] Generate vulkan shaders for mul_mat_vec_q2_k.comp
+[ 25%] Generate vulkan shaders for mul_mat_vec_q3_k.comp
+[ 25%] Generate vulkan shaders for mul_mat_vec_q4_k.comp
+[ 25%] Generate vulkan shaders for mul_mat_vec_q5_k.comp
+[ 25%] Linking CXX static library libcpp-httplib.a
+[ 25%] Built target cpp-httplib
+[ 25%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[ 25%] Generate vulkan shaders for mul_mat_vec_q6_k.comp
+[ 26%] Generate vulkan shaders for mul_mat_vec_tq1_0.comp
+[ 26%] Generate vulkan shaders for mul_mat_vec_tq2_0.comp
+[ 26%] Generate vulkan shaders for mul_mat_vecq.comp
+[ 26%] Generate vulkan shaders for mul_mm.comp
+[ 26%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+[ 26%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+[ 26%] Generate vulkan shaders for mul_mm_cm2.comp
+[ 26%] Generate vulkan shaders for mul_mmq.comp
+[ 27%] Generate vulkan shaders for mul_mmq_cm1.comp
+[ 27%] Generate vulkan shaders for multi_add.comp
+[ 27%] Generate vulkan shaders for norm.comp
+[ 27%] Generate vulkan shaders for opt_step_adamw.comp
+[ 27%] Generate vulkan shaders for opt_step_sgd.comp
+[ 27%] Generate vulkan shaders for out_prod.comp
+[ 28%] Generate vulkan shaders for pad.comp
+[ 28%] Generate vulkan shaders for pad_reflect_1d.comp
+[ 28%] Generate vulkan shaders for pool1d.comp
+[ 29%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+[ 29%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+[ 29%] Generate vulkan shaders for pool2d.comp
+[ 29%] Generate vulkan shaders for quantize_q8_1.comp
+[ 29%] Generate vulkan shaders for reglu.comp
+[ 30%] Generate vulkan shaders for repeat.comp
+[ 30%] Generate vulkan shaders for repeat_back.comp
+[ 30%] Generate vulkan shaders for rms_norm.comp
+[ 30%] Generate vulkan shaders for rms_norm_back.comp
+[ 30%] Generate vulkan shaders for rms_norm_partials.comp
+[ 30%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+[ 30%] Generate vulkan shaders for roll.comp
+[ 31%] Generate vulkan shaders for rope_multi.comp
+[ 31%] Generate vulkan shaders for rope_neox.comp
+[ 31%] Generate vulkan shaders for rope_norm.comp
+[ 31%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+[ 31%] Generate vulkan shaders for rope_vision.comp
+[ 31%] Generate vulkan shaders for scale.comp
+[ 31%] Generate vulkan shaders for silu_back.comp
+[ 32%] Generate vulkan shaders for sleep.comp
+[ 32%] Generate vulkan shaders for snake.comp
+[ 32%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+[ 32%] Generate vulkan shaders for soft_max.comp
+[ 32%] Generate vulkan shaders for soft_max_back.comp
+[ 32%] Generate vulkan shaders for soft_max_large1.comp
+[ 32%] Generate vulkan shaders for soft_max_large2.comp
+[ 32%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled.cpp.o
+[ 34%] Generate vulkan shaders for soft_max_large3.comp
+[ 34%] Generate vulkan shaders for soft_max_short.comp
+[ 34%] Generate vulkan shaders for solve_tri.comp
+[ 34%] Generate vulkan shaders for ssm_conv.comp
+[ 34%] Generate vulkan shaders for ssm_scan.comp
+[ 34%] Generate vulkan shaders for ssm_scan_cm2.comp
+[ 35%] Generate vulkan shaders for ssm_scan_prefill.comp
+[ 35%] Generate vulkan shaders for sub.comp
+[ 35%] Generate vulkan shaders for sum_rows.comp
+[ 35%] Generate vulkan shaders for sum_rows_short.comp
+[ 35%] Generate vulkan shaders for swiglu.comp
+[ 35%] Generate vulkan shaders for swiglu_clamp.comp
+[ 36%] Generate vulkan shaders for swiglu_oai.comp
+[ 36%] Generate vulkan shaders for timestep_embedding.comp
+[ 36%] Generate vulkan shaders for top_k_mask.comp
+[ 36%] Generate vulkan shaders for topk_argsort.comp
+[ 36%] Generate vulkan shaders for topk_moe.comp
+[ 36%] Generate vulkan shaders for topk_nary_search.comp
+[ 37%] Generate vulkan shaders for topk_radix_select.comp
+[ 37%] Generate vulkan shaders for tri.comp
+[ 37%] Generate vulkan shaders for unary.comp
+[ 37%] Generate vulkan shaders for upscale.comp
+[ 37%] Generate vulkan shaders for wkv6.comp
+[ 38%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/ggml-vulkan.cpp.o
+[ 39%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
+[ 39%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+[ 39%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+[ 39%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+[ 39%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+[ 39%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+[ 40%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.o
+[ 40%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack.cpp.o
+[ 40%] Linking CXX shared library ../../bin/libggml-cpu.so
+[ 40%] Built target ggml-cpu
+[ 40%] Building CXX object ui/apps/chat/CMakeFiles/llama-ui.dir/ui.cpp.o
+[ 41%] Linking CXX static library libllama-ui.a
+[ 41%] Built target llama-ui
+[ 41%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/ggml-vulkan-buffers.cpp.o
+[ 41%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/ggml-vulkan-comm.cpp.o
+[ 41%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/ggml-vulkan-debug.cpp.o
+[ 41%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/acc.comp.cpp.o
+[ 41%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/add.comp.cpp.o
+[ 42%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/add1.comp.cpp.o
+[ 42%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/add_id.comp.cpp.o
+[ 42%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/arange.comp.cpp.o
+[ 42%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/argmax.comp.cpp.o
+[ 42%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/argsort.comp.cpp.o
+[ 42%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/argsort_large.comp.cpp.o
+[ 43%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/col2im_1d.comp.cpp.o
+[ 43%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/concat.comp.cpp.o
+[ 43%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/concat_transpose.comp.cpp.o
+[ 43%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/contig_copy.comp.cpp.o
+[ 43%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/conv2d_dw.comp.cpp.o
+[ 43%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/conv2d_mm.comp.cpp.o
+[ 45%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/conv3d_mm.comp.cpp.o
+[ 45%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/conv_halo.comp.cpp.o
+[ 45%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/conv_transpose_1d.comp.cpp.o
+[ 45%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/copy.comp.cpp.o
+[ 45%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/copy_from_quant.comp.cpp.o
+[ 45%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/copy_to_quant.comp.cpp.o
+[ 46%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/copy_transpose.comp.cpp.o
+[ 46%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/copy_transpose_02.comp.cpp.o
+[ 46%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/count_equal.comp.cpp.o
+[ 46%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/count_experts.comp.cpp.o
+[ 46%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/cross_entropy_loss.comp.cpp.o
+[ 46%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/cross_entropy_loss_back.comp.cpp.o
+[ 47%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/cumsum.comp.cpp.o
+[ 47%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/cumsum_multipass1.comp.cpp.o
+[ 47%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/cumsum_multipass2.comp.cpp.o
+[ 47%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_f32.comp.cpp.o
+[ 47%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_f8_e4m3.comp.cpp.o
+[ 47%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_iq1_m.comp.cpp.o
+[ 48%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_iq1_s.comp.cpp.o
+[ 48%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_iq2_s.comp.cpp.o
+[ 48%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_iq2_xs.comp.cpp.o
+[ 48%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_iq3_s.comp.cpp.o
+[ 48%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_iq2_xxs.comp.cpp.o
+[ 48%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_iq3_xxs.comp.cpp.o
+[ 49%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_iq4_nl.comp.cpp.o
+[ 49%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_mxfp4.comp.cpp.o
+[ 49%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_iq4_xs.comp.cpp.o
+[ 49%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q1_0.comp.cpp.o
+[ 49%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_nvfp4.comp.cpp.o
+[ 50%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q2_k.comp.cpp.o
+[ 50%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q2_0.comp.cpp.o
+[ 50%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q3_k.comp.cpp.o
+[ 50%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q4_0.comp.cpp.o
+[ 50%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q4_k.comp.cpp.o
+[ 50%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q4_1.comp.cpp.o
+[ 50%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q5_0.comp.cpp.o
+[ 51%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q5_1.comp.cpp.o
+[ 51%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q5_k.comp.cpp.o
+[ 51%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q6_k.comp.cpp.o
+[ 51%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_q8_0.comp.cpp.o
+[ 51%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_tq1_0.comp.cpp.o
+[ 51%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dequant_tq2_0.comp.cpp.o
+[ 52%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/diag.comp.cpp.o
+[ 52%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/div.comp.cpp.o
+[ 52%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dsv4_hc_comb.comp.cpp.o
+[ 52%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dsv4_hc_post.comp.cpp.o
+[ 52%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/dsv4_hc_pre.comp.cpp.o
+[ 52%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/fill.comp.cpp.o
+[ 53%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/flash_attn.comp.cpp.o
+[ 53%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/flash_attn_cm1.comp.cpp.o
+[ 53%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/flash_attn_cm1_flip.comp.cpp.o
+[ 53%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/flash_attn_cm2.comp.cpp.o
+[ 53%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/flash_attn_decode_phase_1.comp.cpp.o
+[ 53%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/flash_attn_decode_phase_2.comp.cpp.o
+[ 54%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/flash_attn_kv_rows_copy.comp.cpp.o
+[ 54%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/flash_attn_mask_opt.comp.cpp.o
+[ 54%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/flash_attn_prefill.comp.cpp.o
+[ 54%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/flash_attn_sparse_compact.comp.cpp.o
+[ 54%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/flash_attn_split_k_reduce.comp.cpp.o
+[ 56%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/gated_delta_net.comp.cpp.o
+[ 56%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/fwht.comp.cpp.o
+[ 56%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/gated_delta_net_cm.comp.cpp.o
+[ 56%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/gated_delta_net_cm2.comp.cpp.o
+[ 56%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/geglu.comp.cpp.o
+[ 56%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/geglu_erf.comp.cpp.o
+[ 56%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/geglu_quick.comp.cpp.o
+[ 57%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/get_rows.comp.cpp.o
+[ 57%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/get_rows_back.comp.cpp.o
+[ 57%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/get_rows_quant.comp.cpp.o
+[ 57%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/gla.comp.cpp.o
+[ 57%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/group_norm.comp.cpp.o
+[ 57%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/im2col.comp.cpp.o
+[ 58%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/im2col_3d.comp.cpp.o
+[ 58%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/l2_norm.comp.cpp.o
+[ 58%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/lightning_indexer.comp.cpp.o
+[ 58%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/log.comp.cpp.o
+[ 58%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul.comp.cpp.o
+[ 58%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_scale.comp.cpp.o
+[ 59%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_split_k_reduce.comp.cpp.o
+[ 59%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_stream_k_fixup.comp.cpp.o
+[ 59%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec.comp.cpp.o
+[ 59%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_iq1_m.comp.cpp.o
+[ 59%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_iq1_s.comp.cpp.o
+[ 59%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_iq2_s.comp.cpp.o
+[ 60%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_iq2_xs.comp.cpp.o
+[ 60%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_iq2_xxs.comp.cpp.o
+[ 60%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_iq3_s.comp.cpp.o
+[ 60%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_iq3_xxs.comp.cpp.o
+[ 60%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_iq4_xs.comp.cpp.o
+[ 60%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_nc.comp.cpp.o
+[ 61%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_p021.comp.cpp.o
+[ 61%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_q2_k.comp.cpp.o
+[ 61%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_q3_k.comp.cpp.o
+[ 61%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_q4_k.comp.cpp.o
+[ 61%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_q5_k.comp.cpp.o
+[ 61%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_q6_k.comp.cpp.o
+[ 62%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_tq1_0.comp.cpp.o
+[ 62%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_tq2_0.comp.cpp.o
+[ 62%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vecq.comp.cpp.o
+[ 62%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mm.comp.cpp.o
+[ 62%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mm_cm2.comp.cpp.o
+[ 62%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mmq.comp.cpp.o
+[ 63%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mmq_cm1.comp.cpp.o
+[ 63%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/multi_add.comp.cpp.o
+[ 63%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/norm.comp.cpp.o
+[ 63%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/opt_step_adamw.comp.cpp.o
+[ 63%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/opt_step_sgd.comp.cpp.o
+[ 63%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/out_prod.comp.cpp.o
+[ 64%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/pad.comp.cpp.o
+[ 64%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/pad_reflect_1d.comp.cpp.o
+[ 64%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/pool1d.comp.cpp.o
+[ 64%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/pool2d.comp.cpp.o
+[ 64%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/quantize_q8_1.comp.cpp.o
+[ 64%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/reglu.comp.cpp.o
+[ 65%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/repeat.comp.cpp.o
+[ 65%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/repeat_back.comp.cpp.o
+[ 65%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/rms_norm.comp.cpp.o
+[ 65%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/rms_norm_back.comp.cpp.o
+[ 65%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/rms_norm_partials.comp.cpp.o
+[ 65%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/roll.comp.cpp.o
+[ 67%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/rope_multi.comp.cpp.o
+[ 67%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/rope_neox.comp.cpp.o
+[ 67%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/rope_norm.comp.cpp.o
+[ 67%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/rope_vision.comp.cpp.o
+[ 67%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/scale.comp.cpp.o
+[ 67%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/silu_back.comp.cpp.o
+[ 68%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/sleep.comp.cpp.o
+[ 68%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/snake.comp.cpp.o
+[ 68%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/soft_max.comp.cpp.o
+[ 68%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/soft_max_back.comp.cpp.o
+[ 68%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/soft_max_large1.comp.cpp.o
+[ 68%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/soft_max_large2.comp.cpp.o
+[ 69%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/soft_max_large3.comp.cpp.o
+[ 69%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/soft_max_short.comp.cpp.o
+[ 69%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/solve_tri.comp.cpp.o
+[ 69%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/ssm_conv.comp.cpp.o
+[ 69%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/ssm_scan.comp.cpp.o
+[ 69%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/ssm_scan_cm2.comp.cpp.o
+[ 70%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/ssm_scan_prefill.comp.cpp.o
+[ 70%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/sub.comp.cpp.o
+[ 70%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/sum_rows.comp.cpp.o
+[ 70%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/sum_rows_short.comp.cpp.o
+[ 70%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/swiglu.comp.cpp.o
+[ 70%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/swiglu_clamp.comp.cpp.o
+[ 71%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/swiglu_oai.comp.cpp.o
+[ 71%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/timestep_embedding.comp.cpp.o
+[ 71%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/top_k_mask.comp.cpp.o
+[ 71%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/topk_argsort.comp.cpp.o
+[ 71%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/topk_moe.comp.cpp.o
+[ 71%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/topk_nary_search.comp.cpp.o
+[ 72%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/topk_radix_select.comp.cpp.o
+[ 72%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/tri.comp.cpp.o
+[ 72%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/unary.comp.cpp.o
+[ 72%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/upscale.comp.cpp.o
+[ 72%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/wkv6.comp.cpp.o
+[ 72%] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/wkv7.comp.cpp.o
+[ 73%] Linking CXX shared library ../../../bin/libggml-vulkan.so
+[ 73%] Built target ggml-vulkan
+[ 73%] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+[ 73%] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o
+[ 73%] Linking CXX shared library ../../bin/libggml.so
+[ 73%] Built target ggml
+[ 73%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o
+[ 73%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o
+[ 73%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o
+[ 73%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o
+[ 73%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o
+[ 74%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o
+[ 74%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o
+[ 74%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o
+[ 74%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o
+[ 74%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o
+[ 74%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o
+[ 75%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o
+[ 75%] Building CXX object src/CMakeFiles/llama.dir/llama.cpp.o
+[ 75%] Building CXX object src/CMakeFiles/llama.dir/llama-adapter.cpp.o
+[ 75%] Building CXX object src/CMakeFiles/llama.dir/llama-arch.cpp.o
+[ 75%] Building CXX object src/CMakeFiles/llama.dir/llama-batch.cpp.o
+[ 75%] Building CXX object src/CMakeFiles/llama.dir/llama-chat.cpp.o
+[ 76%] Building CXX object src/CMakeFiles/llama.dir/llama-context.cpp.o
+[ 76%] Building CXX object src/CMakeFiles/llama.dir/llama-cparams.cpp.o
+[ 76%] Building CXX object src/CMakeFiles/llama.dir/llama-grammar.cpp.o
+[ 76%] Building CXX object src/CMakeFiles/llama.dir/llama-graph.cpp.o
+[ 76%] Building CXX object src/CMakeFiles/llama.dir/llama-hparams.cpp.o
+[ 76%] Building CXX object src/CMakeFiles/llama.dir/llama-impl.cpp.o
+[ 78%] Building CXX object src/CMakeFiles/llama.dir/llama-io.cpp.o
+[ 78%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o
+[ 78%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o
+[ 78%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o
+[ 78%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o
+[ 78%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o
+[ 79%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o
+[ 79%] Building CXX object src/CMakeFiles/llama.dir/llama-memory.cpp.o
+[ 79%] Building CXX object src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o
+[ 79%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
+[ 79%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o
+[ 79%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/llama.dir/llama-mmap.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/llama.dir/llama-model.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/llama.dir/llama-quant.cpp.o
+[ 81%] Building CXX object src/CMakeFiles/llama.dir/llama-sampler.cpp.o
+[ 81%] Building CXX object src/CMakeFiles/llama.dir/llama-vocab.cpp.o
+[ 81%] Building CXX object src/CMakeFiles/llama.dir/unicode-data.cpp.o
+[ 81%] Building CXX object src/CMakeFiles/llama.dir/unicode.cpp.o
+[ 81%] Linking CXX shared library ../bin/libllama.so
+[ 81%] Built target llama
+[ 81%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_4_cxx.cxx.o
+[ 81%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/parsers.cpp.o
+[ 81%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_3_cxx.cxx.o
+[ 82%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/apertus.cpp.o
+[ 82%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/cohere2moe.cpp.o
+[ 82%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_2_cxx.cxx.o
+[ 82%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/deepseek.cpp.o
+[ 82%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_1_cxx.cxx.o
+[ 82%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/functionary-v3-2.cpp.o
+[ 83%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_0_cxx.cxx.o
+[ 83%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gemma4.cpp.o
+[ 83%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd.cpp.o
+[ 83%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gigachat-v3.cpp.o
+[ 84%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gpt-oss.cpp.o
+[ 84%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/harmony-xml.cpp.o
+[ 84%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-audio.cpp.o
+[ 84%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/inkling.cpp.o
+[ 84%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-image.cpp.o
+[ 84%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/k2-horizon.cpp.o
+[ 84%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper.cpp.o
+[ 84%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k2.cpp.o
+[ 84%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k3.cpp.o
+[ 85%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ling3.cpp.o
+[ 85%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/lfm2.cpp.o
+[ 85%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-gen.cpp.o
+[ 85%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/llm-jp-harmony.cpp.o
+[ 85%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minicpm5.cpp.o
+[ 86%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-model.cpp.o
+[ 86%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minimax-m3.cpp.o
+[ 86%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ministral3.cpp.o
+[ 87%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/muse-glimmer.cpp.o
+[ 87%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/muse-spark.cpp.o
+[ 87%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/olala.cpp.o
+[ 87%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-subcontext.cpp.o
+[ 87%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/qwen3-coder.cpp.o
+[ 87%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/translate-gemma.cpp.o
+[ 87%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-graph.cpp.o
+[ 87%] Building CXX object common/CMakeFiles/llama-common.dir/arg.cpp.o
+[ 87%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-video-ffmpeg.cpp.o
+[ 87%] Linking CXX shared library ../../bin/libmtmd.so
+[ 87%] Built target mtmd
+[ 89%] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-generator.cpp.o
+[ 89%] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-helpers.cpp.o
+[ 89%] Building CXX object common/CMakeFiles/llama-common.dir/chat-diff-analyzer.cpp.o
+[ 89%] Building CXX object common/CMakeFiles/llama-common.dir/chat-peg-parser.cpp.o
+[ 89%] Building CXX object common/CMakeFiles/llama-common.dir/chat-tts-norm.cpp.o
+[ 89%] Building CXX object common/CMakeFiles/llama-common.dir/chat.cpp.o
+[ 90%] Building CXX object common/CMakeFiles/llama-common.dir/common.cpp.o
+[ 90%] Building CXX object common/CMakeFiles/llama-common.dir/console.cpp.o
+[ 90%] Building CXX object common/CMakeFiles/llama-common.dir/debug.cpp.o
+[ 90%] Building CXX object common/CMakeFiles/llama-common.dir/download.cpp.o
+[ 90%] Building CXX object common/CMakeFiles/llama-common.dir/fit.cpp.o
+[ 90%] Building CXX object common/CMakeFiles/llama-common.dir/file-lock.cpp.o
+[ 91%] Building CXX object common/CMakeFiles/llama-common.dir/hf-cache.cpp.o
+[ 91%] Building CXX object common/CMakeFiles/llama-common.dir/imatrix-loader.cpp.o
+[ 91%] Building CXX object common/CMakeFiles/llama-common.dir/json-schema-to-grammar.cpp.o
+[ 91%] Building CXX object common/CMakeFiles/llama-common.dir/json-schema.cpp.o
+[ 91%] Building CXX object common/CMakeFiles/llama-common.dir/json.cpp.o
+[ 91%] Building CXX object common/CMakeFiles/llama-common.dir/llguidance.cpp.o
+[ 92%] Building CXX object common/CMakeFiles/llama-common.dir/log.cpp.o
+[ 92%] Building CXX object common/CMakeFiles/llama-common.dir/ngram-cache.cpp.o
+[ 92%] Building CXX object common/CMakeFiles/llama-common.dir/ngram-map.cpp.o
+[ 92%] Building CXX object common/CMakeFiles/llama-common.dir/ngram-mod.cpp.o
+[ 92%] Building CXX object common/CMakeFiles/llama-common.dir/peg-parser.cpp.o
+[ 92%] Building CXX object common/CMakeFiles/llama-common.dir/preset.cpp.o
+[ 93%] Building CXX object common/CMakeFiles/llama-common.dir/reasoning-budget.cpp.o
+[ 93%] Building CXX object common/CMakeFiles/llama-common.dir/sampling.cpp.o
+[ 93%] Building CXX object common/CMakeFiles/llama-common.dir/speculative.cpp.o
+[ 93%] Building CXX object common/CMakeFiles/llama-common.dir/subproc.cpp.o
+[ 93%] Building CXX object common/CMakeFiles/llama-common.dir/trie.cpp.o
+[ 93%] Building CXX object common/CMakeFiles/llama-common.dir/unicode.cpp.o
+[ 94%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/lexer.cpp.o
+[ 94%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/parser.cpp.o
+[ 94%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/runtime.cpp.o
+[ 94%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/value.cpp.o
+[ 94%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/string.cpp.o
+[ 94%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/caps.cpp.o
+[ 95%] Linking CXX shared library ../bin/libllama-common.so
+[ 95%] Built target llama-common
+[ 96%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-chat.cpp.o
+[ 96%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-task.cpp.o
+[ 96%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-queue.cpp.o
+[ 96%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-common.cpp.o
+[ 96%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-decision.cpp.o
+[ 96%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-context.cpp.o
+[ 96%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-realtime.cpp.o
+[ 97%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-stream.cpp.o
+[ 97%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-tools.cpp.o
+[ 97%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-mcp.cpp.o
+[ 97%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-schema.cpp.o
+[ 97%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-slot-sched.cpp.o
+[ 97%] Linking CXX static library libserver-context.a
+[ 97%] Built target server-context
+[ 97%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-connect.cpp.o
+[ 97%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server.cpp.o
+[ 97%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-http.cpp.o
+[ 97%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models.cpp.o
+[ 97%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models-sched.cpp.o
+[ 98%] Linking CXX shared library ../../bin/libllama-server-impl.so
+[ 98%] Built target llama-server-impl
+[ 98%] Building CXX object tools/server/CMakeFiles/llama-server.dir/main.cpp.o
+[100%] Linking CXX executable ../../bin/llama-server
+[100%] Built target llama-server

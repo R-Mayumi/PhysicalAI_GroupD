@@ -1,0 +1,2 @@
+{"label": "l03_contract_publisher_retry01", "exit_code": 0}
+{"label": "l03_contract_check_retry01", "exit_code": 0}

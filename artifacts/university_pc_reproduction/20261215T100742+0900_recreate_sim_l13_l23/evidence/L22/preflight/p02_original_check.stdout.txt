@@ -1,0 +1,1 @@
+{"status": "PASS", "checks": {"launch_and_interfaces": true, "standing_wait": true, "corridor_live": true, "adapter_and_client_prepare": true, "no_forward_or_request": true, "isolated": true, "recovered": true, "workload_completion": true, "normal_shutdown": true}, "positive": 0}

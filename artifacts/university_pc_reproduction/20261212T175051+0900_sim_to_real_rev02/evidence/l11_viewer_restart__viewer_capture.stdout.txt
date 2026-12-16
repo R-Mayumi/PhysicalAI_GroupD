@@ -1,0 +1,1 @@
+Captured own MuJoCo window 14680071 1280x800

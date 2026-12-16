@@ -1,0 +1,201 @@
+{
+  "root": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23",
+  "started_jst": "2026-12-15T10:07:43.052841+09:00",
+  "archive": "/home/scg-hp2/Downloads/Recreate_SIM_20261213.zip",
+  "records": [
+    {
+      "label": "outer",
+      "sha256_observed": "fe48704f4d7bc336eb9c05a52377f02b786de775c0d79d97398aa9dc22c4bdb2",
+      "bytes": 9665046,
+      "entries": 12,
+      "crc": "PASS",
+      "safe_paths_links_duplicates": "PASS"
+    },
+    {
+      "label": "DTEAM_GO2_ACTION_RELEASE.zip",
+      "sha256_observed": "2452e57752439f31911d6cc9f64b1a8fbafc15cd1b560c53a28c597e7e488919",
+      "bytes": 89678,
+      "entries": 48,
+      "crc": "PASS",
+      "safe_paths_links_duplicates": "PASS"
+    },
+    {
+      "label": "DTEAM_GO2_COGNITIVE_RELEASE.zip",
+      "sha256_observed": "bc9b3d7a68cf0f9781407bfc3b3af5f2ad294878bbd7601e8462e457021114f3",
+      "bytes": 4833801,
+      "entries": 67,
+      "crc": "PASS",
+      "safe_paths_links_duplicates": "PASS"
+    },
+    {
+      "label": "DTEAM_GO2_PERCEPTION_RELEASE.zip",
+      "sha256_observed": "2a22b66b30425a5af21bb45d13793f439c57c79a9575d2d8117542238c8dec8a",
+      "bytes": 4675269,
+      "entries": 39,
+      "crc": "PASS",
+      "safe_paths_links_duplicates": "PASS"
+    },
+    {
+      "label": "DF-RT__E5_A4_A7_E5_AD_A6PC_L13-L23_Rev0.1.zip",
+      "sha256_observed": "b3c5f788de2170e8e24b45aefd568dc1f25967f29c158f5f3c70590f39d5488b",
+      "bytes": 43911,
+      "entries": 20,
+      "crc": "PASS",
+      "safe_paths_links_duplicates": "PASS"
+    }
+  ],
+  "document_manifest": [
+    {
+      "name": "README.md",
+      "expected_sha256": "1107b4f81e5ecbe7aa41441393566c5c940be40af0a13661b090f8a709d3755a",
+      "observed_sha256": "1107b4f81e5ecbe7aa41441393566c5c940be40af0a13661b090f8a709d3755a"
+    },
+    {
+      "name": "PACKAGE_LIST.md",
+      "expected_sha256": "9274c8ff1db109fc45e11fb329761a9b841734cf0c1ac3aa60242cf6a2f9418f",
+      "observed_sha256": "9274c8ff1db109fc45e11fb329761a9b841734cf0c1ac3aa60242cf6a2f9418f"
+    },
+    {
+      "name": "ZIP_SHA256.txt",
+      "expected_sha256": "e25ef7dda1e64a5a7c30182505b06959b286bf4fb712afbc84dc6667b1eee6a0",
+      "observed_sha256": "e25ef7dda1e64a5a7c30182505b06959b286bf4fb712afbc84dc6667b1eee6a0"
+    },
+    {
+      "name": "DEPENDENCY_INVENTORY.md",
+      "expected_sha256": "49e0ae55aca69db32fff91476af82e261f9e6b427daa1381929db290e92ee848",
+      "observed_sha256": "49e0ae55aca69db32fff91476af82e261f9e6b427daa1381929db290e92ee848"
+    },
+    {
+      "name": "LINUX_NATIVE_PORTING_NOTES.md",
+      "expected_sha256": "80f386f3fa08de402923afc0f63ef63ac40459db4aae55b2ec2ff842905eb64d",
+      "observed_sha256": "80f386f3fa08de402923afc0f63ef63ac40459db4aae55b2ec2ff842905eb64d"
+    },
+    {
+      "name": "RELEASE_REPORT.md",
+      "expected_sha256": "22ef31bd8aebf24bfe5040cb1321d1804bd0a4ca7d83c7f6a9cdf89d47616f4e",
+      "observed_sha256": "22ef31bd8aebf24bfe5040cb1321d1804bd0a4ca7d83c7f6a9cdf89d47616f4e"
+    },
+    {
+      "name": "VALIDATION_EVIDENCE.txt",
+      "expected_sha256": "41c2e16a6044507c61c1328fa8cac1c0b3c79df07988198ea38744fc5b060a6d",
+      "observed_sha256": "41c2e16a6044507c61c1328fa8cac1c0b3c79df07988198ea38744fc5b060a6d"
+    }
+  ],
+  "zip_manifest": [
+    {
+      "name": "DTEAM_GO2_ACTION_RELEASE.zip",
+      "expected_sha256": "2452e57752439f31911d6cc9f64b1a8fbafc15cd1b560c53a28c597e7e488919",
+      "observed_sha256": "2452e57752439f31911d6cc9f64b1a8fbafc15cd1b560c53a28c597e7e488919"
+    },
+    {
+      "name": "DTEAM_GO2_COGNITIVE_RELEASE.zip",
+      "expected_sha256": "bc9b3d7a68cf0f9781407bfc3b3af5f2ad294878bbd7601e8462e457021114f3",
+      "observed_sha256": "bc9b3d7a68cf0f9781407bfc3b3af5f2ad294878bbd7601e8462e457021114f3"
+    },
+    {
+      "name": "DTEAM_GO2_PERCEPTION_RELEASE.zip",
+      "expected_sha256": "2a22b66b30425a5af21bb45d13793f439c57c79a9575d2d8117542238c8dec8a",
+      "observed_sha256": "2a22b66b30425a5af21bb45d13793f439c57c79a9575d2d8117542238c8dec8a"
+    }
+  ],
+  "instruction_manifest": [
+    {
+      "name": "L13_既設第三部・配布資産照合.md",
+      "expected_sha256": "a88a6328b0c31a95ea71bb645f3ed6524e5b235212ac2cf8455e18d6e109d221",
+      "observed_sha256": "a88a6328b0c31a95ea71bb645f3ed6524e5b235212ac2cf8455e18d6e109d221"
+    },
+    {
+      "name": "L14_Native共通実行基盤.md",
+      "expected_sha256": "23c8580a02830d317d7c7694a8d73de826063f037ea9f849c59d392cf6869538",
+      "observed_sha256": "23c8580a02830d317d7c7694a8d73de826063f037ea9f849c59d392cf6869538"
+    },
+    {
+      "name": "L15_Native LLM Runtime.md",
+      "expected_sha256": "2834af2742a427aa9ec8eefa8bb69b9fbfe5cc66631594854499e186a217d6e4",
+      "observed_sha256": "2834af2742a427aa9ec8eefa8bb69b9fbfe5cc66631594854499e186a217d6e4"
+    },
+    {
+      "name": "L16_第四部 観測Simulator.md",
+      "expected_sha256": "b533ee70620ecf7dea2398437cdee4dea899c0fe336eea5f9a86288576ee2482",
+      "observed_sha256": "b533ee70620ecf7dea2398437cdee4dea899c0fe336eea5f9a86288576ee2482"
+    },
+    {
+      "name": "L17_第四部 Planner・mailbox.md",
+      "expected_sha256": "44f0848430cf7c4267c32a98f06f4da602b8743ca9ab335605589dec8e4d524d",
+      "observed_sha256": "44f0848430cf7c4267c32a98f06f4da602b8743ca9ab335605589dec8e4d524d"
+    },
+    {
+      "name": "L18_第四部 L07閉ループ検収.md",
+      "expected_sha256": "b98dd6c370fbf59c122ee5f6891f6fc8136b87969ebf1c9a933ffcb72848e290",
+      "observed_sha256": "b98dd6c370fbf59c122ee5f6891f6fc8136b87969ebf1c9a933ffcb72848e290"
+    },
+    {
+      "name": "L19_第五部 SCAN_01静止測距.md",
+      "expected_sha256": "694f17e765cfbccad91c2f81f2d27de4011b23da444fe5c1921e55bc0b68b6da",
+      "observed_sha256": "694f17e765cfbccad91c2f81f2d27de4011b23da444fe5c1921e55bc0b68b6da"
+    },
+    {
+      "name": "L20_第五部 認知連携.md",
+      "expected_sha256": "f45815fa807021fe0c906849f468472cf8bd79edaccc8e4114c411ea38295d5f",
+      "observed_sha256": "f45815fa807021fe0c906849f468472cf8bd79edaccc8e4114c411ea38295d5f"
+    },
+    {
+      "name": "L21_第六部 P01非運動.md",
+      "expected_sha256": "3e7d986459e143aab6180e498d2acb069199dc2c66341992eddad7a65e8ef830",
+      "observed_sha256": "3e7d986459e143aab6180e498d2acb069199dc2c66341992eddad7a65e8ef830"
+    },
+    {
+      "name": "L22_第六部 P02静止・時刻・鮮度.md",
+      "expected_sha256": "073f7bd17051527ac902fd9c902ec781e107caf71dd587c64f736eda79f3908b",
+      "observed_sha256": "073f7bd17051527ac902fd9c902ec781e107caf71dd587c64f736eda79f3908b"
+    },
+    {
+      "name": "L23_第六部 正式仮想検収・総合引渡し.md",
+      "expected_sha256": "f0f3202896d3d177d31222ebd29035140cc67d4282d05b9225869021e78ada5c",
+      "observed_sha256": "f0f3202896d3d177d31222ebd29035140cc67d4282d05b9225869021e78ada5c"
+    },
+    {
+      "name": "大学PCのCodexに渡す一括指示.md",
+      "expected_sha256": "c4360ec54641fedc4d7ebca877d2f9287e10e0f07a39d80055e5738392eb9548",
+      "observed_sha256": "c4360ec54641fedc4d7ebca877d2f9287e10e0f07a39d80055e5738392eb9548"
+    },
+    {
+      "name": "総論_助教向け.md",
+      "expected_sha256": "f2afb6b40d5767380cc1b234159fa7797e15c3ed7d2f0d4f93c204301ca9f5f4",
+      "observed_sha256": "f2afb6b40d5767380cc1b234159fa7797e15c3ed7d2f0d4f93c204301ca9f5f4"
+    },
+    {
+      "name": "設計入力_N02原文/DEPENDENCY_INVENTORY.md",
+      "expected_sha256": "49e0ae55aca69db32fff91476af82e261f9e6b427daa1381929db290e92ee848",
+      "observed_sha256": "49e0ae55aca69db32fff91476af82e261f9e6b427daa1381929db290e92ee848"
+    },
+    {
+      "name": "設計入力_N02原文/LINUX_NATIVE_PORTING_NOTES.md",
+      "expected_sha256": "80f386f3fa08de402923afc0f63ef63ac40459db4aae55b2ec2ff842905eb64d",
+      "observed_sha256": "80f386f3fa08de402923afc0f63ef63ac40459db4aae55b2ec2ff842905eb64d"
+    },
+    {
+      "name": "設計入力_N02原文/PACKAGE_LIST.md",
+      "expected_sha256": "9274c8ff1db109fc45e11fb329761a9b841734cf0c1ac3aa60242cf6a2f9418f",
+      "observed_sha256": "9274c8ff1db109fc45e11fb329761a9b841734cf0c1ac3aa60242cf6a2f9418f"
+    },
+    {
+      "name": "設計入力_N02原文/README.md",
+      "expected_sha256": "1107b4f81e5ecbe7aa41441393566c5c940be40af0a13661b090f8a709d3755a",
+      "observed_sha256": "1107b4f81e5ecbe7aa41441393566c5c940be40af0a13661b090f8a709d3755a"
+    },
+    {
+      "name": "設計入力_N02原文/RELEASE_REPORT.md",
+      "expected_sha256": "22ef31bd8aebf24bfe5040cb1321d1804bd0a4ca7d83c7f6a9cdf89d47616f4e",
+      "observed_sha256": "22ef31bd8aebf24bfe5040cb1321d1804bd0a4ca7d83c7f6a9cdf89d47616f4e"
+    },
+    {
+      "name": "設計入力_N02原文/VALIDATION_EVIDENCE.txt",
+      "expected_sha256": "41c2e16a6044507c61c1328fa8cac1c0b3c79df07988198ea38744fc5b060a6d",
+      "observed_sha256": "41c2e16a6044507c61c1328fa8cac1c0b3c79df07988198ea38744fc5b060a6d"
+    }
+  ],
+  "existing_third_part": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD",
+  "scope": "L13-L23; disconnected Go2; virtual isolation only; P04 not authorized by these instructions",
+  "distance_basis": "start-relative world-X displacement ΔX; original Dec13 evidence preserved"
+}

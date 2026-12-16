@@ -1,0 +1,3 @@
+{"label": "l04_types_fast", "exit_code": 0}
+{"label": "l04_required_type_fast", "exit_code": 0}
+{"label": "l04_publish_fast", "exit_code": 0}

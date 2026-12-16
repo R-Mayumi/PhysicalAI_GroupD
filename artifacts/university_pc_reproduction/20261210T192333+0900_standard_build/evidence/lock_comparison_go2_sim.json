@@ -1,0 +1,126 @@
+{
+  "packages": [
+    {
+      "package": "absl-py",
+      "expected": "2.5.1",
+      "observed": "2.5.1",
+      "match": true
+    },
+    {
+      "package": "click",
+      "expected": "8.1.8",
+      "observed": "8.1.8",
+      "match": true
+    },
+    {
+      "package": "cyclonedds",
+      "expected": "0.10.2",
+      "observed": "0.10.2",
+      "match": true
+    },
+    {
+      "package": "etils",
+      "expected": "1.13.0",
+      "observed": "1.13.0",
+      "match": true
+    },
+    {
+      "package": "fsspec",
+      "expected": "2026.9.0",
+      "observed": "2026.9.0",
+      "match": true
+    },
+    {
+      "package": "glfw",
+      "expected": "2.11.0",
+      "observed": "2.11.0",
+      "match": true
+    },
+    {
+      "package": "importlib_resources",
+      "expected": "7.1.0",
+      "observed": "7.1.0",
+      "match": true
+    },
+    {
+      "package": "markdown-it-py",
+      "expected": "3.0.0",
+      "observed": "3.0.0",
+      "match": true
+    },
+    {
+      "package": "mdurl",
+      "expected": "0.1.2",
+      "observed": "0.1.2",
+      "match": true
+    },
+    {
+      "package": "mujoco",
+      "expected": "3.17.0",
+      "observed": "3.17.0",
+      "match": true
+    },
+    {
+      "package": "numpy",
+      "expected": "2.2.6",
+      "observed": "2.2.6",
+      "match": true
+    },
+    {
+      "package": "opencv-python",
+      "expected": "4.12.0.88",
+      "observed": "4.12.0.88",
+      "match": true
+    },
+    {
+      "package": "pygame",
+      "expected": "2.6.1",
+      "observed": "2.6.1",
+      "match": true
+    },
+    {
+      "package": "Pygments",
+      "expected": "2.19.2",
+      "observed": "2.19.2",
+      "match": true
+    },
+    {
+      "package": "PyOpenGL",
+      "expected": "3.1.10",
+      "observed": "3.1.10",
+      "match": true
+    },
+    {
+      "package": "rich",
+      "expected": "13.9.4",
+      "observed": "13.9.4",
+      "match": true
+    },
+    {
+      "package": "rich-click",
+      "expected": "1.8.9",
+      "observed": "1.8.9",
+      "match": true
+    },
+    {
+      "package": "typing_extensions",
+      "expected": "4.16.0",
+      "observed": "4.16.0",
+      "match": true
+    },
+    {
+      "package": "websockets",
+      "expected": "16.1.1",
+      "observed": "16.1.1",
+      "match": true
+    },
+    {
+      "package": "zipp",
+      "expected": "4.1.2",
+      "observed": "4.1.2",
+      "match": true
+    }
+  ],
+  "all_match": true,
+  "interpreter_base": "existing Python 3.10.13; fresh venv, no site packages copied"
+}

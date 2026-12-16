@@ -1,0 +1,6 @@
+UNCONN 0      0      127.0.0.1:52274 0.0.0.0:* users:(("python",pid=27,fd=15))
+UNCONN 0      0      127.0.0.1:44383 0.0.0.0:* users:(("python",pid=28,fd=15))
+UNCONN 0      0      127.0.0.1:7662  0.0.0.0:* users:(("python",pid=28,fd=12))
+UNCONN 0      0      127.0.0.1:7663  0.0.0.0:* users:(("python",pid=28,fd=13))
+UNCONN 0      0      127.0.0.1:7664  0.0.0.0:* users:(("python",pid=27,fd=12))
+UNCONN 0      0      127.0.0.1:7665  0.0.0.0:* users:(("python",pid=27,fd=13))

@@ -1,0 +1,9 @@
+Isolation verified: separate user/net/PID namespaces, lo only, no default route.
+{"label": "sdk_import_isolated", "exit_code": 0}
+{"label": "pip_check_ros_ai", "exit_code": 0}
+{"label": "pip_check_venv_ai", "exit_code": 0}
+{"label": "ros_publisher_isolated", "exit_code": 1}
+ROS subscriber exit code: 1
+{"label": "mujoco_passive_isolated", "exit_code": 0}
+{"label": "vulkan_isolated", "exit_code": 0}
+{"label": "sockets_isolated_after", "exit_code": 0}

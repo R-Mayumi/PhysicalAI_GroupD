@@ -1,0 +1,9 @@
+diff --git a/.gitignore b/.gitignore
+index 35236e6..a69deb7 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,3 +1,4 @@
+ .env
+ .venv/
+ __pycache__/
++/artifacts/university_pc_reproduction/

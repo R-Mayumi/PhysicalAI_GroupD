@@ -1,0 +1,11 @@
+--- a/DTEAM_GO2_ACTION/src/adapter.py
++++ b/DTEAM_GO2_ACTION/src/adapter.py
+@@ -11,7 +11,7 @@
+ import time
+ from jsonschema import Draft202012Validator, ValidationError
+ 
+-STANDARD = Path.home() / "DTEAM_GO2_STANDARD"
++STANDARD = Path(os.environ["DTEAM_GO2_WORKSPACE"])
+ SCHEMA = STANDARD / "contracts/Go2_共通インターフェース.schema.json"
+ SKILL_PATH = STANDARD / "tools/r1_drive.py"
+ SCHEMA_HASH = "cc8a30527e19d4d46d25a16413f060fbe0d4624c6e195186b470f354d660ccfe"

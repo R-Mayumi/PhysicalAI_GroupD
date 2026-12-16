@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(sdk_cpp_smoke CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(unitree_sdk2 REQUIRED)
+add_executable(sdk_cpp_smoke main.cpp "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/unitree_sdk2/example/helloworld/HelloWorldData.cpp")
+target_include_directories(sdk_cpp_smoke PRIVATE "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/unitree_sdk2/example/helloworld")
+target_link_libraries(sdk_cpp_smoke unitree_sdk2)

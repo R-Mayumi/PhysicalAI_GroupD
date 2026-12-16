@@ -1,0 +1,1 @@
+1797297732.633460 [1]     python: selected interface "lo" is not multicast-capable: disabling multicast

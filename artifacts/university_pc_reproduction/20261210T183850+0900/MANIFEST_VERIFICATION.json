@@ -1,0 +1,20 @@
+{
+  "command": [
+    "sha256sum",
+    "--strict",
+    "-c",
+    "EVIDENCE_MANIFEST.sha256"
+  ],
+  "cwd": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900",
+  "exit_code": 0,
+  "verified_files": 1895,
+  "manifest_entries": 1895,
+  "covered_bytes": 70519686,
+  "manifest_sha256": "3ee4ea5856ace8a61d8031402eafdd710b1148f0502d0134a1e8f9397d3e51b7",
+  "excluded": [
+    "EVIDENCE_MANIFEST.sha256",
+    "MANIFEST_VERIFICATION.json"
+  ],
+  "checked_jst": "2026-12-10T18:54:08.985291+09:00",
+  "stderr": ""
+}

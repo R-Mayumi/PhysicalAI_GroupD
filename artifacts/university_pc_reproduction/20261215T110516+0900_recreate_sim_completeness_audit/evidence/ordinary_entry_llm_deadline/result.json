@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "real_local_LLM": true,
+  "normal_entry": [
+    "bash",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/RECREATE_SIM.sh",
+    "llm"
+  ],
+  "trial": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/evidence/L15/user-1797301324376968921",
+  "mailbox": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/mailboxes/user-1797301324376968921",
+  "live_owner_selected": true,
+  "closed_owner_rejected": true,
+  "stop_during_real_inference": true,
+  "stop_latency_s": 7.751100683999539,
+  "cleanup": {
+    "server_exit": 0,
+    "server_pid": 85769,
+    "server_proc_exists": false,
+    "port_listeners": [],
+    "status": "PASS"
+  },
+  "Simulator_started": false,
+  "physical_dispatches": 0
+}

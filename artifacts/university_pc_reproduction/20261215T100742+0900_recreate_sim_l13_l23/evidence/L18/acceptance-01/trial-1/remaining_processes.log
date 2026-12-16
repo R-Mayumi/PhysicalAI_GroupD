@@ -1,0 +1,3 @@
+    PID    PPID COMMAND
+      1       0 /bin/bash --noprofile --norc /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/workspaces/DTEAM_GO2_COGNITIVE/l06/stage/tools/sim_session.sh /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/workspaces/COGNITIVE_STANDARD /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L18/acceptance-01/trial-1 motion net:[4026531833]
+    415       1 ps -eo pid,ppid,args

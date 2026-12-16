@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "reason": "Royの別途明示承認なし。R2のP02本体は未再検収。",
+  "local_P01": "PASS: fresh normal entry and A02 fixtures",
+  "local_P02": "not rerun on R2; baseline static evidence preserved with missing pre-records noted",
+  "formal_motion_run": false,
+  "additional_motion_trials": 0
+}

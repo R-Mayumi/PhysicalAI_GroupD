@@ -1,0 +1,9 @@
+{
+  "checked_jst": "2026-12-10T19:52:32.208146+09:00",
+  "exit_code": 0,
+  "manifest_entries": 71,
+  "verified_files": 71,
+  "manifest_sha256": "044909f7b6a40a8193530518f94c26a2c2d2732b92e7747cfdce40fe2dde87ba",
+  "branch_and_HEAD_preserved": true,
+  "git_diff_check_exit_code": 0
+}

@@ -1,0 +1,4 @@
+host=net:[4026531833]
+isolated=net:[4026533274]
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 ::1/128 

@@ -1,0 +1,21 @@
+{
+  "executable": "/usr/bin/python3",
+  "prefix": "/usr",
+  "base_prefix": "/usr",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "packages": {
+    "numpy": null,
+    "mujoco": null,
+    "jsonschema": "4.10.3",
+    "rclpy": null,
+    "ros2cli": null,
+    "ros2launch": null,
+    "colcon-core": null,
+    "cyclonedds": null,
+    "unitree-sdk2py": null,
+    "torch": null,
+    "opencv-python": null,
+    "glfw": null,
+    "PyOpenGL": null
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "pid": 28,
+  "pgid": 28,
+  "argv": [
+    "tar",
+    "-czf",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/N01_RECREATE_NATIVE_INPUTS_R2.tar.gz",
+    "-C",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit",
+    "portable_r2_final"
+  ],
+  "started_jst": "2026-12-15T11:31:41.239766+09:00"
+}

@@ -1,0 +1,5 @@
+From https://github.com/R-Mayumi/PhysicalAI_GroupD
+ * [new branch]      第三部  -> refs/reproduction/part03
+ * [new branch]      第四部  -> refs/reproduction/part04
+ * [new branch]      第五部  -> refs/reproduction/part05
+ * [new branch]      第六部  -> refs/reproduction/part06

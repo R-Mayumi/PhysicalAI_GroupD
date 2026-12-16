@@ -1,0 +1,3 @@
+{"utc": "2026-12-15T02:12:28.068951+00:00", "kind": "answer", "id": "bad_json", "elapsed_s": 0.0016842580007505603, "finish": null, "error": "JSONDecodeError: Expecting value: line 1 column 11 (char 10)"}
+{"utc": "2026-12-15T02:12:28.070336+00:00", "kind": "answer", "id": "bad_shape", "elapsed_s": 0.0009853499977907632, "finish": null, "error": "KeyError: 'choices'"}
+{"utc": "2026-12-15T02:12:28.071486+00:00", "kind": "answer", "id": "http_error", "elapsed_s": 0.0007870049994380679, "finish": null, "error": "HTTPError: HTTP Error 503: Service Unavailable"}

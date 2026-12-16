@@ -1,0 +1,71 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/ament_cmake/cmake)
+-- Found Python3: /home/scg-hp2/miniforge3/envs/ros_ai/bin/python (found version "3.10.13") found components: Interpreter 
+-- Found controller_interface: 2.54.4 (/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/controller_interface/cmake)
+-- Found rosidl_generator_c: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found TinyXML2 via Config file: /home/scg-hp2/miniforge3/envs/ros_ai/lib/cmake/tinyxml2
+-- Checking for module 'yaml-0.1'
+--   Found yaml-0.1, version 0.2.5
+-- Found rmw_implementation_cmake: 6.1.1 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.2 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rmw_fastrtps_cpp/cmake)
+-- Found TinyXML2 via Config file: /home/scg-hp2/miniforge3/envs/ros_ai/lib/cmake/tinyxml2
+-- Found OpenSSL: /home/scg-hp2/miniforge3/envs/ros_ai/lib/libcrypto.so (found version "3.1.8")  
+-- Found TinyXML2 via Config file: /home/scg-hp2/miniforge3/envs/ros_ai/lib/cmake/tinyxml2
+-- Found FastRTPS: /home/scg-hp2/miniforge3/envs/ros_ai/include  
+-- Found TinyXML2 via Config file: /home/scg-hp2/miniforge3/envs/ros_ai/lib/cmake/tinyxml2
+-- Found TinyXML2 via Config file: /home/scg-hp2/miniforge3/envs/ros_ai/lib/cmake/tinyxml2
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found generate_parameter_library: 0.5.0 (/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/generate_parameter_library/cmake)
+-- Found parameter_traits: 0.5.0 (/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/share/parameter_traits/cmake)
+-- Found realtime_tools: 2.15.1 (/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/realtime_tools/cmake)
+-- Configuring done (1.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/imu_sensor_broadcaster
+[ 25%] Running `/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps/bin/generate_parameter_library_cpp /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/imu_sensor_broadcaster/include/imu_sensor_broadcaster/imu_sensor_broadcaster_parameters.hpp /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/dependency_sources/ros2_controllers/imu_sensor_broadcaster/src/imu_sensor_broadcaster_parameters.yaml `
+[ 50%] Creating deprecated header file /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/imu_sensor_broadcaster/include/imu_sensor_broadcaster_parameters.hpp
+[ 50%] Built target imu_sensor_broadcaster_parameters
+[ 75%] Building CXX object CMakeFiles/imu_sensor_broadcaster.dir/src/imu_sensor_broadcaster.cpp.o
+[100%] Linking CXX shared library libimu_sensor_broadcaster.so
+[100%] Built target imu_sensor_broadcaster
+-- Install configuration: "Release"
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/include/imu_sensor_broadcaster
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/include/imu_sensor_broadcaster/imu_sensor_broadcaster_parameters.hpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/imu_sensor_broadcaster.xml
+-- Up-to-date: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/include/imu_sensor_broadcaster
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/include/imu_sensor_broadcaster/imu_sensor_broadcaster
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/include/imu_sensor_broadcaster/imu_sensor_broadcaster/visibility_control.h
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/include/imu_sensor_broadcaster/imu_sensor_broadcaster/imu_sensor_broadcaster.hpp
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/libimu_sensor_broadcaster.so
+-- Set runtime path of "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/lib/libimu_sensor_broadcaster.so" to ""
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/ament_index/resource_index/package_run_dependencies/imu_sensor_broadcaster
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/ament_index/resource_index/parent_prefix_path/imu_sensor_broadcaster
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/environment/ament_prefix_path.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/environment/ament_prefix_path.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/environment/path.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/environment/path.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/local_setup.bash
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/local_setup.sh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/local_setup.zsh
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/local_setup.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/package.dsv
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/ament_index/resource_index/packages/imu_sensor_broadcaster
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/ament_index/resource_index/controller_interface__pluginlib__plugin/imu_sensor_broadcaster
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/cmake/export_imu_sensor_broadcasterExport.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/cmake/export_imu_sensor_broadcasterExport-release.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/cmake/imu_sensor_broadcasterConfig.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/cmake/imu_sensor_broadcasterConfig-version.cmake
+-- Installing: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/controls/share/imu_sensor_broadcaster/package.xml

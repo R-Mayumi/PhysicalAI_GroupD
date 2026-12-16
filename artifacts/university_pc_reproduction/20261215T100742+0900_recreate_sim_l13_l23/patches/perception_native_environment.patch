@@ -1,0 +1,9 @@
+--- a/src/isolated.sh
++++ b/src/isolated.sh
+@@ -1,5 +1,6 @@
+ #!/bin/bash
+ set -Eeuo pipefail
++source "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/scripts/native_env.sh"
+ w=$1 s=$2 c=$3 out=$4 outer=$5
+ export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 LC_ALL=C.UTF-8
+ unset ROS_HOME ROS_LOG_DIR AMENT_PREFIX_PATH COLCON_PREFIX_PATH PYTHONPATH CMAKE_PREFIX_PATH LD_LIBRARY_PATH ROS_DISTRO

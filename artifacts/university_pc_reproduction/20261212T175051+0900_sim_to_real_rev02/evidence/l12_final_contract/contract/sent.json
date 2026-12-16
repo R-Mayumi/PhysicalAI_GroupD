@@ -1,0 +1,52 @@
+{
+  "detection": [
+    {
+      "data": "{\"schema_version\":\"1.0\",\"timestamp_ns\":1797107491058506381,\"clock\":\"system\",\"frame_id\":\"map\",\"source\":\"S07-R2-fixture\",\"label\":\"試験物\",\"confidence\":0.9,\"valid\":true,\"bbox_px\":null,\"position_m\":{\"x\":1,\"y\":0,\"z\":0}}",
+      "sha256": "fc63848adfc52e4f0f72e39a95bab24ecf3b5f14e10f9b369ffd94aede7f2888"
+    },
+    {
+      "data": "{\"schema_version\":\"1.0\",\"clock\":\"system\",\"frame_id\":\"map\",\"source\":\"S07-R2-fixture\",\"label\":\"試験物\",\"confidence\":0.9,\"valid\":true,\"bbox_px\":null,\"position_m\":{\"x\":1,\"y\":0,\"z\":0}}",
+      "sha256": "ccb83165053d90693ea8647e1d57ffd01de68e6108bd3ee2189d49cfdaf1be52"
+    }
+  ],
+  "robot_state": [
+    {
+      "data": "{\"schema_version\":\"1.0\",\"timestamp_ns\":1797107491058506381,\"clock\":\"system\",\"frame_id\":\"map\",\"pose\":{\"x_m\":0,\"y_m\":0,\"yaw_rad\":0},\"velocity\":null,\"mode\":\"mock\",\"error_code\":null,\"valid\":true}",
+      "sha256": "81355e90225b17399cc51dd27b76c89a3cfb06577043af67b6527922178c2d85"
+    },
+    {
+      "data": "{\"schema_version\":\"1.0\",\"clock\":\"system\",\"frame_id\":\"map\",\"pose\":{\"x_m\":0,\"y_m\":0,\"yaw_rad\":0},\"velocity\":null,\"mode\":\"mock\",\"error_code\":null,\"valid\":true}",
+      "sha256": "c635f93f0cefb91f9bfa4743dbf3cdf46be270d3ac39def253697fb475665acc"
+    }
+  ],
+  "world_state": [
+    {
+      "data": "{\"schema_version\":\"1.0\",\"timestamp_ns\":1797107491058506381,\"clock\":\"system\",\"frame_id\":\"map\",\"robot_state\":{\"schema_version\":\"1.0\",\"timestamp_ns\":1797107491058506381,\"clock\":\"system\",\"frame_id\":\"map\",\"pose\":{\"x_m\":0,\"y_m\":0,\"yaw_rad\":0},\"velocity\":null,\"mode\":\"mock\",\"error_code\":null,\"valid\":true},\"objects\":[{\"schema_version\":\"1.0\",\"timestamp_ns\":1797107491058506381,\"clock\":\"system\",\"frame_id\":\"map\",\"source\":\"S07-R2-fixture\",\"label\":\"試験物\",\"confidence\":0.9,\"valid\":true,\"bbox_px\":null,\"position_m\":{\"x\":1,\"y\":0,\"z\":0}}],\"obstacles\":[],\"valid\":true}",
+      "sha256": "09dc6c8997cac185dbcdbcd82cca53590e5b068923ff0eecb90ec87330ab12a6"
+    },
+    {
+      "data": "{\"schema_version\":\"1.0\",\"clock\":\"system\",\"frame_id\":\"map\",\"robot_state\":{\"schema_version\":\"1.0\",\"timestamp_ns\":1797107491058506381,\"clock\":\"system\",\"frame_id\":\"map\",\"pose\":{\"x_m\":0,\"y_m\":0,\"yaw_rad\":0},\"velocity\":null,\"mode\":\"mock\",\"error_code\":null,\"valid\":true},\"objects\":[{\"schema_version\":\"1.0\",\"timestamp_ns\":1797107491058506381,\"clock\":\"system\",\"frame_id\":\"map\",\"source\":\"S07-R2-fixture\",\"label\":\"試験物\",\"confidence\":0.9,\"valid\":true,\"bbox_px\":null,\"position_m\":{\"x\":1,\"y\":0,\"z\":0}}],\"obstacles\":[],\"valid\":true}",
+      "sha256": "1b710951f03ef82a59aea895748628f82f7a16f8ebebacd663986e502c1afad8"
+    }
+  ],
+  "action_request": [
+    {
+      "data": "{\"schema_version\":\"1.0\",\"timestamp_ns\":1797107491058506381,\"clock\":\"system\",\"frame_id\":\"map\",\"request_id\":\"S07-R2-mock\",\"profile\":\"mock\",\"timeout_s\":1,\"action\":\"stand\",\"target\":{}}",
+      "sha256": "002bf4f5b53472d2ab281c0a02726b20c75b8fc2da0b6020ff26a0768bf08fe3"
+    },
+    {
+      "data": "{\"schema_version\":\"1.0\",\"clock\":\"system\",\"frame_id\":\"map\",\"request_id\":\"S07-R2-mock\",\"profile\":\"mock\",\"timeout_s\":1,\"action\":\"stand\",\"target\":{}}",
+      "sha256": "e00af3d3e1b6c8f1e207dcae9826d3040915e0ca5ace38e409a28085fd126791"
+    }
+  ],
+  "action_result": [
+    {
+      "data": "{\"schema_version\":\"1.0\",\"timestamp_ns\":1797107491058506381,\"clock\":\"system\",\"frame_id\":\"map\",\"request_id\":\"S07-R2-mock\",\"profile\":\"mock\",\"status\":\"NOT_SUPPORTED\",\"reason\":\"mock payload only\",\"elapsed_s\":0,\"measured_pose\":null,\"distance_m\":null,\"stop_confirmed\":null}",
+      "sha256": "146bc3191082d0f848d6cbe0f7d5aae44ea491b2f29c0b1f3149d5f1030f7499"
+    },
+    {
+      "data": "{\"schema_version\":\"1.0\",\"clock\":\"system\",\"frame_id\":\"map\",\"request_id\":\"S07-R2-mock\",\"profile\":\"mock\",\"status\":\"NOT_SUPPORTED\",\"reason\":\"mock payload only\",\"elapsed_s\":0,\"measured_pose\":null,\"distance_m\":null,\"stop_confirmed\":null}",
+      "sha256": "de34ca4ceabd3acb9769268a11d02e6d9c65cf7d6b093c15d80a48a92727539c"
+    }
+  ]
+}

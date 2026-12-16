@@ -1,0 +1,16 @@
+--- a/supervisor.sh
++++ b/supervisor.sh
+@@ -3,9 +3,10 @@
+ set -Eeuo pipefail
+ set -C
+ root=$1 out=$2 session=$3 outer=$4 outer_pid=$5 mode=$6
+-project=/home/spic/DTEAM_GO2_ACTION
+-e="$project/evidence/A03_R06"
+-impl="$e/implementation"
++source "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/scripts/native_env.sh"
++project="/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/DTEAM_GO2_ACTION"
++e="/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/evidence/L22"
++impl="$project/evidence/A03_R06/implementation"
+ [[ $(realpath -e "$out") == "$out" && ( "$out" == "$e/debug/$session" || "$out" == "$e/formal/$session" ) && -d "$out" ]]
+ [[ $(readlink /proc/self/ns/pid) != "$outer_pid" ]]
+ unset AMENT_PREFIX_PATH COLCON_PREFIX_PATH PYTHONPATH CMAKE_PREFIX_PATH LD_LIBRARY_PATH ROS_DISTRO

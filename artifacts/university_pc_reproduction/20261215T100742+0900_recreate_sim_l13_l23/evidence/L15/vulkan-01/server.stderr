@@ -1,0 +1,19 @@
+0.00.032.736 I srv  llama_server: initializing ...
+0.00.032.762 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.033.089 I srv  init_listene: The UI is disabled
+0.00.033.091 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.033.249 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.034.978 I srv    load_model: loading model '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/downloads/Qwen3.5-4B-Q4_K_M.gguf'
+0.02.806.285 I cmn          init: llama threadpool init, n_threads = 5
+0.06.910.843 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.06.917.920 I srv  server_run_i: model loaded
+0.06.918.196 I srv  server_on_li: listening on http://127.0.0.1:19677
+0.07.048.356 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.07.048.904 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.15.017.025 I slot print_timing: id  0 | task 0 | prompt eval time =    3179.44 ms /   278 tokens (   11.44 ms per token,    87.44 tokens per second)
+0.15.017.030 I slot print_timing: id  0 | task 0 |        eval time =    4788.62 ms /    75 tokens (   64.71 ms per token,    15.45 tokens per second)
+0.15.017.031 I slot print_timing: id  0 | task 0 |       total time =    7968.06 ms /   353 tokens
+0.15.017.037 I slot print_timing: id  0 | task 0 |    graphs reused =         73
+0.15.017.037 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.15.017.105 I slot      release: id  0 | task 0 | stop processing: n_tokens = 352, truncated = 0
+1.26.125.411 I srv    operator(): operator(): cleaning up before exit...

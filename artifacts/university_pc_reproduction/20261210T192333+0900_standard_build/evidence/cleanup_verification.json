@@ -1,0 +1,13 @@
+{
+  "matching_owned_processes_before_cleanup": [],
+  "host_listeners_equal_initial_diagnosis": true,
+  "time_status_equal_initial": true,
+  "timesync_status_equal_initial": true,
+  "isolated_contract_cleanup": {
+    "child_processes": [],
+    "tcp_udp_listeners": [],
+    "status": "PASS",
+    "scope": "owned isolated contract experiment"
+  },
+  "host_configuration_modified": false
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "rmw": "rmw_fastrtps_cpp",
+  "types": 4,
+  "messages": 12,
+  "serialize_deserialize": "PASS",
+  "canonical_fields": "PASS",
+  "cdr_padding": "recorded separately; not required identical"
+}

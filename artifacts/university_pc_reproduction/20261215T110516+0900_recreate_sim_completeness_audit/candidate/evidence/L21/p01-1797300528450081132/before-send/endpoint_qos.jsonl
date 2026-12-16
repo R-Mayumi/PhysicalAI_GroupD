@@ -1,0 +1,2 @@
+{"compatibility":"OK","durability":"VOLATILE","endpoint":"result_publisher","liveliness":"AUTOMATIC","reason":"","reliability":"RELIABLE"}
+{"compatibility":"OK","durability":"VOLATILE","endpoint":"request_subscription","liveliness":"AUTOMATIC","reason":"","reliability":"RELIABLE"}

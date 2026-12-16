@@ -1,0 +1,3 @@
+{"event":"received","logged_mono_ns":23074484896487,"raw":"{\"action\":\"forward_distance\",\"clock\":\"system\",\"frame_id\":\"odom\",\"profile\":\"simulation\",\"request_id\":\"p01-normal:fixed\",\"schema_version\":\"1.0\",\"target\":{\"distance_m\":0.5,\"duration_s\":null,\"speed_mps\":null},\"timeout_s\":27.0,\"timestamp_ns\":1797297726924145198}","received_mono_ns":23074484711982,"received_wall_ns":1797297726926424362,"session":"p01-normal"}
+{"dispatches":1,"logged_mono_ns":23074486620493,"reason":"AUTHORIZED_AND_ADMITTED","request_id":"p01-normal:fixed","session":"p01-normal","state":"reserved"}
+{"dispatches":1,"logged_mono_ns":23074497577081,"reason":"NON_MOTION_FIXTURE","request_id":"p01-normal:fixed","session":"p01-normal","state":"terminal"}

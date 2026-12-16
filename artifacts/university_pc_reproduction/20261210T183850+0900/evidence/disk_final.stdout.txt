@@ -1,0 +1,2 @@
+Filesystem     Type    1B-blocks        Used    Available Use% Mounted on
+/dev/nvme0n1p5 ext4 277534498816 51862994944 211498950656  20% /

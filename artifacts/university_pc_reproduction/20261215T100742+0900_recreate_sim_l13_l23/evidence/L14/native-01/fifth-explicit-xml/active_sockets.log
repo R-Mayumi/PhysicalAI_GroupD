@@ -1,0 +1,7 @@
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                          
+UNCONN 0      0          127.0.0.1:36740      0.0.0.0:*    users:(("python",pid=121,fd=15))
+UNCONN 0      0          127.0.0.1:46951      0.0.0.0:*    users:(("python",pid=122,fd=15))
+UNCONN 0      0          127.0.0.1:7662       0.0.0.0:*    users:(("python",pid=121,fd=12))
+UNCONN 0      0          127.0.0.1:7663       0.0.0.0:*    users:(("python",pid=121,fd=13))
+UNCONN 0      0          127.0.0.1:7664       0.0.0.0:*    users:(("python",pid=122,fd=12))
+UNCONN 0      0          127.0.0.1:7665       0.0.0.0:*    users:(("python",pid=122,fd=13))

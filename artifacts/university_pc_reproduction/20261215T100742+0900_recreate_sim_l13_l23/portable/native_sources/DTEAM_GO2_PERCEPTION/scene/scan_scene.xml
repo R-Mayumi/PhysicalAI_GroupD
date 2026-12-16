@@ -1,0 +1,11 @@
+<mujoco model="l01">
+<include file="scan_go2.xml" />
+<worldbody>
+ <geom name="floor" type="plane" size="8 8 .05" rgba=".32 .38 .45 1" />
+ <light pos="0 0 4" dir="0 0 -1" diffuse=".95 .95 .95" />
+ <camera name="l01_camera" pos="2 -3 1.8" xyaxes=".8 .6 0 -.25 .34 .9" fovy="45" />
+ <body name="l01_box" mocap="true" pos="1 2 .28">
+  <geom name="l01_obstacle" type="box" size=".14 .22 .28" rgba=".9 .32 .1 1" />
+ </body>
+</worldbody>
+</mujoco>

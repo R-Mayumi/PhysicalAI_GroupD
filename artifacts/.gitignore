@@ -1,0 +1,37 @@
+# Keep reports, checksums, patches, scripts and lightweight evidence in Git.
+# The manifests describe the complete local artifacts, including excluded files.
+
+# Downloaded or expanded workspaces, dependencies and generated environments.
+**/workspaces/
+**/build/
+**/build-*/
+**/cache/
+**/downloads/
+**/native_downloads/
+**/third_part_downloads/
+**/dependency_sources/
+**/third_part_dependency_sources/
+**/prefix/
+**/envs/
+**/site-packages/
+**/*.git/
+**/bootstrap_r2_*/
+**/portable_layout_smoke/
+**/ros_home/
+**/ros_logs/
+**/.progress.lock
+**/.simulator.lock
+
+# Model weights, distribution archives, Git bundles and raw packet captures.
+*.gguf
+*.safetensors
+*.pt
+*.onnx
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.bundle
+*.deb
+*.pcap
+*.pcapng

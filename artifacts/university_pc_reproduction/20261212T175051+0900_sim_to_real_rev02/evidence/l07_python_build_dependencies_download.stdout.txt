@@ -1,0 +1,14 @@
+Collecting typeguard==4.4.4
+  Downloading typeguard-4.4.4-py3-none-any.whl.metadata (3.3 kB)
+Collecting empy==3.3.4
+  Downloading empy-3.3.4.tar.gz (62 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Downloading typeguard-4.4.4-py3-none-any.whl (34 kB)
+Saved /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/downloads/typeguard-4.4.4-py3-none-any.whl
+Saved /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/downloads/empy-3.3.4.tar.gz
+Successfully downloaded typeguard empy

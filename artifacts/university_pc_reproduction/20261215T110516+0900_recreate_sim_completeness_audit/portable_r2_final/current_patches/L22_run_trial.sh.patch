@@ -1,0 +1,23 @@
+--- a/run_trial.sh
++++ b/run_trial.sh
+@@ -2,8 +2,9 @@
+ set -Eeuo pipefail
+ set -C
+ export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+-e=/home/spic/DTEAM_GO2_ACTION/evidence/A03_R06
+-std=/home/spic/DTEAM_GO2_STANDARD
++source "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/scripts/native_env.sh"
++e="/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L22"
++std="/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD"
+ label=$1
+ kind=$2
+ [[ $label =~ ^(a03-r06-t0[1-3]|p02-[0-9][0-9])$ && ( $kind == debug || $kind == formal ) ]]
+@@ -35,7 +36,7 @@
+ outer_pid=$(readlink /proc/self/ns/pid)
+ rc=0
+ timeout --foreground -k 45s 125s unshare --user --map-root-user --net --pid --fork --kill-child --mount-proc \
+-  /bin/bash --noprofile --norc "$e/implementation/supervisor.sh" "$std" "$out" "$session" "$outer_net" "$outer_pid" "$mode" \
++  /bin/bash --noprofile --norc "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/workspaces/DTEAM_GO2_ACTION/evidence/A03_R06/implementation/supervisor.sh" "$std" "$out" "$session" "$outer_net" "$outer_pid" "$mode" \
+   > "$out/session.log" 2>&1 || rc=$?
+ printf '%s\n' "$rc" > "$out/outer.exit"
+ {

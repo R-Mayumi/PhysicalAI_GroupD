@@ -1,0 +1,1 @@
+{"pid": 7, "argv": ["stdbuf", "-oL", "-eL", "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/workspaces/DTEAM_GO2_COGNITIVE/l06/stage/r9_mujoco_cpp/observe/build/unitree_mujoco", "-r", "go2", "-s", "l01.xml"]}

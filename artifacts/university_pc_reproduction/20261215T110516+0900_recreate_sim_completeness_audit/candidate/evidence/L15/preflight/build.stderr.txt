@@ -1,0 +1,8 @@
+gmake[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+CMake Warning at /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/llama.cpp-59b716523f1ba73be12a9f0f51eb4c072b7fa523/scripts/ui-assets.cmake:679 (message):
+  UI: no assets available - building without an embedded UI.  In a
+  disconnected environment, download the pre-built UI from a llama.cpp
+  release at https://github.com/ggml-org/llama.cpp/releases and extract to
+  ui/apps/chat/dist.
+
+

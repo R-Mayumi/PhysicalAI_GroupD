@@ -1,0 +1,2 @@
+Filesystem        1B-blocks        Used    Available Use% Mounted on
+/dev/nvme0n1p5 277534498816 53355671552 210006274048  21% /home/scg-hp2/pyhai_go2_workspace

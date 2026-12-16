@@ -1,0 +1,37 @@
+{
+  "audit_finished_jst": "2026-12-15T11:35:28.772422+09:00",
+  "requirements_mapped": 40,
+  "baseline_preserved": true,
+  "defects_fixed": [
+    "Action namespace.log STOP omission",
+    "stale ready accepted after worker exit",
+    "abnormal HTTP raw body discarded",
+    "socket timeout did not impose a total deadline"
+  ],
+  "additions": [
+    "P01 normal entry and cancellation",
+    "LLM normal entry and in-flight STOP",
+    "real HTTP80s plus drip response fixture",
+    "same-window P02 RTPS and terminal gap",
+    "fresh-root native builds",
+    "R2 portable bootstrap and source verification"
+  ],
+  "residual_recording_gaps": [
+    "original P02 immediate pre-run NTP snapshot missing",
+    "separate historical fingerprints.pre missing; existing earlier freeze is available",
+    "P02 monitor-window CPU time series not collected"
+  ],
+  "prospective_fix": "R2 P02 entry captures 64 critical file fingerprints and clock configuration pre/after; verified metadata-only",
+  "intentional_omissions": [
+    "L18 later motion trials stopped after first failure",
+    "P04 formal lacks Roy approval",
+    "R2 full cognitive/perception/P02 physical reacceptance not run",
+    "N01 actual hardware not available"
+  ],
+  "additional_Simulator_runs": 0,
+  "additional_Controller_runs": 0,
+  "additional_skill_dispatches": 0,
+  "real_robot_connections": 0,
+  "baseline_physical_results": "L18 FAIL / L20 D unfinished / P02 static measurements PASS with recording limitations",
+  "overall": "Audit and R2 lifecycle/logging repair complete; full formal/physical acceptance is not claimed"
+}

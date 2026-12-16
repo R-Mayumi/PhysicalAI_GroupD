@@ -1,0 +1,51 @@
+Evidence: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/evidence/S06/runs/run-20261213_052656.jQnc1F
+12 joints with finite state; odometer and IMU present
+[
+  {
+    "run": "run-20261213_052656.jQnc1F",
+    "stand_z_range": 0.0003,
+    "stand_xy": 0.000959,
+    "displacement_x": 0.503088,
+    "forward_at_neutral_x": 0.5005402490496635,
+    "max_y": 0.05006506008794531,
+    "forward_seconds": 4.33301488699999,
+    "stop_speed": 4.620482807134686e-05,
+    "stop_until_stand_xy": 0.017923572008614014,
+    "stop_until_final_xy": 0.021416218008904826,
+    "post_stand_observation_sec": 20.40705385000001,
+    "final_xyz": [
+      0.4351761043071747,
+      0.04410986229777336,
+      0.3902522921562195
+    ],
+    "final_rpy_deg": [
+      -0.08994168003131202,
+      -1.6085726608099618,
+      1.5279860093101632
+    ],
+    "states": 44992,
+    "inputs": 10687,
+    "average_state_hz": 999.7893371578492,
+    "median_spacing_ms": 0.9953750004569883,
+    "record_duration_sec": 45.000479928999994,
+    "packet": {
+      "frames": 234700,
+      "rtps": 233624,
+      "non_loopback": [],
+      "multicast_captured_on_lo": {
+        "127.0.0.1 -> 239.255.0.1": 264,
+        "0.0.0.0 -> 224.0.0.22": 3
+      },
+      "drops": 0
+    },
+    "gates": {
+      "ENV-04": true,
+      "ENV-05": true,
+      "ENV-06": true,
+      "ENV-07": true,
+      "ENV-08": true
+    }
+  }
+]
+{"result": "PASS", "exit_code": 0, "forward_stop_reason": "TARGET_REACHED", "final_failure_reason": null, "failed_gates": [], "gate_results": {"ENV-04": true, "ENV-05": true, "ENV-06": true, "ENV-07": true, "ENV-08": true}, "distance_x_m": 0.503088, "trace_x_max_m": 0.5295326039195061, "max_y_m": 0.05006506008794531, "forward_seconds": 4.33301488699999, "stop_max_horizontal_speed_m_s": 4.620482807134686e-05, "last_observed_fsm": "fixed stand", "physical_stand_observed": true, "last_second_state_gap_s": 0.0013111130001561833, "final_trace_pose": {"x": 0.4351761043071747, "y": 0.04410986229777336, "z": 0.3902522921562195, "roll_deg": -0.08994168003131202, "pitch_deg": -1.6085726608099618, "yaw_deg": 1.5279860093101632}, "evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/evidence/S06/runs/run-20261213_052656.jQnc1F"}
+Run /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/evidence/S06/runs/run-20261213_052656.jQnc1F exit=0

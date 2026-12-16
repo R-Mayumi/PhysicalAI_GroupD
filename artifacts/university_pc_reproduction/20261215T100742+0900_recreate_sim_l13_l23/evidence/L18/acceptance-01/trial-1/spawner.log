@@ -1,0 +1,4 @@
+[INFO] [1797298433.325534272] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[INFO] [1797298433.333525409] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [1797298433.811241099] [spawner_unitree_guide_controller]: [94mLoaded [1munitree_guide_controller[0m
+[INFO] [1797298433.815488078] [spawner_unitree_guide_controller]: [92mConfigured and activated [1munitree_guide_controller[0m

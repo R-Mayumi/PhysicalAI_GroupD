@@ -1,0 +1,16 @@
+--- a/scripts/native_entry.py
++++ b/scripts/native_entry.py
+@@ -33,8 +33,11 @@
+ if a.command=='stop':
+     for d in (ROOT/'mailboxes').iterdir():
+         if (d/'ready').exists() and not (d/'done').exists():(d/'done').touch()
+-    for d in (ROOT/'evidence').rglob('isolation.json'):
+-        if not (d.parent/'outer.exit').exists() and not (d.parent/'cleanup.json').exists():(d.parent/'stop.request').touch()
++    # Original Action P01/P02 supervisors publish namespace.log, rather than isolation.json.
++    directories={p.parent for pattern in ['isolation.json','namespace.log'] for p in (ROOT/'evidence').rglob(pattern)}
++    for directory in directories:
++        if any((directory/name).exists() for name in ['outer.exit','cleanup.json','cleanup.exit','status.exit','exit_code','inner.exit']):continue
++        (directory/'stop.request').touch()
+     print('Owned candidate stop markers written. Check each new cleanup report.');raise SystemExit(0)
+ if a.command=='llm':raise SystemExit(execute(['/usr/bin/python3','-B',ROOT/'scripts/llm_host.py','--trial','user-'+str(time.time_ns())]))
+ lock=(ROOT/'.simulator.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

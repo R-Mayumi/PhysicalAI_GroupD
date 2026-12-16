@@ -1,0 +1,18 @@
+--- a/workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh
++++ b/workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh
+@@ -106,6 +106,7 @@
+ grep -q 'listening on lo' "$out/capture.log"
+ run_case() {
+   local name=$1 mode=$2 expected=$3 flag=$4 target="$out/$1" actual=0
++  [[ ! -e $out/stop.request ]] || exit 130
+   mkdir "$target"
+   if [[ "$mode" == fixture ]]; then
+     "$python" - "$target" "$outer_net" "$outer_pid" <<'PYINNER'
+@@ -148,6 +149,7 @@
+   [[ $mode != fixture ]] || client_mode=fixture
+   "$python" -u "$i/client.py" "$target" "p01-$name" "$outer_net" "$outer_pid" --mode "$client_mode" "${args[@]}" \
+     > "$target/client.log" 2>&1 || actual=$?
++  [[ ! -e $out/stop.request ]] || exit 130
+   printf '%s\n' "$actual" > "$target/client.exit"
+   if [[ -n $peer ]]; then
+     kill -TERM "$peer"

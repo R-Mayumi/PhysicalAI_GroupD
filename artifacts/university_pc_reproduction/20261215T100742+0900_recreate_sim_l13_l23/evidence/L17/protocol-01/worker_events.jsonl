@@ -1,0 +1,6 @@
+{"utc": "2026-12-15T01:30:08.335350+00:00", "kind": "answer", "id": "normal", "elapsed_s": 7.196500155259855e-05, "finish": "stop", "error": null}
+{"utc": "2026-12-15T01:30:08.335708+00:00", "kind": "preexisting_id_rejected", "id": "old-answer"}
+{"utc": "2026-12-15T01:30:08.335871+00:00", "kind": "preexisting_id_rejected", "id": "old-started"}
+{"utc": "2026-12-15T01:30:08.336081+00:00", "kind": "invalid_request", "id": "invalid-json", "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+{"utc": "2026-12-15T01:30:08.336332+00:00", "kind": "answer", "id": "http-timeout", "elapsed_s": 3.678899884107523e-05, "finish": null, "error": "TimeoutError: L17 injected HTTP timeout fixture, no inference"}
+{"utc": "2026-12-15T01:30:08.336587+00:00", "kind": "answer", "id": "abnormal-http", "elapsed_s": 3.1768999178893864e-05, "finish": null, "error": "KeyError: 'choices'"}

@@ -1,0 +1,12 @@
+{
+  "pid": 3,
+  "pgid": 3,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/workspaces/DTEAM_GO2_ACTION/evidence/A03_R06/implementation/wire_check.py",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/evidence/L22/debug/p02-01-2bcf758d",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T100742+0900_recreate_sim_l13_l23/workspaces/DTEAM_GO2_ACTION/evidence/A03_R05/implementation/analyze.py"
+  ],
+  "started_jst": "2026-12-15T11:07:45.575119+09:00"
+}

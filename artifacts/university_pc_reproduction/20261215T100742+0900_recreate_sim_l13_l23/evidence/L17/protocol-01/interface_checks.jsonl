@@ -1,0 +1,9 @@
+{"kind": "offline_parser_rejection", "test": "malformed_json", "raw": "{", "decision": "REJECTED", "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "dispatched": false}
+{"kind": "offline_parser_rejection", "test": "unknown_skill", "raw": "{\"skill_id\":\"TURN_090\",\"reason_summary\":\"観測\",\"expected_effect\":\"前進を提案\"}", "decision": "REJECTED", "reason": "UNKNOWN_SKILL", "dispatched": false}
+{"kind": "offline_parser_rejection", "test": "extra_parameters", "raw": "{\"skill_id\":\"FORWARD_050\",\"reason_summary\":\"観測\",\"expected_effect\":\"前進を提案\",\"parameters\":{\"distance_m\":1}}", "decision": "REJECTED", "reason": "INVALID_FIELDS", "dispatched": false}
+{"kind": "offline_parser_rejection", "test": "missing_field", "raw": "{\"skill_id\":\"WAIT\",\"reason_summary\":\"観測\"}", "decision": "REJECTED", "reason": "INVALID_FIELDS", "dispatched": false}
+{"kind": "offline_parser_rejection", "test": "empty_rationale", "raw": "{\"skill_id\":\"FORWARD_050\",\"reason_summary\":\" \",\"expected_effect\":\"前進を提案\"}", "decision": "REJECTED", "reason": "INVALID_TEXT", "dispatched": false}
+{"kind": "offline_parser_rejection", "test": "duplicate_id", "raw": "{\"skill_id\":\"FORWARD_050\",\"reason_summary\":\"観測\",\"expected_effect\":\"前進を提案\",\"skill_id\":\"WAIT\"}", "decision": "REJECTED", "reason": "DUPLICATE_KEY", "dispatched": false}
+{"kind": "offline_binding", "skill": "FORWARD_050", "request": {"schema_version": "1.0", "timestamp_ns": 1797298208262056594, "clock": "system", "frame_id": "odom", "request_id": "l06-contract-unit:FORWARD_050", "profile": "simulation", "timeout_s": 27, "action": "forward_distance", "target": {"distance_m": 0.5, "duration_s": null, "speed_mps": null}}, "dispatched": false}
+{"kind": "offline_binding", "skill": "WAIT", "request": null, "dispatched": false}
+{"kind": "offline_binding", "skill": "TASK_COMPLETE", "request": null, "dispatched": false}

@@ -1,0 +1,9 @@
+[ 12%] Building CXX object CMakeFiles/unitree_mujoco.dir/mujoco/simulate/glfw_adapter.cc.o
+[ 25%] Building CXX object CMakeFiles/unitree_mujoco.dir/mujoco/simulate/glfw_dispatch.cc.o
+[ 37%] Building CXX object CMakeFiles/unitree_mujoco.dir/mujoco/simulate/platform_ui_adapter.cc.o
+[ 50%] Building CXX object CMakeFiles/unitree_mujoco.dir/mujoco/simulate/simulate.cc.o
+[ 62%] Building CXX object CMakeFiles/unitree_mujoco.dir/src/joystick/joystick.cc.o
+[ 75%] Building CXX object CMakeFiles/unitree_mujoco.dir/src/lodepng/lodepng.cpp.o
+[ 87%] Building CXX object CMakeFiles/unitree_mujoco.dir/src/main.cc.o
+[100%] Linking CXX executable unitree_mujoco
+[100%] Built target unitree_mujoco

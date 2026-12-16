@@ -1,0 +1,3 @@
+    PID    PPID COMMAND
+      1       0 /bin/bash --noprofile --norc /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh net:[4026531833] pid:[4026531836]
+    154       1 ps -eo pid,ppid,args

@@ -1,0 +1,27 @@
+{
+  "created_jst": "2026-12-15T10:33:41.752981+09:00",
+  "campaign": "acceptance-01",
+  "motion_trials": [
+    "trial-1",
+    "trial-2",
+    "trial-3"
+  ],
+  "rejection_trials": [
+    "safety-1"
+  ],
+  "rules": "three independent initializations; >=2/3 closed-loop completions; no replacement trials; any physical anomaly stops later motion",
+  "distance_basis": "start-relative world-X delta",
+  "physical_criteria": {
+    "dx_m": [
+      0.5,
+      0.53
+    ],
+    "max_y_m": 0.1,
+    "forward_s": 8,
+    "stop_speed_m_s": 0.01,
+    "freshness_s": 0.6
+  },
+  "real_robot_connected": false,
+  "p04_authorized": false,
+  "known_g04": "FAIL retained; natural-language constraint and completed-goal reentry not enforced"
+}

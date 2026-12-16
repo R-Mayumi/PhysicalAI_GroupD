@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "rmw": "rmw_cyclonedds_cpp",
+  "types": 4,
+  "messages": 12,
+  "serialize_deserialize": "PASS",
+  "canonical_fields": "PASS",
+  "isolation": "ROS_LOCALHOST_ONLY=1 inserts lo; external routes absent",
+  "cdr_padding": "not a required identity contract; raw hashes preserved"
+}

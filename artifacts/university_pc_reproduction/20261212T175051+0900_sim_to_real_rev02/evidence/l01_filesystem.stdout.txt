@@ -1,0 +1,2 @@
+TARGET                            SOURCE                                            FSTYPE OPTIONS
+/home/scg-hp2/pyhai_go2_workspace /dev/nvme0n1p5[/home/scg-hp2/pyhai_go2_workspace] ext4   rw,nosuid,nodev,relatime

@@ -1,0 +1,15 @@
+model_path: test/gesture_recognizer.task
+net_if: null
+
+stop_size: null
+max_forward_speed_mps: 0.10
+slowdown_start_ratio: 0.50
+
+yaw_gain: 0.70
+max_yaw_speed_rad_s: 0.30
+yaw_deadband: 0.03
+
+min_gesture_score: 0.80
+confirm_seconds: 0.50
+max_frame_age_seconds: 0.35
+max_state_age_seconds: 0.50

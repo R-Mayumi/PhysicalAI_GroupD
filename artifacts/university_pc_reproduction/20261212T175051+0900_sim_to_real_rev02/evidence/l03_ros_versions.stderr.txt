@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<string>", line 1, in <dictcomp>
+  File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/xml/etree/ElementTree.py", line 1222, in parse
+    tree.parse(source, parser)
+  File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/xml/etree/ElementTree.py", line 569, in parse
+    source = open(source, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: '/home/scg-hp2/miniforge3/envs/ros_ai/share/fastrtps/package.xml'

@@ -1,0 +1,1 @@
+New wrapper only: COGNITIVE_STANDARD/env/ros.sh sources sealed third-part absolute entry. Directory symlink + Bash logical cd otherwise computes new session, where inherited prefixes do not exist.

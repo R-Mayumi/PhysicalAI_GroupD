@@ -1,0 +1,17 @@
+SIM_START.sh: OK
+SIM_STOP.sh: OK
+SIM_VERIFY.sh: OK
+PhysicalAI_GroupD/simulation/GO2_VERIFY.sh: FAILED open or read
+env/cyclonedds-loopback.xml: OK
+env/dds.sh: OK
+env/fastdds-loopback.xml: OK
+env/ros.sh: OK
+env/sdk.sh: OK
+tools/sim_session.sh: OK
+tools/r1_drive.py: OK
+tools/r1_observe.py: OK
+tools/sim_acceptance.py: OK
+tools/sim_capture.py: OK
+tools/sim_interface_probe.py: OK
+tools/sim_measure_rtf.py: OK
+tools/sim_result.py: OK

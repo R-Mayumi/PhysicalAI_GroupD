@@ -1,0 +1,24 @@
+{
+  "measured_jst": "2026-12-13T05:37:11.861887+09:00",
+  "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+  "kernel": {
+    "system": "Linux",
+    "node": "scg-HP2",
+    "release": "7.0.0-42-generic",
+    "version": "#42~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Oct 19 14:43:01 UTC 2",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "memory": {
+    "MemTotal": "14065784 kB",
+    "MemAvailable": "10718720 kB",
+    "SwapTotal": "4194300 kB",
+    "SwapFree": "4193860 kB"
+  },
+  "disk": {
+    "total": 277534498816,
+    "used": 56846454784,
+    "free": 206515490816
+  }
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "path": "SIM_START.sh",
+    "expected_original_sha256": "7b0d1a16b1726e149d00504f4b5566ffd6f4d9e83ac92c7d45932b9af76e0ec9",
+    "native_sha256": "7b0d1a16b1726e149d00504f4b5566ffd6f4d9e83ac92c7d45932b9af76e0ec9",
+    "original_match": true
+  },
+  {
+    "path": "SIM_STOP.sh",
+    "expected_original_sha256": "3c7ffe73954428029288f64163b0fc9ec3cc082e1da1fbcd4e3706001362a5c7",
+    "native_sha256": "3c7ffe73954428029288f64163b0fc9ec3cc082e1da1fbcd4e3706001362a5c7",
+    "original_match": true
+  },
+  {
+    "path": "SIM_VERIFY.sh",
+    "expected_original_sha256": "59e356e35fe515625d608c028a52dbb3e09149c29e72750f60645e950bcf48c4",
+    "native_sha256": "59e356e35fe515625d608c028a52dbb3e09149c29e72750f60645e950bcf48c4",
+    "original_match": true
+  },
+  {
+    "path": "PhysicalAI_GroupD/simulation/GO2_VERIFY.sh",
+    "expected_original_sha256": "ff84773e21570bcc7be7e94422f74895c6d76b247698ec8e0f43c681528b5611",
+    "native_sha256": "9eb545a0b4c55bbc53fcbb0022f6c496045b9db48a45521c226ba78650ccd474",
+    "original_match": false
+  },
+  {
+    "path": "env/cyclonedds-loopback.xml",
+    "expected_original_sha256": "9b824df95377ac65d20744c4d11d0e498ab6e6bfe2ddfab4ee5b0850e2386172",
+    "native_sha256": "9b824df95377ac65d20744c4d11d0e498ab6e6bfe2ddfab4ee5b0850e2386172",
+    "original_match": true
+  },
+  {
+    "path": "env/dds.sh",
+    "expected_original_sha256": "9e5a40f5738f9ff2a2eedfdcc5a99fc1cb7b0fafd4d72a6e010e43ee1ff8b668",
+    "native_sha256": "9e5a40f5738f9ff2a2eedfdcc5a99fc1cb7b0fafd4d72a6e010e43ee1ff8b668",
+    "original_match": true
+  },
+  {
+    "path": "env/fastdds-loopback.xml",
+    "expected_original_sha256": "aa43647262a0e86bff64a98cb142bdf7968126ac7a0983ae5a91b081d25a57e0",
+    "native_sha256": "aa43647262a0e86bff64a98cb142bdf7968126ac7a0983ae5a91b081d25a57e0",
+    "original_match": true
+  },
+  {
+    "path": "env/ros.sh",
+    "expected_original_sha256": "30c104003edbbd6f1759309eb01620d65d9e04effe88d7fe10fcb5db48444707",
+    "native_sha256": "b7fdedfeccc28040722106d8089a2b9744382a59a4c5e24f14fa8dc49092df1e",
+    "original_match": false
+  },
+  {
+    "path": "env/sdk.sh",
+    "expected_original_sha256": "63c4f2602eb508d05a6a915b129d9df62dfcda39ffae1cb1b0ca5cf3f901655f",
+    "native_sha256": "63c4f2602eb508d05a6a915b129d9df62dfcda39ffae1cb1b0ca5cf3f901655f",
+    "original_match": true
+  },
+  {
+    "path": "tools/sim_session.sh",
+    "expected_original_sha256": "a8f97cf2703beea1d83689a3d1755fe866ecd410505d34737637727e0a0a706c",
+    "native_sha256": "a8f97cf2703beea1d83689a3d1755fe866ecd410505d34737637727e0a0a706c",
+    "original_match": true
+  },
+  {
+    "path": "tools/r1_drive.py",
+    "expected_original_sha256": "6d4a13bd0234f327b882074bd335db44973d639154bbf3da5f21321ed172d1c1",
+    "native_sha256": "6d4a13bd0234f327b882074bd335db44973d639154bbf3da5f21321ed172d1c1",
+    "original_match": true
+  },
+  {
+    "path": "tools/r1_observe.py",
+    "expected_original_sha256": "65315448cb6781f4fb2575984a9c48f565371392e5ae40c5e0b48d8890eb056d",
+    "native_sha256": "65315448cb6781f4fb2575984a9c48f565371392e5ae40c5e0b48d8890eb056d",
+    "original_match": true
+  },
+  {
+    "path": "tools/sim_acceptance.py",
+    "expected_original_sha256": "759202399158def80d4de5c923600295482dbee1e7a9a447ae8b3ad2c83987c3",
+    "native_sha256": "759202399158def80d4de5c923600295482dbee1e7a9a447ae8b3ad2c83987c3",
+    "original_match": true
+  },
+  {
+    "path": "tools/sim_capture.py",
+    "expected_original_sha256": "b9a2647c67137f91a5be4360af3189ac9efe0aeb2059997fde15ec58d3b79d61",
+    "native_sha256": "b9a2647c67137f91a5be4360af3189ac9efe0aeb2059997fde15ec58d3b79d61",
+    "original_match": true
+  },
+  {
+    "path": "tools/sim_interface_probe.py",
+    "expected_original_sha256": "b5a2c2a76350bc9c818dbbd0282b48fde7a2afb6dbd59aea5a2585a824cdcf08",
+    "native_sha256": "b5a2c2a76350bc9c818dbbd0282b48fde7a2afb6dbd59aea5a2585a824cdcf08",
+    "original_match": true
+  },
+  {
+    "path": "tools/sim_measure_rtf.py",
+    "expected_original_sha256": "2484638cabd09fdaff10d0b3e76de1ea9d04f102e6e66c9cc21cd3bb2daecc26",
+    "native_sha256": "2484638cabd09fdaff10d0b3e76de1ea9d04f102e6e66c9cc21cd3bb2daecc26",
+    "original_match": true
+  },
+  {
+    "path": "tools/sim_result.py",
+    "expected_original_sha256": "a8fdce67e74e04a182a3cc76e027b943c1536184487c82a10b8749bd436ecc88",
+    "native_sha256": "a8fdce67e74e04a182a3cc76e027b943c1536184487c82a10b8749bd436ecc88",
+    "original_match": true
+  }
+]

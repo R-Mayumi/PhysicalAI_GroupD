@@ -1,0 +1,57 @@
+{
+  "underlay": "/home/scg-hp2/miniforge3/envs/ros_ai",
+  "packages": [
+    {
+      "package": "controller_manager",
+      "installed": false,
+      "version": null
+    },
+    {
+      "package": "ros2_control",
+      "installed": false,
+      "version": null
+    },
+    {
+      "package": "controller_interface",
+      "installed": false,
+      "version": null
+    },
+    {
+      "package": "hardware_interface",
+      "installed": false,
+      "version": null
+    },
+    {
+      "package": "joint_state_broadcaster",
+      "installed": false,
+      "version": null
+    },
+    {
+      "package": "imu_sensor_broadcaster",
+      "installed": false,
+      "version": null
+    },
+    {
+      "package": "backward_ros",
+      "installed": false,
+      "version": null
+    },
+    {
+      "package": "kdl_parser",
+      "installed": true,
+      "version": "2.6.4"
+    },
+    {
+      "package": "xacro",
+      "installed": false,
+      "version": null
+    },
+    {
+      "package": "robot_state_publisher",
+      "installed": true,
+      "version": "3.0.2"
+    }
+  ],
+  "host_configuration_changed": false,
+  "Guide_Controller_build": "BLOCKED: required ros2_control packages absent"
+}

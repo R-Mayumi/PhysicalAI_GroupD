@@ -1,0 +1,5 @@
+{"utc": "2026-12-15T02:22:05.742121+00:00", "kind": "answer", "id": "bad_json", "elapsed_s": 0.0016773460010881536, "finish": null, "error": "JSONDecodeError: Expecting value: line 1 column 11 (char 10)"}
+{"utc": "2026-12-15T02:22:05.743317+00:00", "kind": "answer", "id": "bad_shape", "elapsed_s": 0.0008057359991653357, "finish": null, "error": "KeyError: 'choices'"}
+{"utc": "2026-12-15T02:22:05.744261+00:00", "kind": "answer", "id": "http_error", "elapsed_s": 0.0005984759991406463, "finish": null, "error": "HTTPError: HTTP Error 503: Service Unavailable"}
+{"utc": "2026-12-15T02:22:05.745307+00:00", "kind": "answer", "id": "normal", "elapsed_s": 0.0006761120021110401, "finish": "stop", "error": null}
+{"utc": "2026-12-15T02:23:25.746977+00:00", "kind": "answer", "id": "timeout", "elapsed_s": 80.00081805900118, "finish": null, "error": "TimeoutError: HTTP total deadline exceeded (80s)"}

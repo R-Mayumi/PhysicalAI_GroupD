@@ -1,0 +1,93 @@
+[
+  {
+    "package": "DTEAM_GO2_COGNITIVE",
+    "path": "l06/live.py",
+    "original_sha256": "dd0f2f470dd777b275ec0f410b4f28634207304b1f85c7fa71296256f81a5af1",
+    "native_sha256": "2d01a664c31f432581125ab684cccf2a2339a73d28d61822446c3d12ac5ae2c5",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_COGNITIVE",
+    "path": "l06/stage/tools/sim_session.sh",
+    "original_sha256": "31a9f06ea4ffe7954a312c465ba86c5c02d1c939426033f1756e82f5a07a0a9a",
+    "native_sha256": "d23541d0ebb27cff2af2861b79fde2e585d72ff131c7ff2b0f556eae6c51f491",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_COGNITIVE",
+    "path": "l06/viewer.py",
+    "original_sha256": "64c544317bd0aa40a3f267c1458bf0a6a6373b7006f84b423d9567488b49be8b",
+    "native_sha256": "c83ec60621a0a555c4e6acd5c94b77720dc68514c834fa2593306eecd9f5b5e4",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_COGNITIVE",
+    "path": "l07/gate_replay.py",
+    "original_sha256": "17ba27b7a1c4d05103bcec2d23484f04e8a7e72c96d3da9facf5f4e68b9e53eb",
+    "native_sha256": "bf1124b3e781033d8192ad19dc875feef616d1592bec7719f7836152ebba9e2e",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_PERCEPTION",
+    "path": "src/isolated.sh",
+    "original_sha256": "54e494d9dcb0f14bba7867e1059c2e7d866eff15937506ce17addc722e851b8a",
+    "native_sha256": "30f745a41c496a948540a69f73d027590879ce456f1de938f8df1d9ddf8b4992",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_PERCEPTION",
+    "path": "src/transport.py",
+    "original_sha256": "ca2a7be34197ebf4852cfe5e30893e345eec4f191838684986a0caef3e039eb6",
+    "native_sha256": "c9c87f4466a92954bcc15d42e4efdf6c94bfde2c2fb83b6976855bae9e4b375c",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_ACTION",
+    "path": "evidence/A03_R04/implementation/p01.sh",
+    "original_sha256": "817bc05479e40d548ab5768cfe0dd62f3d332c162450f016dc28f07671f941a3",
+    "native_sha256": "9a3c2700e688a91355fcab563abea9dca4f772ac1a3f77f01734457b335b30c7",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_ACTION",
+    "path": "evidence/A03_R06/implementation/run_trial.sh",
+    "original_sha256": "99f9881f6bbd7502183fe0e7da2b375e37cd1a1ae6963d4cca5d6e1f731b847c",
+    "native_sha256": "723f25100436437e73f41a7c57645ca78addf9d0e9d2532a2cb826d9050d5ee0",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_ACTION",
+    "path": "evidence/A03_R06/implementation/supervisor.sh",
+    "original_sha256": "8b0afdd42c5809de2335bab2ac88d2706c5a043ab96a333c4ac44e2e682c88b4",
+    "native_sha256": "244319af933ec0465189cdb82d9ff27f1221c21e96a0212efb53882c59e5d133",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_ACTION",
+    "path": "src/adapter.py",
+    "original_sha256": "d97c85ecb88b588c38b965bb71ebfc208747715e504ba6eb6682099232e5386a",
+    "native_sha256": "f9b34339e767a604436501cf7a479e64a61194685b0c4a5018edd0044ebf01c5",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_ACTION",
+    "path": "src/executors.py",
+    "original_sha256": "8ec507486f09a913eb117dcd04a5576cf7cc05a8fb07cf370b8c2f964ccc12e3",
+    "native_sha256": "a6e73085ecd5ac16040e84c3f590dfb27fbcd522ddf589a9ea037d0eb981ff5a",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_ACTION",
+    "path": "src/ros_node.py",
+    "original_sha256": "f3e258caea655a43a9819aa478c939390a748293e539474097954d91e1943b94",
+    "native_sha256": "4be80db56e4f9088c37c6fd627d6422b99f6a87ed8924c6c64b19a9255df3f56",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  },
+  {
+    "package": "DTEAM_GO2_ACTION",
+    "path": "tests/run_isolated.sh",
+    "original_sha256": "7cf8e1cc9c5d8f61839277a46c506f6c2454d9589f1695be5c1ea96e4445ca48",
+    "native_sha256": "e6bde5c1fea194710d3bf459d779d86b0a014d9eefc1daa6f9f367670e21af02",
+    "meaning": "native path/interpreter/ABI/window compatibility; see patches"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "path": "workspaces/DTEAM_GO2_ACTION/src/adapter.py",
+    "before_sha256": "d97c85ecb88b588c38b965bb71ebfc208747715e504ba6eb6682099232e5386a",
+    "after_sha256": "f9b34339e767a604436501cf7a479e64a61194685b0c4a5018edd0044ebf01c5",
+    "patch": "patches/DTEAM_GO2_ACTION__src__adapter.py.patch"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_ACTION/src/ros_node.py",
+    "before_sha256": "f3e258caea655a43a9819aa478c939390a748293e539474097954d91e1943b94",
+    "after_sha256": "4be80db56e4f9088c37c6fd627d6422b99f6a87ed8924c6c64b19a9255df3f56",
+    "patch": "patches/DTEAM_GO2_ACTION__src__ros_node.py.patch"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_PERCEPTION/src/transport.py",
+    "before_sha256": "ca2a7be34197ebf4852cfe5e30893e345eec4f191838684986a0caef3e039eb6",
+    "after_sha256": "c9c87f4466a92954bcc15d42e4efdf6c94bfde2c2fb83b6976855bae9e4b375c",
+    "patch": "patches/DTEAM_GO2_PERCEPTION__src__transport.py.patch"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_ACTION/src/executors.py",
+    "before_sha256": "8ec507486f09a913eb117dcd04a5576cf7cc05a8fb07cf370b8c2f964ccc12e3",
+    "after_sha256": "a6e73085ecd5ac16040e84c3f590dfb27fbcd522ddf589a9ea037d0eb981ff5a",
+    "patch": "patches/DTEAM_GO2_ACTION__src__executors.py.patch"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_COGNITIVE/l06/live.py",
+    "before_sha256": "dd0f2f470dd777b275ec0f410b4f28634207304b1f85c7fa71296256f81a5af1",
+    "after_sha256": "2d01a664c31f432581125ab684cccf2a2339a73d28d61822446c3d12ac5ae2c5",
+    "patch": "patches/DTEAM_GO2_COGNITIVE__l06__live.py.patch"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/p01.sh",
+    "before_sha256": "817bc05479e40d548ab5768cfe0dd62f3d332c162450f016dc28f07671f941a3",
+    "after_sha256": "9a3c2700e688a91355fcab563abea9dca4f772ac1a3f77f01734457b335b30c7",
+    "patch": "patches/DTEAM_GO2_ACTION__evidence__A03_R04__implementation__p01.sh.patch"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_ACTION/tests/run_isolated.sh",
+    "before_sha256": "7cf8e1cc9c5d8f61839277a46c506f6c2454d9589f1695be5c1ea96e4445ca48",
+    "after_sha256": "e6bde5c1fea194710d3bf459d779d86b0a014d9eefc1daa6f9f367670e21af02",
+    "patch": "patches/DTEAM_GO2_ACTION__tests__run_isolated.sh.patch"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "prepare_native",
+    "issue": "A01 fixture directory already exists",
+    "resolution": "Preserved the received examples, checked identical hashes, made path-port edits idempotent; no generated example replaced originals."
+  },
+  {
+    "stage": "P01 initial launch",
+    "issue": "Output parent directory absent; mkdir failed before namespace/ROS",
+    "resolution": "Created only the new evidence parent, retained p01-02 logs; no physical activity occurred."
+  },
+  {
+    "stage": "progress_checks",
+    "issue": "Fixture glob also matched fixture-entry log directory",
+    "resolution": "Selected the actual fixture directory by its exit_code file; original tests unchanged."
+  },
+  {
+    "stage": "L17 safety-01/02",
+    "issue": "Composite symlink logical root mismatch in ROS and then DDS entry",
+    "resolution": "Two real-path wrappers; safety-03 passed. Failed logs/namespace exit retained."
+  },
+  {
+    "stage": "L15 initial metadata",
+    "issue": "Archive build inherited parent repository version",
+    "resolution": "Recorded verified archive full commit in metadata only; rebuilt and retained both runs."
+  },
+  {
+    "stage": "L18/L20 acceptance",
+    "issue": "Measured distance below lower bound / incomplete model response",
+    "resolution": "No numerical/prompt/skill/model changes and no replacement acceptance trials."
+  }
+]

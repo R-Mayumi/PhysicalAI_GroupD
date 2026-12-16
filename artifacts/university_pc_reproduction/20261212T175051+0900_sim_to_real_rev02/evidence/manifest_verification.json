@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checked_jst": "2026-12-13T05:46:31.291815+09:00",
+  "manifests": [
+    {
+      "manifest": "RUNTIME_CANDIDATE_MANIFEST.sha256",
+      "manifest_sha256": "5c35496a1f1d65b022bd3a005703305fd2f07a3b1596b5c25eba435e0163ddf8",
+      "files": 4487,
+      "exit_code": 0,
+      "verified_ok_lines": 4487
+    },
+    {
+      "manifest": "EVIDENCE_MANIFEST.sha256",
+      "manifest_sha256": "2babcdf503144b90f9bb59aa20ada2843c011439898aef257f3cb474d220d481",
+      "files": 838,
+      "exit_code": 0,
+      "verified_ok_lines": 838
+    }
+  ],
+  "appendable_files_excluded": [
+    "LOOP_STATUS.md",
+    "loop_results.json",
+    "evidence/commands.jsonl"
+  ],
+  "immutable_checkpoint_snapshot": "evidence/final_checkpoint_snapshot",
+  "closing_records_excluded": [
+    "evidence/manifest_verification.json",
+    "evidence/final_handover.json"
+  ]
+}

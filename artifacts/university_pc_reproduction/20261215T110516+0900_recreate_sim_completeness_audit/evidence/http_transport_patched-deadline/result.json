@@ -1,0 +1,65 @@
+{
+  "mode": "patched-deadline",
+  "status": "PASS",
+  "fixture_only": true,
+  "source_sha256": "76b00ee270b4b118fbd2c2ac951244b6418c5ad678bbbdddd93241ab36742d53",
+  "results": [
+    {
+      "case": "bad_json",
+      "elapsed_s": 0.0021844799994141795,
+      "error": "JSONDecodeError: Expecting value: line 1 column 11 (char 10)",
+      "finish": null,
+      "raw_preserved": true,
+      "http_status": null,
+      "real_network": true,
+      "LLM_inference": false,
+      "duplicate_reissued": false
+    },
+    {
+      "case": "bad_shape",
+      "elapsed_s": 0.0010533919994486496,
+      "error": "KeyError: 'choices'",
+      "finish": null,
+      "raw_preserved": true,
+      "http_status": null,
+      "real_network": true,
+      "LLM_inference": false,
+      "duplicate_reissued": false
+    },
+    {
+      "case": "http_error",
+      "elapsed_s": 0.0008314650003740098,
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "finish": null,
+      "raw_preserved": true,
+      "http_status": 503,
+      "real_network": true,
+      "LLM_inference": false,
+      "duplicate_reissued": false
+    },
+    {
+      "case": "normal",
+      "elapsed_s": 0.0009400390008522663,
+      "error": null,
+      "finish": "stop",
+      "raw_preserved": null,
+      "http_status": null,
+      "real_network": true,
+      "LLM_inference": false,
+      "duplicate_reissued": false
+    },
+    {
+      "case": "timeout",
+      "elapsed_s": 80.00158803700106,
+      "error": "TimeoutError: HTTP total deadline exceeded (80s)",
+      "finish": null,
+      "raw_preserved": null,
+      "http_status": null,
+      "real_network": true,
+      "LLM_inference": false,
+      "duplicate_reissued": false
+    }
+  ],
+  "real_80_second_timeout": true,
+  "Simulator_started": false
+}

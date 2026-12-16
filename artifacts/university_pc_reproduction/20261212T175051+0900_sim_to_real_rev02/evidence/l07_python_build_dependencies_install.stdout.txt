@@ -1,0 +1,13 @@
+Processing /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/downloads/typeguard-4.4.4-py3-none-any.whl
+Processing /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/downloads/empy-3.3.4.tar.gz
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: empy
+  Building wheel for empy (pyproject.toml): started
+  Building wheel for empy (pyproject.toml): finished with status 'done'
+  Created wheel for empy: filename=empy-3.3.4-py3-none-any.whl size=29379 sha256=500a5b16a0c91cc2ed06509567e3cbe59023b35e371b7970076a3aa75d4c9e4f
+  Stored in directory: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/cache/pip/wheels/f9/af/a9/d84f68d3498831d4d5565e69bf3544fc9a5ec7065e9355a0a5
+Successfully built empy
+Installing collected packages: empy, typeguard
+
+Successfully installed empy-3.3.4 typeguard-4.4.4

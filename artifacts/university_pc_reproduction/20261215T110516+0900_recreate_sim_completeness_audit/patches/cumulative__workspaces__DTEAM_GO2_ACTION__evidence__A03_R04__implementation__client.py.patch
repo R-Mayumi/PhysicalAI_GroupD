@@ -1,0 +1,11 @@
+--- a/workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/client.py
++++ b/workspaces/DTEAM_GO2_ACTION/evidence/A03_R04/implementation/client.py
+@@ -84,6 +84,8 @@
+                                and "liveliness" in reason and "system_default" in reason)
+                 return expected_qos and (compatibility==QoSCompatibility.OK or known_warning)
+             def spin():
++                if (a.out.parent/'stop.request').exists():
++                    raise TrialStop('PREFLIGHT_STOP_MARKER')
+                 if stop_signal is not None:
+                     raise TrialStop(f"STOP_SIGNAL_{stop_signal}")
+                 executor.spin_once(timeout_sec=.04)

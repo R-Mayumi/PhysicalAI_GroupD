@@ -1,0 +1,3 @@
+[ 50%] Building CXX object CMakeFiles/cxx_deps_smoke.dir/main.cpp.o
+[100%] Linking CXX executable cxx_deps_smoke
+[100%] Built target cxx_deps_smoke

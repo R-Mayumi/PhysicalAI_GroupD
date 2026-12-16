@@ -1,0 +1,6 @@
+[INFO] [1797298497.692823562] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [1797298497.950053057] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[INFO] [1797298497.956547903] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [1797298498.423528205] [spawner_unitree_guide_controller]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [1797298498.681957475] [spawner_unitree_guide_controller]: [94mLoaded [1munitree_guide_controller[0m
+[INFO] [1797298498.686677670] [spawner_unitree_guide_controller]: [92mConfigured and activated [1munitree_guide_controller[0m

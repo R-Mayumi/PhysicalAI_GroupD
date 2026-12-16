@@ -1,0 +1,11 @@
+[  9%] Building CXX object CMakeFiles/jstest.dir/src/joystick/jstest.cc.o
+[ 18%] Building CXX object CMakeFiles/unitree_mujoco.dir/mujoco/simulate/glfw_adapter.cc.o
+[ 27%] Building CXX object CMakeFiles/unitree_mujoco.dir/mujoco/simulate/glfw_dispatch.cc.o
+[ 36%] Building CXX object CMakeFiles/jstest.dir/src/joystick/joystick.cc.o
+[ 45%] Building CXX object CMakeFiles/unitree_mujoco.dir/mujoco/simulate/platform_ui_adapter.cc.o
+[ 54%] Linking CXX executable jstest
+[ 63%] Building CXX object CMakeFiles/unitree_mujoco.dir/mujoco/simulate/simulate.cc.o
+[ 63%] Built target jstest
+[ 72%] Building CXX object CMakeFiles/unitree_mujoco.dir/src/joystick/joystick.cc.o
+[ 81%] Building CXX object CMakeFiles/unitree_mujoco.dir/src/lodepng/lodepng.cpp.o
+[ 90%] Building CXX object CMakeFiles/unitree_mujoco.dir/src/main.cc.o

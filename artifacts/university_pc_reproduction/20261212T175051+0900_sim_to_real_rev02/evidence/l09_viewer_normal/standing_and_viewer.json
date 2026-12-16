@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "mode": "stand",
+  "run": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/evidence/S06/runs/run-20261213_052444.LRQkob",
+  "monitor_seconds": 6,
+  "standing_metrics": {
+    "FINAL_Z": 0.38676,
+    "Z_RANGE_LAST_3S": 0.000302,
+    "XY_DRIFT_LAST_3S": 0.000967,
+    "FINAL_ROLL": -0.0,
+    "FINAL_PITCH": -1.641
+  },
+  "viewer": {
+    "window": 14680071,
+    "namespace_simulator_pid": 32,
+    "original_size": [
+      1280,
+      800
+    ],
+    "resized": [
+      800,
+      600
+    ],
+    "operation": "resize only; no keyboard or motion input"
+  }
+}

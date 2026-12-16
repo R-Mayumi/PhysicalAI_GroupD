@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "sealed_jst": "2026-12-15T10:53:33.621410+09:00",
+  "runtime_files": 10293,
+  "evidence_files": 646,
+  "runtime_manifest_sha256": "58d3b7fa991f8b028ea4d366953faceb499c89c1bf37c5a3e368574d56aeaa7c",
+  "evidence_manifest_sha256": "5daf80afc43ab6285313b9f94a81fea833c73a436a2f48196dc921992bb86e38",
+  "portable_archive_sha256": "a63b9ca71dce9816f6f83abe4c723133edad290c13b7cc3f84aa45135d004229",
+  "mutable_exclusions": [
+    "evidence/commands.jsonl",
+    "LOOP_STATUS.md",
+    "loop_results.json",
+    "seal verification logs"
+  ],
+  "immutable_checkpoint": "evidence/L23/sealed-checkpoint",
+  "functional_overall": "PARTIAL: L18 FAIL; L20 FAIL; sixth formal P04 BLOCKED",
+  "handover": "PASS"
+}

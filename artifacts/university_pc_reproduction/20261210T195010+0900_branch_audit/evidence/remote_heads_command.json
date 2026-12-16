@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "credential.interactive=false",
+    "ls-remote",
+    "--heads",
+    "https://github.com/R-Mayumi/PhysicalAI_GroupD.git"
+  ],
+  "exit_code": 0,
+  "checked_jst": "2026-12-10T19:50:11.542561+09:00"
+}

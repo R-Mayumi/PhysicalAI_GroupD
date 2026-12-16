@@ -1,0 +1,15 @@
+{
+  "pid": 78252,
+  "pgid": 78252,
+  "argv": [
+    "timedatectl",
+    "show",
+    "-p",
+    "NTP",
+    "-p",
+    "NTPSynchronized",
+    "-p",
+    "CanNTP"
+  ],
+  "started_jst": "2026-12-15T11:08:45.886158+09:00"
+}

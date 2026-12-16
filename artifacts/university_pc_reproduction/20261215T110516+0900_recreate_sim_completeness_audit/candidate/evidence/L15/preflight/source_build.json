@@ -1,0 +1,19 @@
+{
+  "commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+  "archive_sha256": "2381af022e4637fdc6ae70826ced76b6f2b0fa109c9206c7c60e7cbb8a460bbe",
+  "source": "https://github.com/ggml-org/llama.cpp/tree/59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+  "license_sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+  "flags": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DGGML_VULKAN=ON",
+    "-DLLAMA_CURL=OFF",
+    "-DLLAMA_BUILD_TESTS=OFF",
+    "-DLLAMA_BUILD_EXAMPLES=OFF",
+    "-DCMAKE_PREFIX_PATH=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/prefix/vulkan/usr",
+    "-DVulkan_INCLUDE_DIR=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/prefix/vulkan/usr/include",
+    "-DVulkan_LIBRARY=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/prefix/vulkan/usr/lib/x86_64-linux-gnu/libvulkan.so",
+    "-DVulkan_GLSLC_EXECUTABLE=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/prefix/vulkan/usr/bin/glslc",
+    "-DSPIRV-Headers_DIR=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/prefix/vulkan/usr/share/cmake/SPIRV-Headers",
+    "-DBUILD_SHARED_LIBS=ON"
+  ]
+}

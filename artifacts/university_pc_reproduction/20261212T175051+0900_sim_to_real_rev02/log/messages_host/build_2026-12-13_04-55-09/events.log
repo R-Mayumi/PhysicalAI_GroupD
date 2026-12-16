@@ -1,0 +1,92 @@
+[0.000000] (-) TimerEvent: {}
+[0.000057] (unitree_api) JobQueued: {'identifier': 'unitree_api', 'dependencies': OrderedDict()}
+[0.000073] (unitree_go) JobQueued: {'identifier': 'unitree_go', 'dependencies': OrderedDict()}
+[0.000083] (unitree_hg) JobQueued: {'identifier': 'unitree_hg', 'dependencies': OrderedDict()}
+[0.000347] (unitree_api) JobStarted: {'identifier': 'unitree_api'}
+[0.004901] (unitree_api) JobProgress: {'identifier': 'unitree_api', 'progress': 'cmake'}
+[0.005116] (unitree_api) Command: {'cmd': ['/home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/upstream/unitree_ros2/cyclonedds_ws/src/unitree/unitree_api', '-DBUILD_TESTING=OFF', '-DPython3_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python', '-DCMAKE_INSTALL_PREFIX=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/messages'], 'cwd': '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/messages_host/unitree_api', 'env': OrderedDict([('CMAKE_BUILD_PARALLEL_LEVEL', '2'), ('USER', 'scg-hp2'), ('XDG_CACHE_HOME', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/cache'), ('LD_LIBRARY_PATH', '/home/scg-hp2/miniforge3/envs/ros_ai/lib'), ('HOME', '/home/scg-hp2'), ('ROS_LOG_DIR', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/ros_logs'), ('MAKEFLAGS', '-j2'), ('PYTHONNOUSERSITE', '1'), ('GIT_OPTIONAL_LOCKS', '0'), ('WAYLAND_DISPLAY', 'wayland-0'), ('PYTHONDONTWRITEBYTECODE', '1'), ('PIP_DISABLE_PIP_VERSION_CHECK', '1'), ('ROS_LOCALHOST_ONLY', '1'), ('MPLCONFIGDIR', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/cache/matplotlib'), ('PATH', '/home/scg-hp2/miniforge3/envs/ros_ai/bin:/usr/bin:/bin:/usr/sbin:/sbin'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'en_US.UTF-8'), ('RMW_IMPLEMENTATION', 'rmw_fastrtps_cpp'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.0TR3Z3'), ('AMENT_PREFIX_PATH', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl:/home/scg-hp2/miniforge3/envs/ros_ai'), ('ROS_DOMAIN_ID', '1'), ('GIT_TERMINAL_PROMPT', '0'), ('CXX', '/usr/bin/g++'), ('LC_ALL', 'C.UTF-8'), ('PWD', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/messages_host/unitree_api'), ('PYTHONPATH', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/lib/python3.10/site-packages'), ('CC', '/usr/bin/gcc'), ('COLCON', '1'), ('ROS_HOME', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/ros_home'), ('CMAKE_PREFIX_PATH', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl:/home/scg-hp2/miniforge3/envs/ros_ai')]), 'shell': False}
+[0.036623] (unitree_api) StdoutLine: {'line': b'-- The C compiler identification is GNU 13.3.0\n'}
+[0.066061] (unitree_api) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 13.3.0\n'}
+[0.072619] (unitree_api) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.099812] (-) TimerEvent: {}
+[0.111505] (unitree_api) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.117456] (unitree_api) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/gcc - skipped\n'}
+[0.117640] (unitree_api) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.117797] (unitree_api) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.119411] (unitree_api) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.162337] (unitree_api) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.169817] (unitree_api) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/g++ - skipped\n'}
+[0.169949] (unitree_api) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.170032] (unitree_api) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.172223] (unitree_api) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/ament_cmake/cmake)\n'}
+[0.199892] (-) TimerEvent: {}
+[0.300064] (-) TimerEvent: {}
+[0.391679] (unitree_api) StdoutLine: {'line': b'-- Found Python3: /home/scg-hp2/miniforge3/envs/ros_ai/bin/python (found version "3.10.13") found components: Interpreter \n'}
+[0.400163] (-) TimerEvent: {}
+[0.452097] (unitree_api) StdoutLine: {'line': b'-- Found geometry_msgs: 4.2.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/geometry_msgs/cmake)\n'}
+[0.489899] (unitree_api) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_generator_c/cmake)\n'}
+[0.497796] (unitree_api) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_adapter/cmake)\n'}
+[0.500254] (-) TimerEvent: {}
+[0.506688] (unitree_api) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_generator_cpp/cmake)\n'}
+[0.517527] (unitree_api) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.531895] (unitree_api) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.599991] (unitree_api) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.2.0 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_default_generators/cmake)\n'}
+[0.600346] (-) TimerEvent: {}
+[0.604902] (unitree_api) StdoutLine: {'line': b'-- Found rosidl_generator_dds_idl: 0.8.1 (/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/rosidl/share/rosidl_generator_dds_idl/cmake)\n'}
+[0.655254] (unitree_api) StderrLine: {'line': b'CMake Error at /home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_adapter/cmake/rosidl_adapt_interfaces.cmake:59 (message):\n'}
+[0.655498] (unitree_api) StderrLine: {'line': b'  execute_process(/home/scg-hp2/miniforge3/envs/ros_ai/bin/python -m\n'}
+[0.655529] (unitree_api) StderrLine: {'line': b'  rosidl_adapter --package-name unitree_api --arguments-file\n'}
+[0.655553] (unitree_api) StderrLine: {'line': b'  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/messages_host/unitree_api/rosidl_adapter__arguments__unitree_api.json\n'}
+[0.655574] (unitree_api) StderrLine: {'line': b'  --output-dir\n'}
+[0.655593] (unitree_api) StderrLine: {'line': b'  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/messages_host/unitree_api/rosidl_adapter/unitree_api\n'}
+[0.655614] (unitree_api) StderrLine: {'line': b'  --output-file\n'}
+[0.655632] (unitree_api) StderrLine: {'line': b'  /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/messages_host/unitree_api/rosidl_adapter/unitree_api.idls)\n'}
+[0.655650] (unitree_api) StderrLine: {'line': b'  returned error code 1:\n'}
+[0.655668] (unitree_api) StderrLine: {'line': b'\n'}
+[0.655686] (unitree_api) StderrLine: {'line': b"  AttributeError processing template 'msg.idl.em'\n"}
+[0.655703] (unitree_api) StderrLine: {'line': b'\n'}
+[0.655720] (unitree_api) StderrLine: {'line': b'  Traceback (most recent call last):\n'}
+[0.655737] (unitree_api) StderrLine: {'line': b'\n'}
+[0.655759] (unitree_api) StderrLine: {'line': b'    File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rosidl_adapter/resource/__init__.py", line 51, in evaluate_template\n'}
+[0.655776] (unitree_api) StderrLine: {'line': b'      em.BUFFERED_OPT: True,\n'}
+[0.655793] (unitree_api) StderrLine: {'line': b'\n'}
+[0.655811] (unitree_api) StderrLine: {'line': b"  AttributeError: module 'em' has no attribute 'BUFFERED_OPT'\n"}
+[0.655828] (unitree_api) StderrLine: {'line': b'\n'}
+[0.655844] (unitree_api) StderrLine: {'line': b'\n'}
+[0.655861] (unitree_api) StderrLine: {'line': b'\n'}
+[0.655877] (unitree_api) StderrLine: {'line': b'  During handling of the above exception, another exception occurred:\n'}
+[0.655896] (unitree_api) StderrLine: {'line': b'\n'}
+[0.655915] (unitree_api) StderrLine: {'line': b'\n'}
+[0.655932] (unitree_api) StderrLine: {'line': b'\n'}
+[0.655949] (unitree_api) StderrLine: {'line': b'  Traceback (most recent call last):\n'}
+[0.655965] (unitree_api) StderrLine: {'line': b'\n'}
+[0.655981] (unitree_api) StderrLine: {'line': b'    File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/runpy.py", line 196, in _run_module_as_main\n'}
+[0.655999] (unitree_api) StderrLine: {'line': b'      return _run_code(code, main_globals, None,\n'}
+[0.656015] (unitree_api) StderrLine: {'line': b'    File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/runpy.py", line 86, in _run_code\n'}
+[0.656031] (unitree_api) StderrLine: {'line': b'      exec(code, run_globals)\n'}
+[0.656046] (unitree_api) StderrLine: {'line': b'    File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rosidl_adapter/__main__.py", line 19, in <module>\n'}
+[0.656063] (unitree_api) StderrLine: {'line': b'      sys.exit(main())\n'}
+[0.656078] (unitree_api) StderrLine: {'line': b'    File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rosidl_adapter/main.py", line 53, in main\n'}
+[0.656095] (unitree_api) StderrLine: {'line': b'      abs_idl_file = convert_to_idl(\n'}
+[0.656111] (unitree_api) StderrLine: {'line': b'    File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rosidl_adapter/__init__.py", line 19, in convert_to_idl\n'}
+[0.656127] (unitree_api) StderrLine: {'line': b'      return convert_msg_to_idl(\n'}
+[0.656142] (unitree_api) StderrLine: {'line': b'    File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rosidl_adapter/msg/__init__.py", line 39, in convert_msg_to_idl\n'}
+[0.656158] (unitree_api) StderrLine: {'line': b"      expand_template('msg.idl.em', data, output_file, encoding='iso-8859-1')\n"}
+[0.656174] (unitree_api) StderrLine: {'line': b'    File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rosidl_adapter/resource/__init__.py", line 23, in expand_template\n'}
+[0.656190] (unitree_api) StderrLine: {'line': b'      content = evaluate_template(template_name, data)\n'}
+[0.656208] (unitree_api) StderrLine: {'line': b'    File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rosidl_adapter/resource/__init__.py", line 69, in evaluate_template\n'}
+[0.656224] (unitree_api) StderrLine: {'line': b'      _interpreter.shutdown()\n'}
+[0.656240] (unitree_api) StderrLine: {'line': b'\n'}
+[0.656256] (unitree_api) StderrLine: {'line': b"  AttributeError: 'NoneType' object has no attribute 'shutdown'\n"}
+[0.656272] (unitree_api) StderrLine: {'line': b'\n'}
+[0.656288] (unitree_api) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.656303] (unitree_api) StderrLine: {'line': b'  /home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:130 (rosidl_adapt_interfaces)\n'}
+[0.656319] (unitree_api) StderrLine: {'line': b'  CMakeLists.txt:28 (rosidl_generate_interfaces)\n'}
+[0.656334] (unitree_api) StderrLine: {'line': b'\n'}
+[0.656350] (unitree_api) StderrLine: {'line': b'\n'}
+[0.656365] (unitree_api) StdoutLine: {'line': b'-- Configuring incomplete, errors occurred!\n'}
+[0.661971] (unitree_api) CommandEnded: {'returncode': 1}
+[0.677367] (unitree_api) JobEnded: {'identifier': 'unitree_api', 'rc': 1}
+[0.677806] (unitree_go) JobSkipped: {'identifier': 'unitree_go'}
+[0.677822] (unitree_hg) JobSkipped: {'identifier': 'unitree_hg'}
+[0.677829] (-) EventReactorShutdown: {}

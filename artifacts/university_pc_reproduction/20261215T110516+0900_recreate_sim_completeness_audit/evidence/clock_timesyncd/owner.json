@@ -1,0 +1,18 @@
+{
+  "pid": 78254,
+  "pgid": 78254,
+  "argv": [
+    "systemctl",
+    "show",
+    "systemd-timesyncd.service",
+    "-p",
+    "ActiveState",
+    "-p",
+    "SubState",
+    "-p",
+    "ActiveEnterTimestampMonotonic",
+    "-p",
+    "ExecMainStartTimestampMonotonic"
+  ],
+  "started_jst": "2026-12-15T11:08:45.952219+09:00"
+}

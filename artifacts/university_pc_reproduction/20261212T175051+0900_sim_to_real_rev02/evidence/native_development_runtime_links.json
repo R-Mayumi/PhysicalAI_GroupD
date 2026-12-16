@@ -1,0 +1,14 @@
+[
+  {
+    "local": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/lib/x86_64-linux-gnu/libcap.so.2",
+    "host_runtime": "/usr/lib/x86_64-linux-gnu/libcap.so.2"
+  },
+  {
+    "local": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/lib/x86_64-linux-gnu/libdw.so.1",
+    "host_runtime": "/usr/lib/x86_64-linux-gnu/libdw.so.1"
+  },
+  {
+    "local": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/native_dev/usr/lib/x86_64-linux-gnu/libelf.so.1",
+    "host_runtime": "/usr/lib/x86_64-linux-gnu/libelf.so.1"
+  }
+]

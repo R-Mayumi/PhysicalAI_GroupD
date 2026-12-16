@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "contracts": "19/19",
+  "transport": "10/10 in each of 2 profiles",
+  "q_configured": "RELIABLE/VOLATILE/KEEP_LAST10",
+  "q_remote_history": "FastDDS reports UNKNOWN/depth0; configured10 checked in fixed source",
+  "physical_commands": 0
+}

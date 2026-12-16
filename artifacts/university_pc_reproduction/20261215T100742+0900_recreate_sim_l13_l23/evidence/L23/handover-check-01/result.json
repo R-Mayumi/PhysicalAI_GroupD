@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "compiled_python_files": 59,
+  "shell_syntax_files": 7,
+  "ordinary_entry_status": 0,
+  "p04_guard_expected_exit": 42,
+  "portable_files": 1674,
+  "portable_layout": "fresh root prepared; no measured PASS copied",
+  "N01_actual_build": "unverified",
+  "commands_index_records": 62
+}

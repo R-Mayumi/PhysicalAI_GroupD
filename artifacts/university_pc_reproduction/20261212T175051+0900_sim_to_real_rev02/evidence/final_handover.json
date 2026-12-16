@@ -1,0 +1,26 @@
+{
+  "finished_jst": "2026-12-13T05:46:31.291815+09:00",
+  "overall": "BLOCKED",
+  "bundled_SIM_VERIFY": "2/2 PASS",
+  "absolute_world_x": "2/2 FAIL; clarification pending",
+  "ENV-09": "BLOCKED; team approval and real-node integration unverified",
+  "project_report": "/home/scg-hp2/pyhai_go2_workspace/docs/university_pc_reproduction/UNIVERSITY_PC_REPRODUCTION_REPORT.md",
+  "workspace": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD",
+  "evidence_manifest": {
+    "manifest": "EVIDENCE_MANIFEST.sha256",
+    "manifest_sha256": "2babcdf503144b90f9bb59aa20ada2843c011439898aef257f3cb474d220d481",
+    "files": 838,
+    "exit_code": 0,
+    "verified_ok_lines": 838
+  },
+  "runtime_manifest": {
+    "manifest": "RUNTIME_CANDIDATE_MANIFEST.sha256",
+    "manifest_sha256": "5c35496a1f1d65b022bd3a005703305fd2f07a3b1596b5c25eba435e0163ddf8",
+    "files": 4487,
+    "exit_code": 0,
+    "verified_ok_lines": 4487
+  },
+  "process_cleanup": "13 recorded isolation cases drained; task-owned processes0",
+  "physical_robot_operations": 0,
+  "GitHub_push": false
+}

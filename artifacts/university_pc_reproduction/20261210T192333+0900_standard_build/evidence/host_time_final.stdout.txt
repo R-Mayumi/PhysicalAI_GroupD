@@ -1,0 +1,4 @@
+Timezone=Asia/Tokyo
+LocalRTC=no
+NTP=yes
+NTPSynchronized=yes

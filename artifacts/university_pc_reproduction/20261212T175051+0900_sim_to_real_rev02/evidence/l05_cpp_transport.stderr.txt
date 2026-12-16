@@ -1,0 +1,1 @@
+1797105667.484973 [1] sdk_cpp_sm: selected interface "lo" is not multicast-capable: disabling multicast

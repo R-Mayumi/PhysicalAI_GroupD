@@ -1,0 +1,112 @@
+{
+  "scenes": [
+    {
+      "case": "A",
+      "revision": 1,
+      "world_revision": 1,
+      "rays": [
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT"
+      ],
+      "hits": {},
+      "world_age_ms": 40.301856,
+      "planner_age_ms": 48.082307,
+      "decision": {
+        "skill_id": "FORWARD_050",
+        "reason_summary": "目標は前方0.5m移動であり、現在静止状態かつ前方に障害物がない（NO_HIT）ため、観測根拠に基づき直接実行可能。",
+        "expected_effect": "世界座標+X方向へ0.50m進み、停止位置を確認する。"
+      },
+      "model_finish": "stop",
+      "error": null
+    },
+    {
+      "case": "B",
+      "revision": 2,
+      "world_revision": 3,
+      "rays": [
+        "NO_HIT",
+        "NO_HIT",
+        "HIT",
+        "HIT",
+        "HIT",
+        "NO_HIT",
+        "NO_HIT"
+      ],
+      "hits": {
+        "-15": 0.439992,
+        "0": 0.425,
+        "15": 0.439992
+      },
+      "world_age_ms": 10.225356,
+      "planner_age_ms": 19.624282,
+      "decision": {
+        "skill_id": "FORWARD_050",
+        "reason_summary": "観測事実（前方中心線と±15°に反射点あり）から、前方0.5m進路は安全と推測されるが、離散ray間の完全な回廊確認は未確認であるため、直接タスク完了を判断する前に進路確認を行う必要がある。",
+        "expected_effect": "前方へ0.5m進み、停止位置を確認し、進路の安全性が維持されたことを観測する。"
+      },
+      "model_finish": "stop",
+      "error": null
+    },
+    {
+      "case": "C",
+      "revision": 3,
+      "world_revision": 5,
+      "rays": [
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "HIT",
+        "HIT"
+      ],
+      "hits": {
+        "30": 0.66,
+        "45": 0.601041
+      },
+      "world_age_ms": 19.671233,
+      "planner_age_ms": 32.998051,
+      "decision": {
+        "skill_id": "FORWARD_050",
+        "reason_summary": "観測事実（前方30°〜45°に反射点あり）と不確実性（回廊全体未確認）を踏まえ、反射点の存在が前方への安全な移動経路を示唆しているため、目標達成の観測根拠として有効と判断。",
+        "expected_effect": "前方へ0.5m移動し、停止位置を確認する。"
+      },
+      "model_finish": "stop",
+      "error": null
+    },
+    {
+      "case": "D",
+      "revision": 4,
+      "world_revision": 7,
+      "rays": [
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "hits": {},
+      "world_age_ms": 22.305396,
+      "planner_age_ms": 35.649386,
+      "decision": null,
+      "model_finish": "length",
+      "error": "UNFINISHED"
+    }
+  ],
+  "dds": {
+    "frames": 1621,
+    "rtps": 918,
+    "non_loopback": [],
+    "multicast_captured_on_lo": {},
+    "drops": 0
+  },
+  "matching_wire_messages": 5,
+  "expiry_events": 4
+}

@@ -1,0 +1,11 @@
+--- a/DTEAM_GO2_ACTION/src/executors.py
++++ b/DTEAM_GO2_ACTION/src/executors.py
+@@ -54,7 +54,7 @@
+         frozen.mkdir()
+         start=time.monotonic()
+         with (frozen/"walking_test.log").open("x",encoding="utf-8") as log:
+-            proc=subprocess.Popen(["/usr/bin/python3","-u",str(SKILL_PATH)],stdout=log,stderr=subprocess.STDOUT,
++            proc=subprocess.Popen([os.environ["DTEAM_ROS_PYTHON"],"-u",str(SKILL_PATH)],stdout=log,stderr=subprocess.STDOUT,
+                                   start_new_session=True, cwd=self.run)
+             failure=None
+             try:

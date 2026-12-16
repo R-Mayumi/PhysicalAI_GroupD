@@ -1,0 +1,2 @@
+3.10.13 | packaged by conda-forge | (main, Oct 26 2023, 18:07:37) [GCC 12.3.0] /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/envs/go2_sim
+{'unitree-sdk2py': '1.0.1', 'mujoco': '3.17.0', 'numpy': '2.2.6', 'glfw': '2.11.0', 'PyOpenGL': '3.1.10', 'cyclonedds': '0.10.2'}

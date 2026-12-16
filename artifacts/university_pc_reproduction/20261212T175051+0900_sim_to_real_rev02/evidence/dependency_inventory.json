@@ -1,0 +1,585 @@
+{
+  "read_only_underlay": "/home/scg-hp2/miniforge3/envs/ros_ai",
+  "underlay_packages": [
+    {
+      "name": "boost-cpp",
+      "version": "1.78.0",
+      "build": "h5adbc97_2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/boost-cpp-1.78.0-h5adbc97_2.conda",
+      "sha256": "7f88fff764eee5c95afa8d71864caa1a9fe862940699bceee1ec1f8e1e023174",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "cmake",
+      "version": "3.26.3",
+      "build": "h077f3f9_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/cmake-3.26.3-h077f3f9_0.conda",
+      "sha256": "3bb9d7c35d5297d85516769eb0517c83f7fc2ed7ab944a8c028871bb375bed51",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "eigen",
+      "version": "3.4.0",
+      "build": "h54a6638_2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/eigen-3.4.0-h54a6638_2.conda",
+      "sha256": "a627704a4dc57459dbcdec8296c3f7f1801e53d441b7cadb56a2caa57920a5b3",
+      "license": "MPL-2.0"
+    },
+    {
+      "name": "fmt",
+      "version": "9.1.0",
+      "build": "h924138e_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/fmt-9.1.0-h924138e_0.tar.bz2",
+      "sha256": "bd48506faffa86e07f7b40d54f2d7e13b0fc956eda9760236750f5ea20db7129",
+      "license": "MIT"
+    },
+    {
+      "name": "python",
+      "version": "3.10.13",
+      "build": "hd12c33a_0_cpython",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.10.13-hd12c33a_0_cpython.conda",
+      "sha256": "a53410f459f314537b379982717b1c5911efc2f0cc26d63c4d6f831bcb31c964",
+      "license": "Python-2.0"
+    },
+    {
+      "name": "ros-humble-cyclonedds",
+      "version": "0.9.1",
+      "build": "py310h24b8eba_3",
+      "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-cyclonedds-0.9.1-py310h24b8eba_3.tar.bz2",
+      "sha256": "d176dca10aac2f8e136a19e895b54ab73f2a3a53b7561df34c11b3b267980200",
+      "license": ""
+    },
+    {
+      "name": "ros-humble-fastrtps",
+      "version": "2.6.4",
+      "build": "py310h061b161_3",
+      "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-fastrtps-2.6.4-py310h061b161_3.tar.bz2",
+      "sha256": "34189cdba9c37a8f7e58d13777f84e48a3a5db40da56e95b62cae4cbae70b3d1",
+      "license": ""
+    },
+    {
+      "name": "ros-humble-rclcpp",
+      "version": "16.0.3",
+      "build": "py310h7c61026_3",
+      "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-rclcpp-16.0.3-py310h7c61026_3.tar.bz2",
+      "sha256": "5078c5cf665674ec48fd1278349094e361c82e9e600c247ccfa443d9f1a24832",
+      "license": ""
+    },
+    {
+      "name": "ros-humble-rclpy",
+      "version": "3.3.7",
+      "build": "py310h7c61026_3",
+      "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-rclpy-3.3.7-py310h7c61026_3.tar.bz2",
+      "sha256": "f8cc0e815e40b6fb221750463bd2eed037797f085c1644af34922d7dd18aba95",
+      "license": ""
+    },
+    {
+      "name": "ros-humble-rmw-cyclonedds-cpp",
+      "version": "1.3.4",
+      "build": "py310h7c61026_3",
+      "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-rmw-cyclonedds-cpp-1.3.4-py310h7c61026_3.tar.bz2",
+      "sha256": "2d694871b438a62f9686676f77f2cae2185ba30de898e51c708c59b496afdf86",
+      "license": ""
+    },
+    {
+      "name": "ros-humble-rmw-fastrtps-cpp",
+      "version": "6.2.2",
+      "build": "py310h7c61026_3",
+      "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-rmw-fastrtps-cpp-6.2.2-py310h7c61026_3.tar.bz2",
+      "sha256": "357dd6d17cf31b3289efc545f164c53ae53109d494b824851e50e2d810ff0cf5",
+      "license": ""
+    },
+    {
+      "name": "yaml-cpp",
+      "version": "0.7.0",
+      "build": "h59595ed_3",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/yaml-cpp-0.7.0-h59595ed_3.conda",
+      "sha256": "303cf63b7414549ff7f9ad9aa6914a97731e052b63584524c13743bfd9228dab",
+      "license": "MIT"
+    }
+  ],
+  "independent_sources": [
+    {
+      "source_directory": "dependency_sources/backward_ros",
+      "packages": [
+        {
+          "name": "backward_ros",
+          "version": "1.0.8",
+          "licenses": [
+            "MIT"
+          ],
+          "file": "dependency_sources/backward_ros/package.xml"
+        }
+      ],
+      "commit": "3c71c9f184223f885459ad67a223eb36a5ca347f",
+      "remote": "https://github.com/pal-robotics/backward_ros.git"
+    },
+    {
+      "source_directory": "dependency_sources/control_msgs",
+      "packages": [
+        {
+          "name": "control_msgs",
+          "version": "4.8.0",
+          "licenses": [
+            "BSD-3-Clause"
+          ],
+          "file": "dependency_sources/control_msgs/control_msgs/package.xml"
+        }
+      ],
+      "commit": "58eac120bd6ba2b2d348f38bdf29d327154a0eb4",
+      "remote": "https://github.com/ros-controls/control_msgs.git"
+    },
+    {
+      "source_directory": "dependency_sources/cpp_polyfills",
+      "packages": [
+        {
+          "name": "tcb_span",
+          "version": "1.0.2",
+          "licenses": [
+            "Boost Software License"
+          ],
+          "file": "dependency_sources/cpp_polyfills/tcb_span/package.xml"
+        },
+        {
+          "name": "tl_expected",
+          "version": "1.0.2",
+          "licenses": [
+            "Creative Commons Zero v1.0 Universal"
+          ],
+          "file": "dependency_sources/cpp_polyfills/tl_expected/package.xml"
+        }
+      ]
+    },
+    {
+      "source_directory": "dependency_sources/generate_parameter_library",
+      "packages": [
+        {
+          "name": "generate_parameter_library_example",
+          "version": "0.5.0",
+          "licenses": [
+            "BSD-3-Clause"
+          ],
+          "file": "dependency_sources/generate_parameter_library/example/package.xml"
+        },
+        {
+          "name": "cmake_generate_parameter_module_example",
+          "version": "0.5.0",
+          "licenses": [
+            "BSD-3-Clause"
+          ],
+          "file": "dependency_sources/generate_parameter_library/example_cmake_python/package.xml"
+        },
+        {
+          "name": "generate_parameter_library_example_external",
+          "version": "0.5.0",
+          "licenses": [
+            "BSD-3-Clause"
+          ],
+          "file": "dependency_sources/generate_parameter_library/example_external/package.xml"
+        },
+        {
+          "name": "generate_parameter_module_example",
+          "version": "0.5.0",
+          "licenses": [
+            "BSD-3-Clause"
+          ],
+          "file": "dependency_sources/generate_parameter_library/example_python/package.xml"
+        },
+        {
+          "name": "generate_parameter_library",
+          "version": "0.5.0",
+          "licenses": [
+            "BSD-3-Clause"
+          ],
+          "file": "dependency_sources/generate_parameter_library/generate_parameter_library/package.xml"
+        },
+        {
+          "name": "generate_parameter_library_py",
+          "version": "0.5.0",
+          "licenses": [
+            "BSD-3-Clause"
+          ],
+          "file": "dependency_sources/generate_parameter_library/generate_parameter_library_py/package.xml"
+        },
+        {
+          "name": "parameter_traits",
+          "version": "0.5.0",
+          "licenses": [
+            "BSD-3-Clause"
+          ],
+          "file": "dependency_sources/generate_parameter_library/parameter_traits/package.xml"
+        }
+      ],
+      "commit": "21f149b389d16225f6418d28f3d5550642b69b6b",
+      "remote": "https://github.com/PickNikRobotics/generate_parameter_library.git"
+    },
+    {
+      "source_directory": "dependency_sources/realtime_tools",
+      "packages": [
+        {
+          "name": "realtime_tools",
+          "version": "2.15.1",
+          "licenses": [
+            "BSD-3-Clause"
+          ],
+          "file": "dependency_sources/realtime_tools/package.xml"
+        }
+      ],
+      "commit": "681623c9682f1336a2a1eaf473621093c4231147",
+      "remote": "https://github.com/ros-controls/realtime_tools.git"
+    },
+    {
+      "source_directory": "dependency_sources/ros2_control",
+      "packages": [
+        {
+          "name": "controller_interface",
+          "version": "2.54.4",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_control/controller_interface/package.xml"
+        },
+        {
+          "name": "controller_manager",
+          "version": "2.54.4",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_control/controller_manager/package.xml"
+        },
+        {
+          "name": "controller_manager_msgs",
+          "version": "2.54.4",
+          "licenses": [
+            "BSD"
+          ],
+          "file": "dependency_sources/ros2_control/controller_manager_msgs/package.xml"
+        },
+        {
+          "name": "hardware_interface",
+          "version": "2.54.4",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_control/hardware_interface/package.xml"
+        },
+        {
+          "name": "hardware_interface_testing",
+          "version": "2.54.4",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_control/hardware_interface_testing/package.xml"
+        },
+        {
+          "name": "joint_limits",
+          "version": "2.54.4",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_control/joint_limits/package.xml"
+        },
+        {
+          "name": "joint_limits_interface",
+          "version": "0.0.0",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_control/joint_limits_interface/package.xml"
+        },
+        {
+          "name": "ros2_control",
+          "version": "2.54.4",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_control/ros2_control/package.xml"
+        },
+        {
+          "name": "ros2_control_test_assets",
+          "version": "2.54.4",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_control/ros2_control_test_assets/package.xml"
+        },
+        {
+          "name": "ros2controlcli",
+          "version": "2.54.4",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_control/ros2controlcli/package.xml"
+        },
+        {
+          "name": "rqt_controller_manager",
+          "version": "2.54.4",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_control/rqt_controller_manager/package.xml"
+        },
+        {
+          "name": "transmission_interface",
+          "version": "2.54.4",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_control/transmission_interface/package.xml"
+        }
+      ],
+      "commit": "7f26da889aa0898442d1c0a135ae001add1a9878",
+      "remote": "https://github.com/ros-controls/ros2_control.git"
+    },
+    {
+      "source_directory": "dependency_sources/ros2_controllers",
+      "packages": [
+        {
+          "name": "ackermann_steering_controller",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/ackermann_steering_controller/package.xml"
+        },
+        {
+          "name": "admittance_controller",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/admittance_controller/package.xml"
+        },
+        {
+          "name": "bicycle_steering_controller",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/bicycle_steering_controller/package.xml"
+        },
+        {
+          "name": "diff_drive_controller",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/diff_drive_controller/package.xml"
+        },
+        {
+          "name": "effort_controllers",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/effort_controllers/package.xml"
+        },
+        {
+          "name": "force_torque_sensor_broadcaster",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/force_torque_sensor_broadcaster/package.xml"
+        },
+        {
+          "name": "forward_command_controller",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/forward_command_controller/package.xml"
+        },
+        {
+          "name": "gpio_controllers",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/gpio_controllers/package.xml"
+        },
+        {
+          "name": "gripper_controllers",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/gripper_controllers/package.xml"
+        },
+        {
+          "name": "imu_sensor_broadcaster",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/imu_sensor_broadcaster/package.xml"
+        },
+        {
+          "name": "joint_state_broadcaster",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/joint_state_broadcaster/package.xml"
+        },
+        {
+          "name": "joint_trajectory_controller",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/joint_trajectory_controller/package.xml"
+        },
+        {
+          "name": "mecanum_drive_controller",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/mecanum_drive_controller/package.xml"
+        },
+        {
+          "name": "pid_controller",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/pid_controller/package.xml"
+        },
+        {
+          "name": "pose_broadcaster",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/pose_broadcaster/package.xml"
+        },
+        {
+          "name": "position_controllers",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/position_controllers/package.xml"
+        },
+        {
+          "name": "range_sensor_broadcaster",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/range_sensor_broadcaster/package.xml"
+        },
+        {
+          "name": "ros2_controllers",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/ros2_controllers/package.xml"
+        },
+        {
+          "name": "ros2_controllers_test_nodes",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/ros2_controllers_test_nodes/package.xml"
+        },
+        {
+          "name": "rqt_joint_trajectory_controller",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/rqt_joint_trajectory_controller/package.xml"
+        },
+        {
+          "name": "steering_controllers_library",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/steering_controllers_library/package.xml"
+        },
+        {
+          "name": "tricycle_controller",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/tricycle_controller/package.xml"
+        },
+        {
+          "name": "tricycle_steering_controller",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/tricycle_steering_controller/package.xml"
+        },
+        {
+          "name": "velocity_controllers",
+          "version": "2.54.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/ros2_controllers/velocity_controllers/package.xml"
+        }
+      ],
+      "commit": "65db73628ebac1948833f0fbdc60973c74d6cd0e",
+      "remote": "https://github.com/ros-controls/ros2_controllers.git"
+    },
+    {
+      "source_directory": "dependency_sources/rosidl_dds",
+      "packages": [
+        {
+          "name": "rosidl_generator_dds_idl",
+          "version": "0.8.1",
+          "licenses": [
+            "Apache License 2.0"
+          ],
+          "file": "dependency_sources/rosidl_dds/rosidl_generator_dds_idl/package.xml"
+        }
+      ],
+      "commit": "ab8497770c652edb40d6b1591118198cbcf14237",
+      "remote": "https://github.com/ros2/rosidl_dds.git"
+    },
+    {
+      "source_directory": "dependency_sources/rsl",
+      "packages": [
+        {
+          "name": "rsl",
+          "version": "1.1.0",
+          "licenses": [
+            "BSD-3-Clause"
+          ],
+          "file": "dependency_sources/rsl/package.xml"
+        }
+      ]
+    },
+    {
+      "source_directory": "dependency_sources/xacro",
+      "packages": [
+        {
+          "name": "xacro",
+          "version": "2.0.13",
+          "licenses": [
+            "BSD"
+          ],
+          "file": "dependency_sources/xacro/package.xml"
+        }
+      ],
+      "commit": "a8f9366f496333c8c72ae1134840b5030ece497e",
+      "remote": "https://github.com/ros/xacro.git"
+    }
+  ],
+  "download_manifests": [
+    "downloads/dependency_sources_manifest.json",
+    "downloads/helper_tarballs_manifest.json",
+    "downloads/ubuntu_gl_headers_retry01_manifest.json",
+    "downloads/ubuntu_glfw3_manifest.json",
+    "downloads/control_dependency_sources.json",
+    "downloads/python_native_dependencies.json"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "environment": {
+    "DISPLAY": ":0",
+    "WAYLAND_DISPLAY": "wayland-0",
+    "XDG_SESSION_TYPE": "wayland",
+    "ROS_DISTRO": null,
+    "ROS_DOMAIN_ID": null,
+    "ROS_LOCALHOST_ONLY": null,
+    "RMW_IMPLEMENTATION": null
+  },
+  "executables": {
+    "python3": "/usr/bin/python3",
+    "python3.10": null,
+    "git": "/usr/bin/git",
+    "cmake": null,
+    "c++": "/usr/bin/c++",
+    "ros2": null,
+    "colcon": null,
+    "ollama": "/usr/local/bin/ollama",
+    "llama-server": null,
+    "unshare": "/usr/bin/unshare",
+    "ip": "/usr/sbin/ip",
+    "vulkaninfo": "/usr/bin/vulkaninfo",
+    "glxinfo": null,
+    "docker": null,
+    "podman": null
+  },
+  "existing_paths": {
+    "/opt/ros": false,
+    "/home/scg-hp2/miniforge3/envs/ros_ai": true,
+    "/home/scg-hp2/ros_ai_workspace": true,
+    "/home/scg-hp2/DTEAM_GO2_STANDARD": false,
+    "/home/scg-hp2/DTEAM_GO2_COGNITIVE": false,
+    "/home/scg-hp2/DTEAM_GO2_PERCEPTION": false,
+    "/home/scg-hp2/DTEAM_GO2_ACTION": false
+  },
+  "namespaces": {
+    "user": "user:[4026533728]",
+    "net": "net:[4026533735]",
+    "pid": "pid:[4026533734]",
+    "mnt": "mnt:[4026533731]"
+  }
+}

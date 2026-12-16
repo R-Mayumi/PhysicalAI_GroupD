@@ -1,0 +1,46 @@
+{
+  "U01": "PASS (diagnosis only; standard deviations recorded)",
+  "U02": "BLOCKED",
+  "U03": "BLOCKED",
+  "U04": "BLOCKED",
+  "U05": "BLOCKED",
+  "U06": "BLOCKED",
+  "U07": "PASS (read-only references only)",
+  "ENV": {
+    "ENV-01": "BLOCKED",
+    "ENV-02": "BLOCKED",
+    "ENV-03": "BLOCKED",
+    "ENV-04": "BLOCKED",
+    "ENV-05": "BLOCKED",
+    "ENV-06": "BLOCKED",
+    "ENV-07": "BLOCKED",
+    "ENV-08": "BLOCKED",
+    "ENV-09": "BLOCKED"
+  },
+  "formal_trials": {
+    "part03_sim_verify": 0,
+    "part04_prototype": 0,
+    "part05_scan01": 0,
+    "part06_P01": 0,
+    "part06_P02": 0,
+    "part06_P04": 0
+  },
+  "diagnostics": {
+    "isolation": "PASS",
+    "sdk_import": "PASS",
+    "pip_check_ros_ai": "PASS",
+    "pip_check_venv_ai": "PASS",
+    "ros_initial": "FAIL (log directory creation race)",
+    "ros_corrected": "PASS (3/3 exact payloads; independent processes)",
+    "mujoco_passive": "PASS",
+    "egl_image": "PASS",
+    "vulkan": "PASS",
+    "interactive_viewer": "NOT_TESTED",
+    "cleanup": "PASS (owned diagnostic scope)"
+  },
+  "next_minimum": [
+    "DTEAM_GO2_STANDARD_Rev1.1.zip local path",
+    "independently provided trusted ZIP SHA-256"
+  ],
+  "shared_to_onedrive": false
+}

@@ -1,0 +1,42 @@
+{
+  "packages": [
+    {
+      "package": "attrs",
+      "expected": "26.1.0",
+      "observed": "26.1.0",
+      "match": true
+    },
+    {
+      "package": "jsonschema",
+      "expected": "4.23.0",
+      "observed": "4.23.0",
+      "match": true
+    },
+    {
+      "package": "jsonschema-specifications",
+      "expected": "2025.9.1",
+      "observed": "2025.9.1",
+      "match": true
+    },
+    {
+      "package": "referencing",
+      "expected": "0.37.0",
+      "observed": "0.37.0",
+      "match": true
+    },
+    {
+      "package": "rpds-py",
+      "expected": "0.30.0",
+      "observed": "0.30.0",
+      "match": true
+    },
+    {
+      "package": "typing_extensions",
+      "expected": "4.16.0",
+      "observed": "4.16.0",
+      "match": true
+    }
+  ],
+  "all_match": true,
+  "interpreter_base": "existing Python 3.10.13; fresh venv, no site packages copied"
+}

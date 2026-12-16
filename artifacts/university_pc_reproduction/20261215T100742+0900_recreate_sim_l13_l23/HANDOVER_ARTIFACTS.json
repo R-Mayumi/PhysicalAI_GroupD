@@ -1,0 +1,12 @@
+{
+  "created_jst": "2026-12-15T10:53:18.897205+09:00",
+  "archive": "N01_RECREATE_NATIVE_INPUTS.tar.gz",
+  "bytes": 363441789,
+  "sha256": "a63b9ca71dce9816f6f83abe4c723133edad290c13b7cc3f84aa45135d004229",
+  "portable_manifest": "portable/MANIFEST.sha256",
+  "portable_files": 1674,
+  "GGUF_included": false,
+  "generated_venvs_or_builds_included": false,
+  "portable_bootstrap_test": "portable_layout_smoke; measured_loop_passes=0",
+  "N01_actual_build": "unverified"
+}

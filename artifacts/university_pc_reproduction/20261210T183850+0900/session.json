@@ -1,0 +1,16 @@
+{
+  "started_jst": "2026-12-10T18:38:50.094006+09:00",
+  "workspace": "/home/scg-hp2/pyhai_go2_workspace",
+  "run_root": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900",
+  "instruction": "docs/Project 04：Unitree Go2_大学PC環境再現_Codex施工指示.md",
+  "search_scope_for_delivery": [
+    "docs"
+  ],
+  "runtime_wrappers_added": false,
+  "finished_jst": "2026-12-10T18:54:08.616404+09:00",
+  "overall": "BLOCKED",
+  "standard_build_completed": false,
+  "formal_trials_executed": 0,
+  "report": "/home/scg-hp2/pyhai_go2_workspace/UNIVERSITY_PC_REPRODUCTION_REPORT.md",
+  "readme": "/home/scg-hp2/pyhai_go2_workspace/docs/university_pc_reproduction/README.md"
+}

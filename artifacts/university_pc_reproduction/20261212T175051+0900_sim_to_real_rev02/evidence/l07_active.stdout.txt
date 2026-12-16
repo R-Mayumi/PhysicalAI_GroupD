@@ -1,0 +1,5 @@
+{"label": "l07_spawn_joint_state_broadcaster", "exit_code": 0}
+{"label": "l07_spawn_unitree_guide_controller", "exit_code": 0}
+{"label": "l07_active_controllers", "exit_code": 0}
+{"label": "l07_joint_state_preflight", "exit_code": 0}
+{"label": "l07_daemon_stop", "exit_code": 0}

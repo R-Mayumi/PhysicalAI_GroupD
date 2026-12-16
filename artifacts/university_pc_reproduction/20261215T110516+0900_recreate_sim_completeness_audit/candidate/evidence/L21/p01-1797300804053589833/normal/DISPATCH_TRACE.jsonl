@@ -1,0 +1,2 @@
+{"dispatches":1,"event":"executor_reserved","executor":"fixture","logged_mono_ns":26154339403908,"request_id":"p01-normal:fixed","session":"p01-normal"}
+{"event":"fixture_started","logged_mono_ns":26154340147570,"physical_dispatch":false,"session":"p01-normal"}

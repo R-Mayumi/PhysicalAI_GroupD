@@ -1,0 +1,4 @@
+    PID    PPID   UID COMMAND           RSS
+      1       0  1000 codex           19112
+      2       1  1000 python3         17956
+     17       2  1000 ps               4352

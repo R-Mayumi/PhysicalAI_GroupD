@@ -1,0 +1,9 @@
+{
+  "mode": "patched",
+  "fixture_only": true,
+  "action_p02_stop_marker_created": true,
+  "completed_trial_untouched": true,
+  "stale_mailbox_rejected": true,
+  "selected_mailbox": null,
+  "Simulator_started": false
+}

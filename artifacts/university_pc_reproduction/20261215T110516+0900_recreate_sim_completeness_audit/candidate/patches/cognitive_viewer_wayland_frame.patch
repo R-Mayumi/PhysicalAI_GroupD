@@ -1,0 +1,11 @@
+--- a/l06/viewer.py
++++ b/l06/viewer.py
+@@ -16,7 +16,7 @@
+ 
+ def capture(path):
+     tree = subprocess.check_output(["xwininfo", "-root", "-tree"], text=True, timeout=4)
+-    windows = [line for line in tree.splitlines() if re.search(r'"MuJoCo\b', line, re.I)]
++    windows = [line for line in tree.splitlines() if re.search(r'"MuJoCo\b', line, re.I) and 'mutter-x11-frames' not in line]
+     if len(windows) != 1:
+         raise RuntimeError(f"MuJoCo X11 windows: {windows}")
+     win = int(windows[0].split()[0], 16)

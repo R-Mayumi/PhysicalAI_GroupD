@@ -1,0 +1,1 @@
+Initialized empty Git repository in /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T183850+0900/references/upstream.git/

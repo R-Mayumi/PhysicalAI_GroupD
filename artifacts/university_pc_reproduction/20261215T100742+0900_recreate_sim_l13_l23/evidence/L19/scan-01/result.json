@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "A",
+      "hits": [],
+      "age_ms": 27.727691,
+      "rays": [
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT"
+      ]
+    },
+    {
+      "case": "B",
+      "hits": [
+        -15,
+        0,
+        15
+      ],
+      "age_ms": 23.31752,
+      "rays": [
+        "NO_HIT",
+        "NO_HIT",
+        "HIT",
+        "HIT",
+        "HIT",
+        "NO_HIT",
+        "NO_HIT"
+      ]
+    },
+    {
+      "case": "C",
+      "hits": [
+        30,
+        45
+      ],
+      "age_ms": 19.165721,
+      "rays": [
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "NO_HIT",
+        "HIT",
+        "HIT"
+      ]
+    },
+    {
+      "case": "D",
+      "hits": [],
+      "age_ms": 18.904632,
+      "rays": [
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ]
+    }
+  ],
+  "wire_messages": 5,
+  "expiry_events": 4,
+  "pcap": {
+    "frames": 553,
+    "rtps": 325,
+    "non_loopback": [],
+    "multicast_captured_on_lo": {},
+    "drops": 0
+  },
+  "skill_dispatches": 0,
+  "Guide_started": false,
+  "LLM_started": false
+}

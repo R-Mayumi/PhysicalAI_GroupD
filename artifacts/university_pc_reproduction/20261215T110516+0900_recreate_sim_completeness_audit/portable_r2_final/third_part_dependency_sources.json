@@ -1,0 +1,40 @@
+[
+  {
+    "name": "generate_parameter_library",
+    "commit": "21f149b389d16225f6418d28f3d5550642b69b6b"
+  },
+  {
+    "name": "rosidl_dds",
+    "commit": "ab8497770c652edb40d6b1591118198cbcf14237"
+  },
+  {
+    "name": "rsl"
+  },
+  {
+    "name": "ros2_controllers",
+    "commit": "65db73628ebac1948833f0fbdc60973c74d6cd0e"
+  },
+  {
+    "name": "realtime_tools",
+    "commit": "681623c9682f1336a2a1eaf473621093c4231147"
+  },
+  {
+    "name": "cpp_polyfills"
+  },
+  {
+    "name": "ros2_control",
+    "commit": "7f26da889aa0898442d1c0a135ae001add1a9878"
+  },
+  {
+    "name": "xacro",
+    "commit": "a8f9366f496333c8c72ae1134840b5030ece497e"
+  },
+  {
+    "name": "control_msgs",
+    "commit": "58eac120bd6ba2b2d348f38bdf29d327154a0eb4"
+  },
+  {
+    "name": "backward_ros",
+    "commit": "3c71c9f184223f885459ad67a223eb36a5ca347f"
+  }
+]

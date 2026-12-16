@@ -1,0 +1,8 @@
+{
+  "offline_tests": "19/19",
+  "transport": "5 Topics, 10/10 byte-identical UTF-8",
+  "schema_semantics": "normal accepted/invalid rejected",
+  "type": "std_msgs/msg/String",
+  "configured_qos": "RELIABLE/VOLATILE/KEEP_LAST10",
+  "real_team_integration": "unverified; ENV-09 BLOCKED"
+}

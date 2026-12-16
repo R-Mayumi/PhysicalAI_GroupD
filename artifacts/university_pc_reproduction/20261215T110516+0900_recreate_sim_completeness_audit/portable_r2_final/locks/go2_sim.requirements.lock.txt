@@ -1,0 +1,25 @@
+# S03 runtime package lock — WSL2 Ubuntu 22.04 x86_64 CPython 3.10.12
+# Install unitree_sdk2py==1.0.1 from the S02 official editable source, separately.
+# SDK commit: 814556d15970dd2ecf1c9984e845ca02ab07e206
+# SDK archive SHA-256: a1846749593c72534bd957ca6efc33a8883668a44c98a25191480d932803f916
+# pip and setuptools bootstrap versions are in S03/environment_versions.txt.
+absl-py==2.5.1
+click==8.1.8
+cyclonedds==0.10.2
+etils==1.13.0
+fsspec==2026.9.0
+glfw==2.11.0
+importlib_resources==7.1.0
+markdown-it-py==3.0.0
+mdurl==0.1.2
+mujoco==3.17.0
+numpy==2.2.6
+opencv-python==4.12.0.88
+pygame==2.6.1
+Pygments==2.19.2
+PyOpenGL==3.1.10
+rich==13.9.4
+rich-click==1.8.9
+typing_extensions==4.16.0
+websockets==16.1.1
+zipp==4.1.2

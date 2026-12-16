@@ -1,0 +1,1 @@
+{"label": "l06_fixed_scene_observation", "exit_code": 0}

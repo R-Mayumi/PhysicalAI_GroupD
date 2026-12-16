@@ -1,0 +1,4 @@
+{"loop": "L16", "label": "configure", "exit_code": 0}
+{"loop": "L16", "label": "build", "exit_code": 0}
+{"loop": "L16", "label": "ldd", "exit_code": 0}
+{"loop": "L16", "label": "elf", "exit_code": 0}

@@ -1,0 +1,24 @@
+QOS configured tuple WARNING 'WARNING: Publisher liveliness is system_default and subscription liveliness is system_default;'
+QOS explicit tuple OK ''
+QOS incompatible tuple ERROR 'ERROR: Best effort publisher and reliable subscription;'
+Subscription.get_publisher_count=False
+/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rclpy/__init__.py
+configured WARNING 'WARNING: Publisher liveliness is system_default and subscription liveliness is system_default;'
+compatible_explicit OK ''
+reliability_incompatible ERROR 'ERROR: Best effort publisher and reliable subscription;'
+Node.count_publishers (self, topic_name: str) -> int
+Node.get_publishers_info_by_topic (self, topic_name: str, no_mangle: bool = False) -> List[rclpy.topic_endpoint_info.TopicEndpointInfo]
+Node.get_subscriptions_info_by_topic (self, topic_name: str, no_mangle: bool = False) -> List[rclpy.topic_endpoint_info.TopicEndpointInfo]
+Node.destroy_node (self)
+Node.create_publisher (self, msg_type, topic: str, qos_profile: Union[rclpy.qos.QoSProfile, int], *, callback_group: Optional[rclpy.callback_groups.CallbackGroup] = None, event_callbacks: Optional[rclpy.qos_event.PublisherEventCallbacks] = None, qos_overriding_options: Optional[rclpy.qos_overriding_options.QoSOverridingOptions] = None, publisher_class: Type[rclpy.publisher.Publisher] = <class 'rclpy.publisher.Publisher'>) -> rclpy.publisher.Publisher
+Node.create_subscription (self, msg_type, topic: str, callback: Callable[[~MsgType], NoneType], qos_profile: Union[rclpy.qos.QoSProfile, int], *, callback_group: Optional[rclpy.callback_groups.CallbackGroup] = None, event_callbacks: Optional[rclpy.qos_event.SubscriptionEventCallbacks] = None, qos_overriding_options: Optional[rclpy.qos_overriding_options.QoSOverridingOptions] = None, raw: bool = False) -> rclpy.subscription.Subscription
+Publisher.get_subscription_count (self) -> int
+Publisher.publish (self, msg: Union[~MsgType, bytes]) -> None
+Context.ok (self)
+Context.try_shutdown (self)
+Context.shutdown (self)
+SingleThreadedExecutor.add_node (self, node: 'Node') -> bool
+SingleThreadedExecutor.remove_node (self, node: 'Node') -> None
+SingleThreadedExecutor.spin_once (self, timeout_sec: float = None) -> None
+SingleThreadedExecutor.shutdown (self, timeout_sec: float = None) -> bool
+net:[4026533392] pid:[4026533391] Domain 1 localhost 1

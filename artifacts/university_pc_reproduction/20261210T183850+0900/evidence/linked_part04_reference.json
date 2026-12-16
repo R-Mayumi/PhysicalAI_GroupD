@@ -1,0 +1,14 @@
+{
+  "commit": "01079e0a59bcef11dc08fd3b0748708a9a964df3",
+  "reason": "Part05 links this older Part04; no replacement of the university fixed Part04 reference",
+  "files": [
+    {
+      "path": "Project 04：Unitree Go2_第四部：個人PC環境再現_Codex施工手順.md",
+      "sha256": "83362de4f9d68afef783b04216b2added434f3325be0f15c1d5d7d0de3e1790b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "8db38d8775d1a2369e80a54ae39ed35d505ba8a8d6725f3aa15080056f93511e"
+    }
+  ]
+}

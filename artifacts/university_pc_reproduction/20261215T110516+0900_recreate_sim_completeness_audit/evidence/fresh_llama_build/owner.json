@@ -1,0 +1,10 @@
+{
+  "pid": 3,
+  "pgid": 3,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/scripts/l15_build.py"
+  ],
+  "started_jst": "2026-12-15T11:08:42.871280+09:00"
+}

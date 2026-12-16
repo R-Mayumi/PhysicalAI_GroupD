@@ -1,0 +1,23 @@
+# control input message
+
+int32 command
+
+float32 lx
+float32 ly
+float32 rx
+float32 ry
+std_msgs/Header header
+	builtin_interfaces/Time stamp
+		int32 sec
+		uint32 nanosec
+	string frame_id
+
+# List of resource names, e.g. ["arm_joint_1", "arm_joint_2", "gripper_joint"]
+string[] joint_names
+# Key-value pairs representing interfaces and their corresponding values for each joint listed in `joint_names`
+InterfaceValue[] interface_values
+	string[] interface_names
+	float64[] values
+/dynamic_joint_states publisher control_msgs/msg/DynamicJointState joint_state_broadcaster RELIABLE TRANSIENT_LOCAL UNKNOWN 0
+/control_input subscriber control_input_msgs/msg/Inputs unitree_guide_controller RELIABLE VOLATILE UNKNOWN 0
+Observed 1202 samples; 1000.5 Hz

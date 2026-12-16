@@ -1,0 +1,128 @@
+{
+  "checked_jst": "2026-12-10T19:51:04.289454+09:00",
+  "repository": "https://github.com/R-Mayumi/PhysicalAI_GroupD",
+  "branches": [
+    {
+      "branch": "第三部",
+      "head": "08fc7d725a66be8d106b6e7fa6c017e6e2f46817",
+      "pinned_commit": "08fc7d725a66be8d106b6e7fa6c017e6e2f46817",
+      "same_as_instruction_commit": true,
+      "tree_entries": 324,
+      "top_level_files": [
+        ".env.example",
+        ".gitignore",
+        "PC_ACCEPTANCE_REPORT_TEMPLATE.md",
+        "Project 04：Unitree Go2_個人PC環境再現_Codex施工手順.md",
+        "README.md",
+        "dependencies.lock.json",
+        "go2_voice.py",
+        "go2_voice_Yoshida.py",
+        "model_list.txt",
+        "requirements.txt",
+        "setup.sh",
+        "test_go2_camera.py",
+        "test_go2_navigation.py",
+        "test_go2_voice.py",
+        "環境調査.md"
+      ],
+      "simulation_files": [
+        "simulation/GO2_VERIFY.sh",
+        "simulation/README.md",
+        "simulation/go2_joint_ab.py",
+        "simulation/official_verify/README.md",
+        "simulation/official_verify/verify_ros.py",
+        "simulation/official_verify/verify_sdk.py",
+        "simulation/requirements.txt",
+        "simulation/run.sh",
+        "simulation/unitree_mujoco.commit"
+      ],
+      "required_part03_paths": {
+        "SIM_START.sh": false,
+        "SIM_STOP.sh": false,
+        "SIM_VERIFY.sh": false,
+        "tools/r1_drive.py": false,
+        "contracts/Go2_共通インターフェース.schema.json": false,
+        "sources/git/groupd-r7.bundle": false,
+        "sources/git/guide-controller-r9.bundle": false
+      },
+      "part04_06_entry_matches": [],
+      "archives_or_models": [],
+      "source_code_entries": 233
+    },
+    {
+      "branch": "第四部",
+      "head": "e3ee5add13919c59b279c34d204c16305e9197d6",
+      "pinned_commit": "e3ee5add13919c59b279c34d204c16305e9197d6",
+      "same_as_instruction_commit": true,
+      "tree_entries": 2,
+      "top_level_files": [
+        "Project 04：Unitree Go2_第四部：個人PC環境再現_Codex施工手順.md",
+        "README.md"
+      ],
+      "simulation_files": [],
+      "required_part03_paths": {
+        "SIM_START.sh": false,
+        "SIM_STOP.sh": false,
+        "SIM_VERIFY.sh": false,
+        "tools/r1_drive.py": false,
+        "contracts/Go2_共通インターフェース.schema.json": false,
+        "sources/git/groupd-r7.bundle": false,
+        "sources/git/guide-controller-r9.bundle": false
+      },
+      "part04_06_entry_matches": [],
+      "archives_or_models": [],
+      "source_code_entries": 0
+    },
+    {
+      "branch": "第五部",
+      "head": "81dfe3d4e80b1deeb227e0818f675a526822f86a",
+      "pinned_commit": "81dfe3d4e80b1deeb227e0818f675a526822f86a",
+      "same_as_instruction_commit": true,
+      "tree_entries": 2,
+      "top_level_files": [
+        "Project 04：Unitree Go2_第五部：個人PC環境再現_Codex施工手順.md",
+        "README.md"
+      ],
+      "simulation_files": [],
+      "required_part03_paths": {
+        "SIM_START.sh": false,
+        "SIM_STOP.sh": false,
+        "SIM_VERIFY.sh": false,
+        "tools/r1_drive.py": false,
+        "contracts/Go2_共通インターフェース.schema.json": false,
+        "sources/git/groupd-r7.bundle": false,
+        "sources/git/guide-controller-r9.bundle": false
+      },
+      "part04_06_entry_matches": [],
+      "archives_or_models": [],
+      "source_code_entries": 0
+    },
+    {
+      "branch": "第六部",
+      "head": "a2414dad055b08dec8c53b0b339f858548ca2c01",
+      "pinned_commit": "a2414dad055b08dec8c53b0b339f858548ca2c01",
+      "same_as_instruction_commit": true,
+      "tree_entries": 2,
+      "top_level_files": [
+        "Project 04：Unitree Go2_第六部：個人PC環境再現_Codex施工手順.md",
+        "README.md"
+      ],
+      "simulation_files": [],
+      "required_part03_paths": {
+        "SIM_START.sh": false,
+        "SIM_STOP.sh": false,
+        "SIM_VERIFY.sh": false,
+        "tools/r1_drive.py": false,
+        "contracts/Go2_共通インターフェース.schema.json": false,
+        "sources/git/groupd-r7.bundle": false,
+        "sources/git/guide-controller-r9.bundle": false
+      },
+      "part04_06_entry_matches": [],
+      "archives_or_models": [],
+      "source_code_entries": 0
+    }
+  ],
+  "dotenv_contents_read": false,
+  "executed_runtime_code": false,
+  "path_parsing": "NUL-delimited Git output decoded as UTF-8"
+}

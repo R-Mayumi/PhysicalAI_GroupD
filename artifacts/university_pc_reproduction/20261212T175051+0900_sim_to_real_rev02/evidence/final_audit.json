@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checked_jst": "2026-12-13T05:35:05.748066+09:00",
+  "successful_cleanup_cases": 13,
+  "old_B_manifest": "PASS",
+  "fixed_inputs": "PASS",
+  "fixed_Git_sources": "PASS",
+  "runtime_path_changes": [
+    "PhysicalAI_GroupD/simulation/GO2_VERIFY.sh",
+    "env/ros.sh"
+  ],
+  "owned_processes": 0,
+  "active_simulator": false,
+  "strict_world_x": "FAIL; user clarification pending",
+  "ENV-09": "BLOCKED; no team approval/real-node integration evidence"
+}

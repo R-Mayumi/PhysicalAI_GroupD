@@ -1,0 +1,6 @@
+{
+  "returncode": -15,
+  "requested_signal": "SIGTERM",
+  "reason": "original Simulator has perpetual bridge thread; distributed stop uses SIGTERM",
+  "forced_kill": false
+}

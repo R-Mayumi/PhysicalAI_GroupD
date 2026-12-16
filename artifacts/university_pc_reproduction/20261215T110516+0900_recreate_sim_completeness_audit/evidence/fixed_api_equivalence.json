@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "request_body_equal": true,
+  "unchanged": [
+    "SYSTEM",
+    "OUTPUT_SCHEMA",
+    "model",
+    "temperature",
+    "seed",
+    "max_tokens",
+    "cache_prompt",
+    "enable_thinking",
+    "strict_json_schema"
+  ]
+}

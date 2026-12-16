@@ -1,0 +1,54 @@
+--- a/scripts/llm_host.py
++++ b/scripts/llm_host.py
+@@ -21,23 +21,35 @@
+ with socket.socket() as check:check.bind(('127.0.0.1',port))
+ uri=f'http://127.0.0.1:{port}'
+ def http(path,body=None,timeout=5):
+-    assert path.startswith('/') and not path.startswith('//')
+-    data=None if body is None else json.dumps(body,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+-    req=urllib.request.Request(uri+path,data=data,headers={'Content-Type':'application/json; charset=utf-8'})
++    # This dedicated native worker makes HTTP calls on its main thread.
++    # A total deadline also bounds responses which keep sending small chunks.
++    import signal
++    assert signal.getitimer(signal.ITIMER_REAL)==(0.0,0.0)
++    previous=signal.getsignal(signal.SIGALRM)
++    def expired(*_):raise TimeoutError(f'HTTP total deadline exceeded ({timeout}s)')
++    signal.signal(signal.SIGALRM,expired)
++    signal.setitimer(signal.ITIMER_REAL,timeout)
+     try:
+-        with opener.open(req,timeout=timeout) as response:
+-            raw=response.read()
+-    except urllib.error.HTTPError as failure:
+-        raw=failure.read()
+-        failure.raw_http_body=raw.decode('utf-8',errors='replace')
+-        failure.http_status=failure.code
+-        raise
+-    try:
+-        value=json.loads(raw)
+-    except (ValueError,UnicodeError) as failure:
+-        failure.raw_http_body=raw.decode('utf-8',errors='replace')
+-        raise
+-    return value,raw.decode('utf-8')
++        assert path.startswith('/') and not path.startswith('//')
++        data=None if body is None else json.dumps(body,ensure_ascii=False,separators=(',',':')).encode('utf-8')
++        req=urllib.request.Request(uri+path,data=data,headers={'Content-Type':'application/json; charset=utf-8'})
++        try:
++            with opener.open(req,timeout=timeout) as response:
++                raw=response.read()
++        except urllib.error.HTTPError as failure:
++            raw=failure.read()
++            failure.raw_http_body=raw.decode('utf-8',errors='replace')
++            failure.http_status=failure.code
++            raise
++        try:
++            value=json.loads(raw)
++        except (ValueError,UnicodeError) as failure:
++            failure.raw_http_body=raw.decode('utf-8',errors='replace')
++            raise
++        return value,raw.decode('utf-8')
++    finally:
++        signal.setitimer(signal.ITIMER_REAL,0)
++        signal.signal(signal.SIGALRM,previous)
+ def body(q):
+     return dict(model='l06-qwen',temperature=0,seed=42,max_tokens=140,cache_prompt=False,
+       chat_template_kwargs=dict(enable_thinking=False),response_format=dict(type='json_schema',json_schema=dict(name='L06SkillDecision',strict=True,schema=q['schema'])),

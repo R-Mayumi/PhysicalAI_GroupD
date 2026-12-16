@@ -1,0 +1,330 @@
+[
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_get_secbits.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_set_fd.3.gz",
+    "target": "cap_get_file.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_dup.3.gz",
+    "target": "cap_init.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_iab_init.3.gz",
+    "target": "cap_iab.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_iab_compare.3.gz",
+    "target": "cap_iab.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_clear_flag.3.gz",
+    "target": "cap_clear.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_setgroups.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_fill.3.gz",
+    "target": "cap_clear.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_launcher_set_chroot.3.gz",
+    "target": "cap_launch.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_func_launcher.3.gz",
+    "target": "cap_launch.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_copy_int.3.gz",
+    "target": "cap_copy_ext.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_iab_set_vector.3.gz",
+    "target": "cap_iab.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_free.3.gz",
+    "target": "cap_init.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_launcher_set_iab.3.gz",
+    "target": "cap_launch.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/psx_syscall3.3.gz",
+    "target": "libpsx.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_set_mode.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_new_launcher.3.gz",
+    "target": "cap_launch.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_iab_fill.3.gz",
+    "target": "cap_iab.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_drop_bound.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_iab_get_proc.3.gz",
+    "target": "cap_iab.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_iab_dup.3.gz",
+    "target": "cap_iab.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_iab_get_vector.3.gz",
+    "target": "cap_iab.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_get_bound.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_launcher_setuid.3.gz",
+    "target": "cap_launch.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_launcher_callback.3.gz",
+    "target": "cap_launch.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_size.3.gz",
+    "target": "cap_copy_ext.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_to_name.3.gz",
+    "target": "cap_from_text.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_iab_from_text.3.gz",
+    "target": "cap_iab.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_get_flag.3.gz",
+    "target": "cap_clear.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_fill_flag.3.gz",
+    "target": "cap_clear.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_launcher_set_mode.3.gz",
+    "target": "cap_launch.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_from_name.3.gz",
+    "target": "cap_from_text.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/capsetp.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_max_bits.3.gz",
+    "target": "cap_clear.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_iab_set_proc.3.gz",
+    "target": "cap_iab.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_set_file.3.gz",
+    "target": "cap_get_file.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_to_text.3.gz",
+    "target": "cap_from_text.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/psx_syscall.3.gz",
+    "target": "libpsx.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_get_fd.3.gz",
+    "target": "cap_get_file.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/psx_syscall6.3.gz",
+    "target": "libpsx.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_compare.3.gz",
+    "target": "cap_clear.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_iab_to_text.3.gz",
+    "target": "cap_iab.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_set_proc.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_setuid.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_mode_name.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_iab_get_pid.3.gz",
+    "target": "cap_iab.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/psx_set_sensitivity.3.gz",
+    "target": "libpsx.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_launcher_setgroups.3.gz",
+    "target": "cap_launch.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_set_secbits.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_mode.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/capgetp.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_get_mode.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_set_flag.3.gz",
+    "target": "cap_clear.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/man/man3/cap_get_pid.3.gz",
+    "target": "cap_get_proc.3.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/doc/libdw-dev/changelog.Debian.gz",
+    "target": "../libelf1t64/changelog.Debian.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/doc/libcap-dev/changelog.Debian.gz",
+    "target": "../libcap2/changelog.Debian.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/share/doc/libelf-dev/changelog.Debian.gz",
+    "target": "../libelf1t64/changelog.Debian.gz"
+  },
+  {
+    "path": "prefix/native_dev/usr/lib/x86_64-linux-gnu/libcap.so",
+    "target": "libcap.so.2"
+  },
+  {
+    "path": "prefix/native_dev/usr/lib/x86_64-linux-gnu/libdw.so.1",
+    "target": "/usr/lib/x86_64-linux-gnu/libdw.so.1"
+  },
+  {
+    "path": "prefix/native_dev/usr/lib/x86_64-linux-gnu/libelf.so.1",
+    "target": "/usr/lib/x86_64-linux-gnu/libelf.so.1"
+  },
+  {
+    "path": "prefix/native_dev/usr/lib/x86_64-linux-gnu/libcap.so.2",
+    "target": "/usr/lib/x86_64-linux-gnu/libcap.so.2"
+  },
+  {
+    "path": "prefix/native_dev/usr/lib/x86_64-linux-gnu/libpsx.so",
+    "target": "libpsx.so.2"
+  },
+  {
+    "path": "prefix/native_dev/usr/lib/x86_64-linux-gnu/libelf.so",
+    "target": "libelf.so.1"
+  },
+  {
+    "path": "prefix/native_dev/usr/lib/x86_64-linux-gnu/libdw.so",
+    "target": "libdw.so.1"
+  },
+  {
+    "path": "prefix/glfw/usr/share/doc/libgl-dev/changelog.Debian.gz",
+    "target": "../libglvnd0/changelog.Debian.gz"
+  },
+  {
+    "path": "prefix/glfw/usr/share/doc/libegl-dev/changelog.Debian.gz",
+    "target": "../libglvnd0/changelog.Debian.gz"
+  },
+  {
+    "path": "prefix/glfw/usr/share/doc/libglvnd-dev/changelog.Debian.gz",
+    "target": "../libglvnd0/changelog.Debian.gz"
+  },
+  {
+    "path": "prefix/glfw/usr/share/doc/libglx-dev/changelog.Debian.gz",
+    "target": "../libglvnd0/changelog.Debian.gz"
+  },
+  {
+    "path": "prefix/glfw/usr/share/doc/libglfw3-dev/changelog.Debian.gz",
+    "target": "../libglfw3/changelog.Debian.gz"
+  },
+  {
+    "path": "prefix/glfw/usr/lib/x86_64-linux-gnu/libGLdispatch.so",
+    "target": "libGLdispatch.so.0"
+  },
+  {
+    "path": "prefix/glfw/usr/lib/x86_64-linux-gnu/libglfw.so.3",
+    "target": "libglfw.so.3.3"
+  },
+  {
+    "path": "prefix/glfw/usr/lib/x86_64-linux-gnu/libGL.so",
+    "target": "libGL.so.1"
+  },
+  {
+    "path": "prefix/glfw/usr/lib/x86_64-linux-gnu/libGLX.so",
+    "target": "libGLX.so.0"
+  },
+  {
+    "path": "prefix/glfw/usr/lib/x86_64-linux-gnu/libEGL.so",
+    "target": "libEGL.so.1"
+  },
+  {
+    "path": "prefix/glfw/usr/lib/x86_64-linux-gnu/libglfw.so",
+    "target": "libglfw.so.3"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_STANDARD/r9_sdk2/lib/libddscxx.so.0",
+    "target": "libddscxx.so"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_STANDARD/r9_sdk2/lib/libddsc.so.0",
+    "target": "libddsc.so"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/unitree_robots",
+    "target": "../upstream/unitree_mujoco/unitree_robots"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/mujoco",
+    "target": "../mujoco-3.3.6"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/mujoco-3.3.6/lib/libmujoco.so",
+    "target": "libmujoco.so.3.3.6"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_STANDARD/envs/go2_contract",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/envs/go2_contract"
+  },
+  {
+    "path": "workspaces/DTEAM_GO2_STANDARD/envs/go2_sim",
+    "target": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/envs/go2_sim"
+  }
+]

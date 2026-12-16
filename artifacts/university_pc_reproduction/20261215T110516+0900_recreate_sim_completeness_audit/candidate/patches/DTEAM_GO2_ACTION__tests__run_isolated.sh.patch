@@ -1,0 +1,16 @@
+--- a/DTEAM_GO2_ACTION/tests/run_isolated.sh
++++ b/DTEAM_GO2_ACTION/tests/run_isolated.sh
+@@ -1,10 +1,11 @@
+ #!/bin/bash
+ set -Eeuo pipefail
+ root="$(cd -- "$(dirname -- "$0")/.." && pwd -P)"
+-std="$HOME/DTEAM_GO2_STANDARD"
++source "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/scripts/native_env.sh"
++std="/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD"
+ export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 LC_ALL=C.UTF-8
+ if [[ $1 == outer ]]; then
+-  out=$(mktemp -d "$root/evidence/A02/run.XXXXXXXX")
++  out=$(mktemp -d "$RECREATE_ROOT/evidence/L21/fixture-XXXXXXXX")
+   printf '%s\n' "$out"
+   timeout --foreground -k 8s 65s unshare --user --map-root-user --net --pid --fork --kill-child --mount-proc \
+     /bin/bash --noprofile --norc "$0" inner "$out" "$(readlink /proc/self/ns/net)" "$(readlink /proc/self/ns/pid)" > "$out/session.log" 2>&1

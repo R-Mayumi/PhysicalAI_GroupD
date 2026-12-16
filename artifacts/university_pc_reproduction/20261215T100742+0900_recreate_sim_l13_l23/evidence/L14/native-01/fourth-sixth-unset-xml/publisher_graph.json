@@ -1,0 +1,57 @@
+{
+  "detection": [
+    {
+      "name": "s07_r2_contract_pub",
+      "type": "std_msgs/msg/String",
+      "configured_pub_depth": 10,
+      "discovered_pub_depth": 0,
+      "reliability": "RELIABLE",
+      "durability": "VOLATILE",
+      "discovered_history": "UNKNOWN"
+    }
+  ],
+  "robot_state": [
+    {
+      "name": "s07_r2_contract_pub",
+      "type": "std_msgs/msg/String",
+      "configured_pub_depth": 10,
+      "discovered_pub_depth": 0,
+      "reliability": "RELIABLE",
+      "durability": "VOLATILE",
+      "discovered_history": "UNKNOWN"
+    }
+  ],
+  "world_state": [
+    {
+      "name": "s07_r2_contract_pub",
+      "type": "std_msgs/msg/String",
+      "configured_pub_depth": 10,
+      "discovered_pub_depth": 0,
+      "reliability": "RELIABLE",
+      "durability": "VOLATILE",
+      "discovered_history": "UNKNOWN"
+    }
+  ],
+  "action_request": [
+    {
+      "name": "s07_r2_contract_pub",
+      "type": "std_msgs/msg/String",
+      "configured_pub_depth": 10,
+      "discovered_pub_depth": 0,
+      "reliability": "RELIABLE",
+      "durability": "VOLATILE",
+      "discovered_history": "UNKNOWN"
+    }
+  ],
+  "action_result": [
+    {
+      "name": "s07_r2_contract_pub",
+      "type": "std_msgs/msg/String",
+      "configured_pub_depth": 10,
+      "discovered_pub_depth": 0,
+      "reliability": "RELIABLE",
+      "durability": "VOLATILE",
+      "discovered_history": "UNKNOWN"
+    }
+  ]
+}

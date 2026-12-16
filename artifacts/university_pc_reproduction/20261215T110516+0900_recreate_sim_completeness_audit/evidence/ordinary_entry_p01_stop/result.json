@@ -1,0 +1,20 @@
+{
+  "status": "PASS_STOP_TEST",
+  "actual_command": [
+    "bash",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/RECREATE_SIM.sh",
+    "p01"
+  ],
+  "trial": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/evidence/L21/p01-1797300804053589833",
+  "operator_stop_exit": 130,
+  "stop_latency_s": 0.4794865879994177,
+  "remaining_udp_bytes": 0,
+  "residual_processes": 0,
+  "case_directories": [
+    "normal",
+    "discovery-timeout"
+  ],
+  "not_counted_as_P01_pass": true,
+  "actual_skill_dispatches": 0,
+  "Simulator_started": false
+}

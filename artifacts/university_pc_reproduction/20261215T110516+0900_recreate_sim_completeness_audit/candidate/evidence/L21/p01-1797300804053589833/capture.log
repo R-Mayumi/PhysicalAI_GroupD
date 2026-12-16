@@ -1,0 +1,3 @@
+capture_buffer=8388608
+listening on lo
+frames_saved=22 kernel_packets=46 kernel_drops=0

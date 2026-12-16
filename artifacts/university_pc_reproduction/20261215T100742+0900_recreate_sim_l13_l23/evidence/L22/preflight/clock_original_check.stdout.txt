@@ -1,0 +1,18 @@
+{
+  "monitor_clocks": {
+    "samples": 168,
+    "elapsed_s": [
+      6.237228101,
+      6.237228742
+    ],
+    "wall_negative_steps": 0,
+    "mono_nonpositive_steps": 0,
+    "max_mono_gap_s": 0.130146443,
+    "max_relative_step_s": 2.004e-06
+  },
+  "state_samples_in_monitor_window": 6487,
+  "largest_observed_state_gap_s": 0.0025316069986729417,
+  "max_readiness_age_s": 0.001329088,
+  "packet_wall_backsteps": [],
+  "pcap_packets": 79647
+}

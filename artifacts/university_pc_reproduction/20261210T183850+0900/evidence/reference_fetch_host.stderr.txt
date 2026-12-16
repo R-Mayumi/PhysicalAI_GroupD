@@ -1,0 +1,9 @@
+From https://github.com/R-Mayumi/PhysicalAI_GroupD
+ * branch            08fc7d725a66be8d106b6e7fa6c017e6e2f46817 -> FETCH_HEAD
+ * branch            e3ee5add13919c59b279c34d204c16305e9197d6 -> FETCH_HEAD
+ * branch            81dfe3d4e80b1deeb227e0818f675a526822f86a -> FETCH_HEAD
+ * branch            a2414dad055b08dec8c53b0b339f858548ca2c01 -> FETCH_HEAD
+ * branch            3722bc092f28de76cc4dfd0d5dd8c04e8230cb46 -> FETCH_HEAD
+ * branch            dc0dc33998735b4cbe1c4091f0a0d1254633d09b -> FETCH_HEAD
+ * branch            aa851f6909381f0df96bb12f6629a70efa88577b -> FETCH_HEAD
+ * branch            356e8b718d43df31d0e443e6f9e5f9cd1c00aeba -> FETCH_HEAD

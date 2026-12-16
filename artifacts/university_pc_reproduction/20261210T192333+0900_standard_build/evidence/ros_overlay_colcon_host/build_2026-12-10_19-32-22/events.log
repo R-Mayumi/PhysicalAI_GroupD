@@ -1,0 +1,58 @@
+[0.000000] (-) TimerEvent: {}
+[0.000068] (unitree_api) JobQueued: {'identifier': 'unitree_api', 'dependencies': OrderedDict()}
+[0.000087] (unitree_go) JobQueued: {'identifier': 'unitree_go', 'dependencies': OrderedDict()}
+[0.000097] (unitree_hg) JobQueued: {'identifier': 'unitree_hg', 'dependencies': OrderedDict()}
+[0.000291] (unitree_api) JobStarted: {'identifier': 'unitree_api'}
+[0.005980] (unitree_api) JobProgress: {'identifier': 'unitree_api', 'progress': 'cmake'}
+[0.006279] (unitree_api) Command: {'cmd': ['/home/scg-hp2/miniforge3/envs/ros_ai/bin/cmake', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/upstream/unitree_ros2/cyclonedds_ws/src/unitree/unitree_api', '-DPython3_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python', '-DPYTHON_EXECUTABLE=/home/scg-hp2/miniforge3/envs/ros_ai/bin/python', '-DCMAKE_INSTALL_PREFIX=/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/upstream/unitree_ros2/cyclonedds_ws/install_compat_host/unitree_api'], 'cwd': '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/upstream/unitree_ros2/cyclonedds_ws/build_compat_host/unitree_api', 'env': OrderedDict([('CMAKE_BUILD_PARALLEL_LEVEL', '2'), ('USER', 'scg-hp2'), ('XDG_CACHE_HOME', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/.build_cache/ros_host'), ('SHLVL', '0'), ('LD_LIBRARY_PATH', '/home/scg-hp2/miniforge3/envs/ros_ai/opt/rviz_ogre_vendor/lib'), ('HOME', '/home/scg-hp2'), ('OLDPWD', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD'), ('ROS_PYTHON_VERSION', '3'), ('PIP_CONFIG_FILE', '/dev/null'), ('MAKEFLAGS', '-j2'), ('PYTHONNOUSERSITE', '1'), ('GIT_OPTIONAL_LOCKS', '0'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('PYTHONDONTWRITEBYTECODE', '1'), ('ROS_VERSION', '2'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/scg-hp2/miniforge3/envs/ros_ai/bin:/usr/bin:/bin:/usr/sbin:/sbin'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'en_US.UTF-8'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.4I2DZ3'), ('AMENT_PREFIX_PATH', '/home/scg-hp2/miniforge3/envs/ros_ai'), ('GIT_TERMINAL_PROMPT', '0'), ('PWD', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/upstream/unitree_ros2/cyclonedds_ws/build_compat_host/unitree_api'), ('LC_ALL', 'C.UTF-8'), ('PYTHONPATH', '/home/scg-hp2/miniforge3/envs/ros_ai/lib/python310/site-packages:/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages'), ('COLCON', '1'), ('COLCON_HOME', '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/.build_cache/colcon_host'), ('CMAKE_PREFIX_PATH', '/home/scg-hp2/miniforge3/envs/ros_ai')]), 'shell': False}
+[0.045082] (unitree_api) StdoutLine: {'line': b'-- The C compiler identification is GNU 13.3.0\n'}
+[0.081720] (unitree_api) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 13.3.0\n'}
+[0.087596] (unitree_api) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.099366] (-) TimerEvent: {}
+[0.133690] (unitree_api) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.140352] (unitree_api) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.140552] (unitree_api) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.140816] (unitree_api) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.142793] (unitree_api) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.194081] (unitree_api) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.199438] (-) TimerEvent: {}
+[0.201114] (unitree_api) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.201337] (unitree_api) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.201648] (unitree_api) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.205274] (unitree_api) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/ament_cmake/cmake)\n'}
+[0.299543] (-) TimerEvent: {}
+[0.399730] (-) TimerEvent: {}
+[0.474051] (unitree_api) StdoutLine: {'line': b'-- Found Python3: /home/scg-hp2/miniforge3/envs/ros_ai/bin/python (found version "3.10.13") found components: Interpreter \n'}
+[0.499848] (-) TimerEvent: {}
+[0.566678] (unitree_api) StdoutLine: {'line': b'-- Found geometry_msgs: 4.2.3 (/home/scg-hp2/miniforge3/envs/ros_ai/share/geometry_msgs/cmake)\n'}
+[0.599961] (-) TimerEvent: {}
+[0.608418] (unitree_api) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_generator_c/cmake)\n'}
+[0.614311] (unitree_api) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_adapter/cmake)\n'}
+[0.623375] (unitree_api) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.4 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_generator_cpp/cmake)\n'}
+[0.636830] (unitree_api) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.655295] (unitree_api) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.700089] (-) TimerEvent: {}
+[0.732511] (unitree_api) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.2.0 (/home/scg-hp2/miniforge3/envs/ros_ai/share/rosidl_default_generators/cmake)\n'}
+[0.740533] (unitree_api) StderrLine: {'line': b'CMake Error at CMakeLists.txt:26 (find_package):\n'}
+[0.740691] (unitree_api) StderrLine: {'line': b'  By not providing "Findrosidl_generator_dds_idl.cmake" in CMAKE_MODULE_PATH\n'}
+[0.740768] (unitree_api) StderrLine: {'line': b'  this project has asked CMake to find a package configuration file provided\n'}
+[0.740827] (unitree_api) StderrLine: {'line': b'  by "rosidl_generator_dds_idl", but CMake did not find one.\n'}
+[0.740884] (unitree_api) StderrLine: {'line': b'\n'}
+[0.740940] (unitree_api) StderrLine: {'line': b'  Could not find a package configuration file provided by\n'}
+[0.740999] (unitree_api) StderrLine: {'line': b'  "rosidl_generator_dds_idl" with any of the following names:\n'}
+[0.741052] (unitree_api) StderrLine: {'line': b'\n'}
+[0.741112] (unitree_api) StderrLine: {'line': b'    rosidl_generator_dds_idlConfig.cmake\n'}
+[0.741178] (unitree_api) StderrLine: {'line': b'    rosidl_generator_dds_idl-config.cmake\n'}
+[0.741238] (unitree_api) StderrLine: {'line': b'\n'}
+[0.741292] (unitree_api) StderrLine: {'line': b'  Add the installation prefix of "rosidl_generator_dds_idl" to\n'}
+[0.741348] (unitree_api) StderrLine: {'line': b'  CMAKE_PREFIX_PATH or set "rosidl_generator_dds_idl_DIR" to a directory\n'}
+[0.741402] (unitree_api) StderrLine: {'line': b'  containing one of the above files.  If "rosidl_generator_dds_idl" provides\n'}
+[0.741454] (unitree_api) StderrLine: {'line': b'  a separate development package or SDK, be sure it has been installed.\n'}
+[0.741506] (unitree_api) StderrLine: {'line': b'\n'}
+[0.741537] (unitree_api) StderrLine: {'line': b'\n'}
+[0.741554] (unitree_api) StdoutLine: {'line': b'-- Configuring incomplete, errors occurred!\n'}
+[0.744909] (unitree_api) CommandEnded: {'returncode': 1}
+[0.760585] (unitree_api) JobEnded: {'identifier': 'unitree_api', 'rc': 1}
+[0.760816] (unitree_go) JobSkipped: {'identifier': 'unitree_go'}
+[0.760830] (unitree_hg) JobSkipped: {'identifier': 'unitree_hg'}
+[0.760836] (-) EventReactorShutdown: {}

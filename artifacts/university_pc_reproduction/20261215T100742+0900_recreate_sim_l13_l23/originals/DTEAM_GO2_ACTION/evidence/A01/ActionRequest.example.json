@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "timestamp_ns": 1796697988338635637,
+  "clock": "system",
+  "frame_id": "odom",
+  "request_id": "a01-offline-example-001",
+  "profile": "simulation",
+  "timeout_s": 27.0,
+  "action": "forward_distance",
+  "target": {
+    "distance_m": 0.5,
+    "duration_s": null,
+    "speed_mps": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "sha256sum",
+    "--strict",
+    "-c",
+    "EVIDENCE_MANIFEST.sha256"
+  ],
+  "cwd": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build",
+  "exit_code": 0,
+  "verified_files": 18145,
+  "manifest_entries": 18145,
+  "covered_bytes": 1895511532,
+  "manifest_sha256": "26b42aa79193225cf8c8ac59def764b5c96dc2ddee5e226dc030f6e74bab5dab",
+  "excluded_self_files": [
+    "EVIDENCE_MANIFEST.sha256",
+    "MANIFEST_VERIFICATION.json"
+  ],
+  "excluded_environment_dumps_not_read": [
+    "workspaces/DTEAM_GO2_STANDARD/upstream/unitree_ros2/cyclonedds_ws/build_compat_host/unitree_api/colcon_command_prefix_build.sh.env"
+  ],
+  "symlinks_not_followed": 23,
+  "checked_jst": "2026-12-10T19:39:41.615855+09:00",
+  "stderr": ""
+}

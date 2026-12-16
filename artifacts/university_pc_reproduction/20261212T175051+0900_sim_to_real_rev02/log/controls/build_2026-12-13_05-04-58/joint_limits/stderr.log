@@ -1,0 +1,12 @@
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+CMake Error at cmake_install.cmake:137 (file):
+  file INSTALL cannot find
+  "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/build/controls/joint_limits/ament_generate_version_header/joint_limits/joint_limits/version.h":
+  No such file or directory.
+
+

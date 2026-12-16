@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "originals": 151,
+  "native_changed_files": 13,
+  "prior_manifests": "unchanged",
+  "L18_freeze": "PASS",
+  "L22_freeze": "PASS",
+  "P04_formal_runs": 0,
+  "real_robot_connected": false
+}

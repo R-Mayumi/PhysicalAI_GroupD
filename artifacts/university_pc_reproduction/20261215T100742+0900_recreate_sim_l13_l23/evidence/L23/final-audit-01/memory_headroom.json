@@ -1,0 +1,7 @@
+{
+  "samples": 2247,
+  "min_mem_available_kib": 5579252,
+  "min_mem_available_gib": 5.320789337158203,
+  "scope": "Includes real LLM with fourth-part Simulator/Guide and stationary fifth-part sessions",
+  "gpu": "33/33 Vulkan offload, 2GiB dedicated VRAM plus shared GTT; see L15 server logs/drm_memory.json"
+}

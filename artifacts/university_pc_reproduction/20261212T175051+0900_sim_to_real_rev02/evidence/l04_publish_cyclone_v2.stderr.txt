@@ -1,0 +1,23 @@
+1797106166.943765 [1]     python: lo: the same interface may not be selected twice
+[ERROR] [1797106166.943855359] [rmw_cyclonedds_cpp]: rmw_create_node: failed to create domain, error Error
+
+>>> [rcutils|error_handling.c:108] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'error not set, at /opt/conda/build_artifacts/ros-humble-rcl-0_1675689729790/work/ros-humble-rcl/src/work/src/rcl/node.c:263'
+
+with this new error message:
+
+  'rcl node's rmw handle is invalid, at /opt/conda/build_artifacts/ros-humble-rcl-0_1675689729790/work/ros-humble-rcl/src/work/src/rcl/node.c:415'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[ERROR] [1797106166.943881619] [rcl]: Failed to fini publisher for node: 1
+Traceback (most recent call last):
+  File "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/scripts/l04_message_probe_v2.py", line 21, in <module>
+    rclpy.init();node=rclpy.create_node('sim_real_l04_'+mode)
+  File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rclpy/__init__.py", line 172, in create_node
+    return Node(
+  File "/home/scg-hp2/miniforge3/envs/ros_ai/lib/python3.10/site-packages/rclpy/node.py", line 175, in __init__
+    self.__node = _rclpy.Node(
+rclpy._rclpy_pybind11.RCLError: error creating node: rcl node's rmw handle is invalid, at /opt/conda/build_artifacts/ros-humble-rcl-0_1675689729790/work/ros-humble-rcl/src/work/src/rcl/node.c:415

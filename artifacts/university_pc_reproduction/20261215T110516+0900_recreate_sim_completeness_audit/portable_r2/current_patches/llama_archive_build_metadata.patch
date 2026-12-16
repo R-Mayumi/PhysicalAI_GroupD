@@ -1,0 +1,12 @@
+--- a/cmake/build-info.cmake
++++ b/cmake/build-info.cmake
+@@ -46,3 +46,9 @@
+ else()
+     set(BUILD_TARGET "${CMAKE_SYSTEM_NAME} ${CMAKE_SYSTEM_PROCESSOR}")
+ endif()
++
++# Native source archive: its verified PAX commit must override any parent repository.
++if(DEFINED LLAMA_SOURCE_ARCHIVE_COMMIT)
++    set(BUILD_COMMIT "${LLAMA_SOURCE_ARCHIVE_COMMIT}")
++    set(BUILD_NUMBER 0) # Source archives do not contain a revision count.
++endif()

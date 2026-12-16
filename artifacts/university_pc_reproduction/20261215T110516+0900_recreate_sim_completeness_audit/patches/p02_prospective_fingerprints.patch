@@ -1,0 +1,15 @@
+--- a/scripts/native_entry.py
++++ b/scripts/native_entry.py
+@@ -67,8 +67,12 @@
+ if a.command=='p02':
+     e=ROOT/'evidence/L22'
+     label=next('p02-'+str(i).zfill(2) for i in range(2,100) if not (e/('trial.p02-'+str(i).zfill(2)+'.path')).exists())
++    code=execute(['/usr/bin/python3','-B',ROOT/'scripts/capture_local_fingerprints.py','pre',label])
++    if code:raise SystemExit(code)
+     code=execute(['bash',ACTION/'evidence/A03_R06/implementation/run_trial.sh',label,'debug'])
++    post=execute(['/usr/bin/python3','-B',ROOT/'scripts/capture_local_fingerprints.py','after',label])
+     if code:raise SystemExit(code)
++    if post:raise SystemExit(post)
+     out=Path((e/('trial.'+label+'.path')).read_text().strip())
+     env=native_env();env['PYTHONPATH']=str(ACTION/'src')+':'+str(STANDARD/'envs/go2_contract/lib/python3.10/site-packages')+':'+env['PYTHONPATH']
+     code=execute([BASE/'bin/python','-B',ACTION/'evidence/A03_R06/implementation/check_p02.py',out,STANDARD],env)

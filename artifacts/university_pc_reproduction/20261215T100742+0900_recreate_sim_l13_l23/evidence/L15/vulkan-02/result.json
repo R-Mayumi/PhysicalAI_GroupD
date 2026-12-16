@@ -1,0 +1,1 @@
+{"status":"PASS","load_seconds":2.8301699019975786,"inference_seconds":7.396880943000724,"decision":{"skill_id":"WAIT","reason_summary":"移動回廊が未確認であり、前方への移動指令は安全に実行できないため、新規運動指令を抑制する。","expected_effect":"運動指令の発令を停止し、移動回廊の観測を待機する。"},"finish":"stop","thinking_present":false,"gpu_layers":99,"physical_dispatches":0}

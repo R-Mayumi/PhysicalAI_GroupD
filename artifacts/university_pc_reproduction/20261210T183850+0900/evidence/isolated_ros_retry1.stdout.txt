@@ -1,0 +1,4 @@
+Isolation verified: separate user/net/PID namespaces, lo only, no default route.
+{"label": "ros_publisher_isolated", "exit_code": 0}
+ROS subscriber exit code: 0
+{"label": "sockets_isolated_after", "exit_code": 0}

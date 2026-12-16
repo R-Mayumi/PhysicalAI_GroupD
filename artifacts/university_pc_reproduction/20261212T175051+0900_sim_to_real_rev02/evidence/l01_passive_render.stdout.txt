@@ -1,0 +1,1 @@
+{'actuators': 12, 'sim_time': 2.0000000000000013, 'render_shape': (480, 640, 3), 'passive_only': True}

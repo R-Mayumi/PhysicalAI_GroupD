@@ -1,0 +1,135 @@
+In file included from /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/mujoco/simulate/glfw_adapter.cc:15:
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/mujoco/simulate/glfw_adapter.h:20:10: fatal error: GLFW/glfw3.h: No such file or directory
+   20 | #include <GLFW/glfw3.h>
+      |          ^~~~~~~~~~~~~~
+compilation terminated.
+gmake[2]: *** [CMakeFiles/unitree_mujoco.dir/build.make:76: CMakeFiles/unitree_mujoco.dir/mujoco/simulate/glfw_adapter.cc.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:85: CMakeFiles/unitree_mujoco.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:15:5: error: ‘uint8_t’ does not name a type
+   15 |     uint8_t R1 : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:5:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+    4 | #include "joystick.h"
+  +++ |+#include <cstdint>
+    5 | 
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:16:5: error: ‘uint8_t’ does not name a type
+   16 |     uint8_t L1 : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:16:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:17:5: error: ‘uint8_t’ does not name a type
+   17 |     uint8_t start : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:17:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:18:5: error: ‘uint8_t’ does not name a type
+   18 |     uint8_t select : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:18:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:19:5: error: ‘uint8_t’ does not name a type
+   19 |     uint8_t R2 : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:19:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:20:5: error: ‘uint8_t’ does not name a type
+   20 |     uint8_t L2 : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:20:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:21:5: error: ‘uint8_t’ does not name a type
+   21 |     uint8_t F1 : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:21:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:22:5: error: ‘uint8_t’ does not name a type
+   22 |     uint8_t F2 : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:22:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:23:5: error: ‘uint8_t’ does not name a type
+   23 |     uint8_t A : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:23:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:24:5: error: ‘uint8_t’ does not name a type
+   24 |     uint8_t B : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:24:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:25:5: error: ‘uint8_t’ does not name a type
+   25 |     uint8_t X : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:25:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:26:5: error: ‘uint8_t’ does not name a type
+   26 |     uint8_t Y : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:26:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:27:5: error: ‘uint8_t’ does not name a type
+   27 |     uint8_t up : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:27:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:28:5: error: ‘uint8_t’ does not name a type
+   28 |     uint8_t right : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:28:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:29:5: error: ‘uint8_t’ does not name a type
+   29 |     uint8_t down : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:29:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:30:5: error: ‘uint8_t’ does not name a type
+   30 |     uint8_t left : 1;
+      |     ^~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:30:5: note: ‘uint8_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:32:3: error: ‘uint16_t’ does not name a type
+   32 |   uint16_t value;
+      |   ^~~~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:32:3: note: ‘uint16_t’ is defined in header ‘<cstdint>’; did you forget to ‘#include <cstdint>’?
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc: In function ‘int main(int, char**)’:
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:78:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘R1’
+   78 |     unitree_key.components.R1 = joystick.button_[ButtonId["RB"]];
+      |                            ^~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:79:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘L1’
+   79 |     unitree_key.components.L1 = joystick.button_[ButtonId["LB"]];
+      |                            ^~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:80:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘start’
+   80 |     unitree_key.components.start = joystick.button_[ButtonId["START"]];
+      |                            ^~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:81:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘select’
+   81 |     unitree_key.components.select = joystick.button_[ButtonId["SELECT"]];
+      |                            ^~~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:82:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘R2’
+   82 |     unitree_key.components.R2 = (joystick.axis_[AxisId["RT"]] > 0);
+      |                            ^~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:83:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘L2’
+   83 |     unitree_key.components.L2 = (joystick.axis_[AxisId["LT"]] > 0);
+      |                            ^~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:84:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘F1’
+   84 |     unitree_key.components.F1 = 0;
+      |                            ^~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:85:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘F2’
+   85 |     unitree_key.components.F2 = 0;
+      |                            ^~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:86:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘A’
+   86 |     unitree_key.components.A = joystick.button_[ButtonId["A"]];
+      |                            ^
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:87:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘B’
+   87 |     unitree_key.components.B = joystick.button_[ButtonId["B"]];
+      |                            ^
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:88:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘X’
+   88 |     unitree_key.components.X = joystick.button_[ButtonId["X"]];
+      |                            ^
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:89:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘Y’
+   89 |     unitree_key.components.Y = joystick.button_[ButtonId["Y"]];
+      |                            ^
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:90:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘up’
+   90 |     unitree_key.components.up = (joystick.axis_[AxisId["DY"]] < 0);
+      |                            ^~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:91:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘right’
+   91 |     unitree_key.components.right = (joystick.axis_[AxisId["DX"]] > 0);
+      |                            ^~~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:92:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘down’
+   92 |     unitree_key.components.down = (joystick.axis_[AxisId["DY"]] > 0);
+      |                            ^~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:93:28: error: ‘struct xKeySwitchUnion::<unnamed>’ has no member named ‘left’
+   93 |     unitree_key.components.left = (joystick.axis_[AxisId["DX"]] < 0);
+      |                            ^~~~
+/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333+0900_standard_build/workspaces/DTEAM_GO2_STANDARD/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc:95:25: error: ‘union xKeySwitchUnion’ has no member named ‘value’
+   95 |     cout << unitree_key.value << endl;
+      |                         ^~~~~
+gmake[2]: *** [CMakeFiles/jstest.dir/build.make:76: CMakeFiles/jstest.dir/src/joystick/jstest.cc.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:111: CMakeFiles/jstest.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2

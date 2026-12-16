@@ -1,0 +1,513 @@
+[
+  {
+    "path": "DTEAM_GO2_STANDARD/README.md",
+    "uncompressed_bytes": 3485,
+    "compressed_bytes": 1967,
+    "unix_mode": "0o100644",
+    "crc32": "48650e9a"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/RELEASE_MANIFEST.sha256",
+    "uncompressed_bytes": 7403,
+    "compressed_bytes": 3988,
+    "unix_mode": "0o100644",
+    "crc32": "c5a3b914"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/SIM_START.sh",
+    "uncompressed_bytes": 1396,
+    "compressed_bytes": 738,
+    "unix_mode": "0o100755",
+    "crc32": "e61bd28f"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/SIM_STOP.sh",
+    "uncompressed_bytes": 760,
+    "compressed_bytes": 431,
+    "unix_mode": "0o100755",
+    "crc32": "0279a90d"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/SIM_VERIFY.sh",
+    "uncompressed_bytes": 146,
+    "compressed_bytes": 133,
+    "unix_mode": "0o100755",
+    "crc32": "d6aca298"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/contracts/Go2_共通インターフェース.schema.json",
+    "uncompressed_bytes": 14403,
+    "compressed_bytes": 1354,
+    "unix_mode": "0o100644",
+    "crc32": "c8a5ea64"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/contracts/Go2_契約テスト.py",
+    "uncompressed_bytes": 6137,
+    "compressed_bytes": 2189,
+    "unix_mode": "0o100644",
+    "crc32": "3994c0a5"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/contracts/Go2_契約テスト結果.txt",
+    "uncompressed_bytes": 414,
+    "compressed_bytes": 216,
+    "unix_mode": "0o100644",
+    "crc32": "da4e7c3e"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/docs/BUILD_PROCEDURE.md",
+    "uncompressed_bytes": 5713,
+    "compressed_bytes": 2776,
+    "unix_mode": "0o100644",
+    "crc32": "99363065"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/docs/COMMUNICATION_SETUP.md",
+    "uncompressed_bytes": 3876,
+    "compressed_bytes": 2101,
+    "unix_mode": "0o100644",
+    "crc32": "b511e3fd"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/docs/DEPENDENCIES.md",
+    "uncompressed_bytes": 3199,
+    "compressed_bytes": 1921,
+    "unix_mode": "0o100644",
+    "crc32": "7d6ebbc1"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/docs/INSTALL_PROCEDURE.md",
+    "uncompressed_bytes": 5473,
+    "compressed_bytes": 2893,
+    "unix_mode": "0o100644",
+    "crc32": "5b9ab8a9"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/docs/SIMULATION_SETUP.md",
+    "uncompressed_bytes": 3090,
+    "compressed_bytes": 1694,
+    "unix_mode": "0o100644",
+    "crc32": "87539ed0"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/docs/requirements.lock.txt",
+    "uncompressed_bytes": 717,
+    "compressed_bytes": 499,
+    "unix_mode": "0o100644",
+    "crc32": "0be7133b"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/env/cyclonedds-loopback.xml",
+    "uncompressed_bytes": 426,
+    "compressed_bytes": 237,
+    "unix_mode": "0o100644",
+    "crc32": "c4aa2cba"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/env/dds.sh",
+    "uncompressed_bytes": 1537,
+    "compressed_bytes": 712,
+    "unix_mode": "0o100644",
+    "crc32": "2f11d0e9"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/env/fastdds-loopback.xml",
+    "uncompressed_bytes": 1098,
+    "compressed_bytes": 399,
+    "unix_mode": "0o100644",
+    "crc32": "a43194ba"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/env/ros.sh",
+    "uncompressed_bytes": 1281,
+    "compressed_bytes": 640,
+    "unix_mode": "0o100644",
+    "crc32": "47424cb3"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/env/sdk.sh",
+    "uncompressed_bytes": 1009,
+    "compressed_bytes": 546,
+    "unix_mode": "0o100644",
+    "crc32": "d513a664"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S02/MANIFEST.sha256",
+    "uncompressed_bytes": 4182,
+    "compressed_bytes": 2092,
+    "unix_mode": "0o100644",
+    "crc32": "845d0cbc"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S02/source_manifest.tsv",
+    "uncompressed_bytes": 7156,
+    "compressed_bytes": 3195,
+    "unix_mode": "0o100644",
+    "crc32": "67be585f"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S04/path_patch.diff",
+    "uncompressed_bytes": 2196,
+    "compressed_bytes": 1197,
+    "unix_mode": "0o100644",
+    "crc32": "11cdd544"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S05/build_procedure_s02.md",
+    "uncompressed_bytes": 8087,
+    "compressed_bytes": 3693,
+    "unix_mode": "0o100644",
+    "crc32": "d2d7a46f"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S06/original/docs/DEPENDENCIES.md",
+    "uncompressed_bytes": 3608,
+    "compressed_bytes": 2141,
+    "unix_mode": "0o100644",
+    "crc32": "a67784de"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S07/runs/apt_snapshot.log",
+    "uncompressed_bytes": 1148,
+    "compressed_bytes": 482,
+    "unix_mode": "0o100644",
+    "crc32": "1cae9713"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S08/FINAL_ACCEPTANCE_MATRIX.md",
+    "uncompressed_bytes": 3574,
+    "compressed_bytes": 2032,
+    "unix_mode": "0o100644",
+    "crc32": "e6e77672"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S08/INTERFACE_DEVELOPMENT_GUIDE.md",
+    "uncompressed_bytes": 4160,
+    "compressed_bytes": 2252,
+    "unix_mode": "0o100644",
+    "crc32": "b893d2b0"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S08/KNOWN_LIMITATIONS.md",
+    "uncompressed_bytes": 1122,
+    "compressed_bytes": 794,
+    "unix_mode": "0o100644",
+    "crc32": "91bdf397"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S08/RELEASE_INVENTORY.md",
+    "uncompressed_bytes": 5054,
+    "compressed_bytes": 2754,
+    "unix_mode": "0o100644",
+    "crc32": "bcc1cac8"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S08/REPRODUCTION_GUIDE.md",
+    "uncompressed_bytes": 5594,
+    "compressed_bytes": 3031,
+    "unix_mode": "0o100644",
+    "crc32": "a4a49e7f"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/evidence/S08/WORKSPACE_STRUCTURE.md",
+    "uncompressed_bytes": 1990,
+    "compressed_bytes": 1286,
+    "unix_mode": "0o100644",
+    "crc32": "642da138"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/FIXED_ASSETS.sha256",
+    "uncompressed_bytes": 3767,
+    "compressed_bytes": 1890,
+    "unix_mode": "0o100644",
+    "crc32": "12a738e5"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/RUNTIME_ENTRIES.sha256",
+    "uncompressed_bytes": 1468,
+    "compressed_bytes": 872,
+    "unix_mode": "0o100644",
+    "crc32": "c3a5938f"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/archives/mujoco-3.3.6-linux-x86_64.tar.gz",
+    "uncompressed_bytes": 13451991,
+    "compressed_bytes": 13396033,
+    "unix_mode": "0o100644",
+    "crc32": "baeca811"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/archives/unitree-sdk2-python-official-814556d.tar.gz",
+    "uncompressed_bytes": 279400,
+    "compressed_bytes": 279166,
+    "unix_mode": "0o100644",
+    "crc32": "8e2766ee"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/archives/unitree-sdk2-python-vendor-c77e5e0.tar.gz",
+    "uncompressed_bytes": 45994,
+    "compressed_bytes": 45751,
+    "unix_mode": "0o100644",
+    "crc32": "2c5836af"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/git/groupd-r7.bundle",
+    "uncompressed_bytes": 808324,
+    "compressed_bytes": 805380,
+    "unix_mode": "0o100644",
+    "crc32": "3aef771b"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/git/guide-controller-r9.bundle",
+    "uncompressed_bytes": 87358768,
+    "compressed_bytes": 85486791,
+    "unix_mode": "0o100644",
+    "crc32": "cd88f511"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/git/unitree_mujoco.bundle",
+    "uncompressed_bytes": 96716319,
+    "compressed_bytes": 94038356,
+    "unix_mode": "0o100644",
+    "crc32": "e1e2afb4"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/git/unitree_ros2.bundle",
+    "uncompressed_bytes": 1543819,
+    "compressed_bytes": 1536389,
+    "unix_mode": "0o100644",
+    "crc32": "1ae094d2"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/git/unitree_sdk2.bundle",
+    "uncompressed_bytes": 101825472,
+    "compressed_bytes": 100761409,
+    "unix_mode": "0o100644",
+    "crc32": "4f227647"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/patches/r7-workspace-root.proposed.patch",
+    "uncompressed_bytes": 500,
+    "compressed_bytes": 318,
+    "unix_mode": "0o100644",
+    "crc32": "a7807e2d"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/patches/r9-simulator-vs-1eb6642.patch",
+    "uncompressed_bytes": 0,
+    "compressed_bytes": 2,
+    "unix_mode": "0o100644",
+    "crc32": "00000000"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/python-requirements.candidate.txt",
+    "uncompressed_bytes": 624,
+    "compressed_bytes": 412,
+    "unix_mode": "0o100644",
+    "crc32": "ea4ec8c9"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/LICENSE.unitree_mujoco",
+    "uncompressed_bytes": 1559,
+    "compressed_bytes": 833,
+    "unix_mode": "0o100644",
+    "crc32": "02d51887"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/r9_c10_hardware_only.launch.py",
+    "uncompressed_bytes": 1003,
+    "compressed_bytes": 368,
+    "unix_mode": "0o100644",
+    "crc32": "a4ba1404"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/r9_d8_drive.py",
+    "uncompressed_bytes": 3661,
+    "compressed_bytes": 1349,
+    "unix_mode": "0o100644",
+    "crc32": "54a4eae6"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/CMakeLists.txt",
+    "uncompressed_bytes": 1032,
+    "compressed_bytes": 518,
+    "unix_mode": "0o100644",
+    "crc32": "e9834ad7"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/config.yaml",
+    "uncompressed_bytes": 715,
+    "compressed_bytes": 407,
+    "unix_mode": "0o100644",
+    "crc32": "b91deebb"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/joystick/LICENSE-2.0.txt",
+    "uncompressed_bytes": 11347,
+    "compressed_bytes": 3954,
+    "unix_mode": "0o100644",
+    "crc32": "f50a0d8d"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/joystick/joystick.cc",
+    "uncompressed_bytes": 2019,
+    "compressed_bytes": 921,
+    "unix_mode": "0o100755",
+    "crc32": "02e2d19d"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/joystick/joystick.h",
+    "uncompressed_bytes": 3713,
+    "compressed_bytes": 1453,
+    "unix_mode": "0o100755",
+    "crc32": "b2ba4e9f"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/joystick/jstest.cc",
+    "uncompressed_bytes": 2701,
+    "compressed_bytes": 861,
+    "unix_mode": "0o100755",
+    "crc32": "0803d798"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/joystick/readme.md",
+    "uncompressed_bytes": 104,
+    "compressed_bytes": 85,
+    "unix_mode": "0o100644",
+    "crc32": "52c15ebd"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/lodepng/LICENSE",
+    "uncompressed_bytes": 886,
+    "compressed_bytes": 473,
+    "unix_mode": "0o100644",
+    "crc32": "bbdab0c5"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/lodepng/README.md",
+    "uncompressed_bytes": 2238,
+    "compressed_bytes": 876,
+    "unix_mode": "0o100644",
+    "crc32": "d415c4ad"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/lodepng/lodepng.cpp",
+    "uncompressed_bytes": 311879,
+    "compressed_bytes": 75863,
+    "unix_mode": "0o100644",
+    "crc32": "edd709f3"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/lodepng/lodepng.h",
+    "uncompressed_bytes": 107788,
+    "compressed_bytes": 31283,
+    "unix_mode": "0o100644",
+    "crc32": "6ef877e0"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/main.cc",
+    "uncompressed_bytes": 20162,
+    "compressed_bytes": 6234,
+    "unix_mode": "0o100755",
+    "crc32": "a4ee62c7"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/param.h",
+    "uncompressed_bytes": 3736,
+    "compressed_bytes": 1286,
+    "unix_mode": "0o100644",
+    "crc32": "1b59318b"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/physics_joystick.h",
+    "uncompressed_bytes": 2345,
+    "compressed_bytes": 559,
+    "unix_mode": "0o100644",
+    "crc32": "6d93902b"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/sources/r9_mujoco_cpp/simulate_r9/src/unitree_sdk2_bridge.h",
+    "uncompressed_bytes": 13249,
+    "compressed_bytes": 2714,
+    "unix_mode": "0o100644",
+    "crc32": "3199143c"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/tools/r1_drive.py",
+    "uncompressed_bytes": 4117,
+    "compressed_bytes": 1487,
+    "unix_mode": "0o100644",
+    "crc32": "8e68c5eb"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/tools/r1_observe.py",
+    "uncompressed_bytes": 4376,
+    "compressed_bytes": 1684,
+    "unix_mode": "0o100644",
+    "crc32": "fb929fb7"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/tools/sim_acceptance.py",
+    "uncompressed_bytes": 5809,
+    "compressed_bytes": 2263,
+    "unix_mode": "0o100644",
+    "crc32": "aa09abf7"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/tools/sim_capture.py",
+    "uncompressed_bytes": 1534,
+    "compressed_bytes": 689,
+    "unix_mode": "0o100644",
+    "crc32": "63729b7c"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/tools/sim_interface_probe.py",
+    "uncompressed_bytes": 2035,
+    "compressed_bytes": 900,
+    "unix_mode": "0o100644",
+    "crc32": "edc0d5c9"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/tools/sim_measure_rtf.py",
+    "uncompressed_bytes": 1500,
+    "compressed_bytes": 743,
+    "unix_mode": "0o100644",
+    "crc32": "4be43ace"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/tools/sim_result.py",
+    "uncompressed_bytes": 4482,
+    "compressed_bytes": 1864,
+    "unix_mode": "0o100644",
+    "crc32": "7b3928b7"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/tools/sim_session.sh",
+    "uncompressed_bytes": 9220,
+    "compressed_bytes": 3305,
+    "unix_mode": "0o100644",
+    "crc32": "a15df4a1"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/verification/ros_contract/contract_probe.py",
+    "uncompressed_bytes": 7055,
+    "compressed_bytes": 2381,
+    "unix_mode": "0o100644",
+    "crc32": "8ad01e85"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/verification/ros_contract/contract_transport.sh",
+    "uncompressed_bytes": 778,
+    "compressed_bytes": 435,
+    "unix_mode": "0o100644",
+    "crc32": "20b69b56"
+  },
+  {
+    "path": "DTEAM_GO2_STANDARD/verification/ros_contract/requirements.lock.txt",
+    "uncompressed_bytes": 131,
+    "compressed_bytes": 99,
+    "unix_mode": "0o100644",
+    "crc32": "e0938d2f"
+  }
+]

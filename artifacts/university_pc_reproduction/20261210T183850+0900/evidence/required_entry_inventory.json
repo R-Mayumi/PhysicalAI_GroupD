@@ -1,0 +1,32 @@
+[
+  {
+    "reference_path": "part03/tools/r1_drive.py",
+    "exists": false,
+    "sha256": null
+  },
+  {
+    "reference_path": "part03/contracts/Go2_共通インターフェース.schema.json",
+    "exists": false,
+    "sha256": null
+  },
+  {
+    "reference_path": "part03/SIM_START.sh",
+    "exists": false,
+    "sha256": null
+  },
+  {
+    "reference_path": "part03/SIM_STOP.sh",
+    "exists": false,
+    "sha256": null
+  },
+  {
+    "reference_path": "part03/SIM_VERIFY.sh",
+    "exists": false,
+    "sha256": null
+  },
+  {
+    "reference_path": "part03/simulation/GO2_VERIFY.sh",
+    "exists": true,
+    "sha256": "8e1a30192513a7594bb8f13ffc9eb595cc3cc3a00a2dc48c17a39600ade41a6b"
+  }
+]

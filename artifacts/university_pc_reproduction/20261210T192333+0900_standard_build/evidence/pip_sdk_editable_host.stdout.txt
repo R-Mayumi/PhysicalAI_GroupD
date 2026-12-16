@@ -1,0 +1,27 @@
+Obtaining file:///home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261210T192333%2B0900_standard_build/workspaces/DTEAM_GO2_STANDARD/upstream/unitree_sdk2_python
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: cyclonedds==0.10.2 in ./envs/go2_sim/lib/python3.10/site-packages (from unitree_sdk2py==1.0.1) (0.10.2)
+Requirement already satisfied: opencv-python in ./envs/go2_sim/lib/python3.10/site-packages (from unitree_sdk2py==1.0.1) (4.12.0.88)
+Requirement already satisfied: numpy in ./envs/go2_sim/lib/python3.10/site-packages (from unitree_sdk2py==1.0.1) (2.2.6)
+Requirement already satisfied: rich-click in ./envs/go2_sim/lib/python3.10/site-packages (from cyclonedds==0.10.2->unitree_sdk2py==1.0.1) (1.8.9)
+Requirement already satisfied: click>=7 in ./envs/go2_sim/lib/python3.10/site-packages (from rich-click->cyclonedds==0.10.2->unitree_sdk2py==1.0.1) (8.1.8)
+Requirement already satisfied: typing_extensions>=4 in ./envs/go2_sim/lib/python3.10/site-packages (from rich-click->cyclonedds==0.10.2->unitree_sdk2py==1.0.1) (4.16.0)
+Requirement already satisfied: rich>=10.7 in ./envs/go2_sim/lib/python3.10/site-packages (from rich-click->cyclonedds==0.10.2->unitree_sdk2py==1.0.1) (13.9.4)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in ./envs/go2_sim/lib/python3.10/site-packages (from rich>=10.7->rich-click->cyclonedds==0.10.2->unitree_sdk2py==1.0.1) (2.19.2)
+Requirement already satisfied: markdown-it-py>=2.2.0 in ./envs/go2_sim/lib/python3.10/site-packages (from rich>=10.7->rich-click->cyclonedds==0.10.2->unitree_sdk2py==1.0.1) (3.0.0)
+Requirement already satisfied: mdurl~=0.1 in ./envs/go2_sim/lib/python3.10/site-packages (from markdown-it-py>=2.2.0->rich>=10.7->rich-click->cyclonedds==0.10.2->unitree_sdk2py==1.0.1) (0.1.2)
+Building wheels for collected packages: unitree_sdk2py
+  Building editable for unitree_sdk2py (pyproject.toml): started
+  Building editable for unitree_sdk2py (pyproject.toml): finished with status 'done'
+  Created wheel for unitree_sdk2py: filename=unitree_sdk2py-1.0.1-0.editable-py3-none-any.whl size=5863 sha256=7c1b1329609d2653e72ff44bd65d8729831019544e29e7a2af86bba07cea3e19
+  Stored in directory: /tmp/pip-ephem-wheel-cache-r5tlsr4n/wheels/15/ef/22/5e547ba187175de7c5942e9c942749d8ba7c15cd7893505d65
+Successfully built unitree_sdk2py
+Installing collected packages: unitree_sdk2py
+Successfully installed unitree_sdk2py-1.0.1

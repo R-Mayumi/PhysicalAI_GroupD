@@ -1,0 +1,44 @@
+[
+  {
+    "name": "ros-humble-cyclonedds",
+    "version": "0.9.1",
+    "build": "py310h24b8eba_3",
+    "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-cyclonedds-0.9.1-py310h24b8eba_3.tar.bz2",
+    "sha256": "d176dca10aac2f8e136a19e895b54ab73f2a3a53b7561df34c11b3b267980200"
+  },
+  {
+    "name": "ros-humble-fastrtps",
+    "version": "2.6.4",
+    "build": "py310h061b161_3",
+    "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-fastrtps-2.6.4-py310h061b161_3.tar.bz2",
+    "sha256": "34189cdba9c37a8f7e58d13777f84e48a3a5db40da56e95b62cae4cbae70b3d1"
+  },
+  {
+    "name": "ros-humble-rclcpp",
+    "version": "16.0.3",
+    "build": "py310h7c61026_3",
+    "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-rclcpp-16.0.3-py310h7c61026_3.tar.bz2",
+    "sha256": "5078c5cf665674ec48fd1278349094e361c82e9e600c247ccfa443d9f1a24832"
+  },
+  {
+    "name": "ros-humble-rclpy",
+    "version": "3.3.7",
+    "build": "py310h7c61026_3",
+    "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-rclpy-3.3.7-py310h7c61026_3.tar.bz2",
+    "sha256": "f8cc0e815e40b6fb221750463bd2eed037797f085c1644af34922d7dd18aba95"
+  },
+  {
+    "name": "ros-humble-rmw-cyclonedds-cpp",
+    "version": "1.3.4",
+    "build": "py310h7c61026_3",
+    "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-rmw-cyclonedds-cpp-1.3.4-py310h7c61026_3.tar.bz2",
+    "sha256": "2d694871b438a62f9686676f77f2cae2185ba30de898e51c708c59b496afdf86"
+  },
+  {
+    "name": "ros-humble-rmw-fastrtps-cpp",
+    "version": "6.2.2",
+    "build": "py310h7c61026_3",
+    "url": "https://conda.anaconda.org/robostack-staging/linux-64/ros-humble-rmw-fastrtps-cpp-6.2.2-py310h7c61026_3.tar.bz2",
+    "sha256": "357dd6d17cf31b3289efc545f164c53ae53109d494b824851e50e2d810ff0cf5"
+  }
+]

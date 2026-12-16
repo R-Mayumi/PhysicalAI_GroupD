@@ -1,0 +1,14 @@
+{
+  "processes": [],
+  "tcp_udp_listeners": "",
+  "exit_code": 0,
+  "graceful_wait_sec": 0.009221550999427564,
+  "observations": [
+    {
+      "elapsed_s": 0.009208175999447121,
+      "processes": [],
+      "tcp_udp_listeners": ""
+    }
+  ],
+  "status": "PASS"
+}

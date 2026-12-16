@@ -1,0 +1,19 @@
+===== R7-H OFFICIAL VERIFY =====
+===== SDK2 LOWSTATE =====
+SDK_SAMPLE #1 slots=20 motor0_q=-0.134846
+SDK_SAMPLE #2 slots=20 motor0_q=-0.134844
+SDK_SAMPLE #3 slots=20 motor0_q=-0.134842
+SDK2_LOWSTATE_PASS
+===== ROS2 LOWSTATE + SPORTMODESTATE =====
+ROS_LOWSTATE #1 slots=20 motor0_q=-0.134753
+ROS_SPORTSTATE #1 mode=0 error_code=0 position=[-0.08040211, 3.3036365e-06, 0.11654602]
+ROS_LOWSTATE #2 slots=20 motor0_q=-0.134751
+ROS_SPORTSTATE #2 mode=0 error_code=0 position=[-0.080402106, 3.2530588e-06, 0.11654602]
+ROS_LOWSTATE #3 slots=20 motor0_q=-0.134750
+ROS_SPORTSTATE #3 mode=0 error_code=0 position=[-0.08040208, 3.1817483e-06, 0.11654601]
+ROS2_STATES_PASS
+===== D-TEAM GIT =====
+## HEAD (no branch)
+ M simulation/GO2_VERIFY.sh
+R7-H_VERIFY_PASS
+Evidence: /home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/evidence/S04/official_runs/20261213_052233_7

@@ -1,0 +1,29 @@
+{
+  "archive": "/home/scg-hp2/Downloads/DTEAM_GO2_STANDARD_Rev1.1.zip",
+  "bytes": 296562587,
+  "observed_sha256": "a43fa2f5940e97c53f4c3c520ebe2d3aae84c12bd37ef7c8a9d25d124c2ba39b",
+  "trusted_expected_sha256": null,
+  "approval_status": "BLOCKED: independently supplied expected SHA-256 not received",
+  "started_jst": "2026-12-10T19:20:55.649748+09:00",
+  "finished_jst": "2026-12-10T19:20:55.873474+09:00",
+  "sha256_command": [
+    "sha256sum",
+    "--",
+    "/home/scg-hp2/Downloads/DTEAM_GO2_STANDARD_Rev1.1.zip"
+  ],
+  "sha256_exit_code": 0,
+  "archive_unchanged_during_inspection": true,
+  "zip_central_directory_readable": true,
+  "members": 73,
+  "uncompressed_bytes_from_metadata": 302677054,
+  "compressed_bytes_from_metadata": 296549039,
+  "top_level_roots": {
+    "DTEAM_GO2_STANDARD": 73
+  },
+  "metadata_safety_issues": [],
+  "sensitive_dotenv_members_not_opened": 0,
+  "member_contents_read": false,
+  "crc_test_performed": false,
+  "extracted": false,
+  "build_started": false
+}

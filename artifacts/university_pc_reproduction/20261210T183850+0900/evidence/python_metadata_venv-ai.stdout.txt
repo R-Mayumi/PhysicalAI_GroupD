@@ -1,0 +1,21 @@
+{
+  "executable": "/home/scg-hp2/pyhai_go2_workspace/.venv-ai/bin/python",
+  "prefix": "/home/scg-hp2/pyhai_go2_workspace/.venv-ai",
+  "base_prefix": "/home/scg-hp2/miniforge3/envs/ros_ai",
+  "python": "3.10.13 | packaged by conda-forge | (main, Oct 26 2023, 18:07:37) [GCC 12.3.0]",
+  "packages": {
+    "numpy": "2.2.6",
+    "mujoco": "3.17.0",
+    "jsonschema": "4.26.0",
+    "rclpy": null,
+    "ros2cli": null,
+    "ros2launch": null,
+    "colcon-core": null,
+    "cyclonedds": null,
+    "unitree-sdk2py": null,
+    "torch": null,
+    "opencv-python": null,
+    "glfw": "2.11.0",
+    "PyOpenGL": "3.1.10"
+  }
+}

@@ -1,0 +1,41 @@
+[0.179s] colcon.colcon_ros.prefix_path.ament WARNING The path '/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/prefix/control_deps' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+--- stderr: go2_description
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+---
+--- stderr: hardware_unitree_mujoco
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+---
+--- stderr: controller_common
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+---
+--- stderr: keyboard_input
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+---
+--- stderr: unitree_guide_controller
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+---

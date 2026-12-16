@@ -1,0 +1,1 @@
+{"kind":"request","raw":"{\"action\":\"forward_distance\",\"clock\":\"system\",\"frame_id\":\"odom\",\"profile\":\"simulation\",\"request_id\":\"p01-response-timeout:fixed\",\"schema_version\":\"1.0\",\"target\":{\"distance_m\":0.5,\"duration_s\":null,\"speed_mps\":null},\"timeout_s\":27.0,\"timestamp_ns\":1797300800140211082}","wall_ns":1797300800141633235}

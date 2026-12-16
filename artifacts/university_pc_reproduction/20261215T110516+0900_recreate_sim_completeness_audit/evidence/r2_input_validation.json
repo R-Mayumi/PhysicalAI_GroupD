@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "bundle": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/portable_r2_final",
+  "source_input_manifest_verified": true,
+  "updates": 5,
+  "copied_measured_pass_statuses": 0,
+  "N01_actual_hardware": "unverified"
+}

@@ -1,0 +1,40 @@
+{
+  "ENV-01": {
+    "status": "PASS",
+    "scope": "Ubuntu24.04/Conda Humbleのnative移植版。APT Humble標準環境の一致ではない"
+  },
+  "ENV-02": {
+    "status": "PASS",
+    "scope": "受領ZIP既知SHA、固定資産33件、固定Git sourceの一致。入口互換差分は別manifest"
+  },
+  "ENV-03": {
+    "status": "PASS",
+    "scope": "R7公式入口でSDK LowState/ROS LowState/ROS SportModeState各3件"
+  },
+  "ENV-04": {
+    "status": "PASS",
+    "scope": "namespace隔離、2 controller active、12関節/odometer/IMU有限"
+  },
+  "ENV-05": {
+    "status": "PASS",
+    "scope": "FIXEDSTAND6秒、最後3秒水平/Z変動各0.005m以下"
+  },
+  "ENV-06": {
+    "status": "FAIL",
+    "basis": "指示書の最終世界Xを絶対座標として読む場合",
+    "bundled_verifier": "2/2 PASS; ΔX基準",
+    "clarification_pending": true
+  },
+  "ENV-07": {
+    "status": "PASS",
+    "scope": "独立2試行とも物理立位復帰、終端1秒最大水平速度0.01m/s以下、鮮度"
+  },
+  "ENV-08": {
+    "status": "PASS",
+    "scope": "通常停止、独立再起動でENV-04再成立、記録した13隔離ケースの終了時回収確認"
+  },
+  "ENV-09": {
+    "status": "BLOCKED",
+    "scope": "原本契約19/19、試験用5 Topic/10件はPASS。D班承認・実担当ノード統合の証拠なし"
+  }
+}

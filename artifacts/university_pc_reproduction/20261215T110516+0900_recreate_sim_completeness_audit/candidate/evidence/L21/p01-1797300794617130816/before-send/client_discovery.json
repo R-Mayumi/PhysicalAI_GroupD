@@ -1,0 +1,1 @@
+{"node": "act01_preflight_responder", "request_type": "std_msgs/msg/String", "result_type": "std_msgs/msg/String", "qos": "RELIABLE/VOLATILE", "mono_ns": 26148519701596}

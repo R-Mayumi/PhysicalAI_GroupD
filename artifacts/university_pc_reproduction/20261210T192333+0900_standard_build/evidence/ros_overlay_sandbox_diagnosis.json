@@ -1,0 +1,6 @@
+{
+  "reason": "sandbox colcon remained at environment collection; no CMake configure started",
+  "colcon_pids": [],
+  "owned_tree": [],
+  "action": "SIGTERM to owned descendants and colcon only; retry unchanged build under host user"
+}

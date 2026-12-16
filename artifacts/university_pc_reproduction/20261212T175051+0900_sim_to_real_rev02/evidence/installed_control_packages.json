@@ -1,0 +1,153 @@
+{
+  "controls": [
+    {
+      "name": "control_msgs",
+      "version": "4.8.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ]
+    },
+    {
+      "name": "controller_interface",
+      "version": "2.54.4",
+      "licenses": [
+        "Apache License 2.0"
+      ]
+    },
+    {
+      "name": "controller_manager",
+      "version": "2.54.4",
+      "licenses": [
+        "Apache License 2.0"
+      ]
+    },
+    {
+      "name": "controller_manager_msgs",
+      "version": "2.54.4",
+      "licenses": [
+        "BSD"
+      ]
+    },
+    {
+      "name": "hardware_interface",
+      "version": "2.54.4",
+      "licenses": [
+        "Apache License 2.0"
+      ]
+    },
+    {
+      "name": "hardware_interface_testing",
+      "version": "2.54.4",
+      "licenses": [
+        "Apache License 2.0"
+      ]
+    },
+    {
+      "name": "imu_sensor_broadcaster",
+      "version": "2.54.1",
+      "licenses": [
+        "Apache License 2.0"
+      ]
+    },
+    {
+      "name": "joint_limits",
+      "version": "2.54.4",
+      "licenses": [
+        "Apache License 2.0"
+      ]
+    },
+    {
+      "name": "joint_state_broadcaster",
+      "version": "2.54.1",
+      "licenses": [
+        "Apache License 2.0"
+      ]
+    },
+    {
+      "name": "realtime_tools",
+      "version": "2.15.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ]
+    },
+    {
+      "name": "ros2_control",
+      "version": "2.54.4",
+      "licenses": [
+        "Apache License 2.0"
+      ]
+    },
+    {
+      "name": "ros2_control_test_assets",
+      "version": "2.54.4",
+      "licenses": [
+        "Apache License 2.0"
+      ]
+    },
+    {
+      "name": "ros2controlcli",
+      "version": "2.54.4",
+      "licenses": [
+        "Apache License 2.0"
+      ]
+    },
+    {
+      "name": "transmission_interface",
+      "version": "2.54.4",
+      "licenses": [
+        "Apache License 2.0"
+      ]
+    },
+    {
+      "name": "xacro",
+      "version": "2.0.13",
+      "licenses": [
+        "BSD"
+      ]
+    }
+  ],
+  "guide": [
+    {
+      "name": "control_input_msgs",
+      "version": "0.0.0",
+      "licenses": [
+        "Apache-2.0"
+      ]
+    },
+    {
+      "name": "controller_common",
+      "version": "0.0.0",
+      "licenses": [
+        "Apache-2.0"
+      ]
+    },
+    {
+      "name": "go2_description",
+      "version": "1.0.0",
+      "licenses": [
+        "BSD"
+      ]
+    },
+    {
+      "name": "hardware_unitree_mujoco",
+      "version": "0.0.0",
+      "licenses": [
+        "Apache-2.0"
+      ]
+    },
+    {
+      "name": "keyboard_input",
+      "version": "0.0.0",
+      "licenses": [
+        "Apache-2.0"
+      ]
+    },
+    {
+      "name": "unitree_guide_controller",
+      "version": "0.0.0",
+      "licenses": [
+        "Apache-2.0"
+      ]
+    }
+  ]
+}

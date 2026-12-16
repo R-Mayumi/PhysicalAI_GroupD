@@ -1,0 +1,11 @@
+--- a/DTEAM_GO2_COGNITIVE/l06/live.py
++++ b/DTEAM_GO2_COGNITIVE/l06/live.py
+@@ -195,7 +195,7 @@
+     interruption = None
+     emit(TRACE, "action_execution", request=request, source="actual_llm_admitted_and_bound")
+     with (out / "walking_test.log").open("w") as stream:
+-        proc = subprocess.Popen(["timeout", "-k", "3s", f'{request["timeout_s"]}s', "/usr/bin/python3",
++        proc = subprocess.Popen(["timeout", "-k", "3s", f'{request["timeout_s"]}s', os.environ["DTEAM_ROS_PYTHON"],
+                                  "-u", str(standard / "tools/r1_drive.py")],
+                                 stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+         try:

@@ -1,0 +1,9 @@
+{
+  "mode": "baseline",
+  "fixture_only": true,
+  "action_p02_stop_marker_created": false,
+  "completed_trial_untouched": true,
+  "stale_mailbox_rejected": false,
+  "selected_mailbox": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/mailboxes/stale-worker-fixture",
+  "Simulator_started": false
+}

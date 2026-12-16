@@ -1,0 +1,4 @@
+{"loop": "L18", "label": "original_supervisor", "exit_code": 0}
+12 joints with finite state; odometer and IMU present
+
+

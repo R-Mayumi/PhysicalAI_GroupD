@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "namespace_sources": [
+    "evidence/L14/native-01/isolation.json",
+    "evidence/L20/scan-llm-01/isolation.json",
+    "evidence/L16/observe-01/isolation.json",
+    "evidence/L18/acceptance-01/safety-1/isolation.json",
+    "evidence/L18/acceptance-01/trial-1/isolation.json",
+    "evidence/L17/safety-01/isolation.json",
+    "evidence/L17/safety-03/isolation.json",
+    "evidence/L17/safety-02/isolation.json",
+    "evidence/L19/scan-01/isolation.json"
+  ],
+  "owned_namespace_inodes": [
+    "net:[4026533274]",
+    "net:[4026533275]",
+    "net:[4026533392]",
+    "pid:[4026533273]",
+    "pid:[4026533274]",
+    "pid:[4026533391]",
+    "user:[4026532808]",
+    "user:[4026533330]"
+  ],
+  "residual_processes": [],
+  "llm_port_19677_listeners": []
+}

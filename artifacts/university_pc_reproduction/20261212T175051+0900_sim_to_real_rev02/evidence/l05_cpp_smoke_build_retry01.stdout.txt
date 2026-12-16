@@ -1,0 +1,3 @@
+[ 33%] Building CXX object CMakeFiles/sdk_cpp_smoke.dir/main.cpp.o
+[ 66%] Linking CXX executable sdk_cpp_smoke
+[100%] Built target sdk_cpp_smoke

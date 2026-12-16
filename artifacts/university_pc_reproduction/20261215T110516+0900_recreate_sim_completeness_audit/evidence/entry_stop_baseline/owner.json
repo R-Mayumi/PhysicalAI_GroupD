@@ -1,0 +1,10 @@
+{
+  "pid": 4,
+  "pgid": 4,
+  "argv": [
+    "bash",
+    "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261215T110516+0900_recreate_sim_completeness_audit/candidate/RECREATE_SIM.sh",
+    "stop"
+  ],
+  "started_jst": "2026-12-15T11:11:05.395631+09:00"
+}

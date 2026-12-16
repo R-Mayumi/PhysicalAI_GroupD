@@ -1,0 +1,6 @@
+{
+  "vulkan_header": false,
+  "vulkan_loader": false,
+  "glslc": null,
+  "pkg_config": "/usr/bin/pkg-config"
+}

@@ -1,0 +1,94 @@
+{
+  "same_candidate_trials": 2,
+  "execution_codes": [
+    0,
+    0
+  ],
+  "trials": [
+    {
+      "trial": "1",
+      "source_run": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/evidence/S06/runs/run-20261213_052656.jQnc1F",
+      "original_exit_code": 0,
+      "original_verifier": {
+        "result": "PASS",
+        "exit_code": 0,
+        "forward_stop_reason": "TARGET_REACHED",
+        "final_failure_reason": null,
+        "failed_gates": [],
+        "gate_results": {
+          "ENV-04": true,
+          "ENV-05": true,
+          "ENV-06": true,
+          "ENV-07": true,
+          "ENV-08": true
+        },
+        "distance_x_m": 0.503088,
+        "trace_x_max_m": 0.5295326039195061,
+        "max_y_m": 0.05006506008794531,
+        "forward_seconds": 4.33301488699999,
+        "stop_max_horizontal_speed_m_s": 4.620482807134686e-05,
+        "last_observed_fsm": "fixed stand",
+        "physical_stand_observed": true,
+        "last_second_state_gap_s": 0.0013111130001561833,
+        "final_trace_pose": {
+          "x": 0.4351761043071747,
+          "y": 0.04410986229777336,
+          "z": 0.3902522921562195,
+          "roll_deg": -0.08994168003131202,
+          "pitch_deg": -1.6085726608099618,
+          "yaw_deg": 1.5279860093101632
+        },
+        "evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/evidence/S06/runs/run-20261213_052656.jQnc1F"
+      },
+      "final_world_x_m": 0.4351761043071747,
+      "literal_world_x_0_50_to_0_53": false,
+      "max_state_gap_s": 0.022082693999436742,
+      "state_freshness_under_0_6": true,
+      "frozen_skill_sha256": "6d4a13bd0234f327b882074bd335db44973d639154bbf3da5f21321ed172d1c1",
+      "strict_instruction_pass": false
+    },
+    {
+      "trial": "2",
+      "source_run": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/evidence/S06/runs/run-20261213_052749.TPTA8J",
+      "original_exit_code": 0,
+      "original_verifier": {
+        "result": "PASS",
+        "exit_code": 0,
+        "forward_stop_reason": "TARGET_REACHED",
+        "final_failure_reason": null,
+        "failed_gates": [],
+        "gate_results": {
+          "ENV-04": true,
+          "ENV-05": true,
+          "ENV-06": true,
+          "ENV-07": true,
+          "ENV-08": true
+        },
+        "distance_x_m": 0.512475,
+        "trace_x_max_m": 0.5249784141778946,
+        "max_y_m": 0.05692740192898782,
+        "forward_seconds": 4.3371739920003165,
+        "stop_max_horizontal_speed_m_s": 6.242194324132717e-05,
+        "last_observed_fsm": "fixed stand",
+        "physical_stand_observed": true,
+        "last_second_state_gap_s": 0.0012705050003205542,
+        "final_trace_pose": {
+          "x": 0.44520291686058044,
+          "y": 0.04596549645066261,
+          "z": 0.3901175856590271,
+          "roll_deg": -0.055404889860585255,
+          "pitch_deg": -1.7572045168862622,
+          "yaw_deg": -0.027526983001675893
+        },
+        "evidence": "/home/scg-hp2/pyhai_go2_workspace/artifacts/university_pc_reproduction/20261212T175051+0900_sim_to_real_rev02/workspaces/DTEAM_GO2_STANDARD/evidence/S06/runs/run-20261213_052749.TPTA8J"
+      },
+      "final_world_x_m": 0.44520291686058044,
+      "literal_world_x_0_50_to_0_53": false,
+      "max_state_gap_s": 0.016122687999995833,
+      "state_freshness_under_0_6": true,
+      "frozen_skill_sha256": "6d4a13bd0234f327b882074bd335db44973d639154bbf3da5f21321ed172d1c1",
+      "strict_instruction_pass": false
+    }
+  ],
+  "strict_instruction_pass": false
+}
