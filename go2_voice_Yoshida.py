@@ -28,6 +28,7 @@ import ipaddress
 import subprocess
 import shlex
 from contextlib import redirect_stdout
+from go2_runtime_Yoshida import EventLog, StatePolicy
 
 VERSION = "0.5.0"
 SCHEMA_VERSION = "1.0"
@@ -822,10 +823,11 @@ class SafetyError(RuntimeError):
 class SafetyGuard:
     """位置と移動指令の両方を確認します。開始位置は自動リセットしません。"""
 
-    def __init__(self, position, allowed_state_codes=STATE_CODE_PROFILES[DEFAULT_STATE_CODE_PROFILE]):
+    def __init__(self, position, allowed_state_codes=STATE_CODE_PROFILES[DEFAULT_STATE_CODE_PROFILE], state_validator=None):
         self.origin = tuple(position[:2])
         self.allowed_state_codes = frozenset(allowed_state_codes)
-        if 0 not in self.allowed_state_codes or not self.allowed_state_codes <= set(STATE_CODE_PROFILES[1002]):
+        self.state_validator = state_validator
+        if state_validator is None and (0 not in self.allowed_state_codes or not self.allowed_state_codes <= set(STATE_CODE_PROFILES[1002])):
             raise ValueError("許可する状態コードは0を含む0・100・1001・1002の集合にしてください。")
         self.remaining = SAFE_RANGE_M
         self.tripped = False
@@ -840,6 +842,8 @@ class SafetyGuard:
             values = (*state["position"], *state["velocity"], state["yaw_speed"])
             if not all(math.isfinite(v) for v in values):
                 raise SafetyError("Go2の状態に無効な数値があるため停止します。")
+            if self.state_validator is not None:
+                self.state_validator(state)
             if state["error_code"] not in self.allowed_state_codes:
                 allowed = ", ".join(str(code) for code in sorted(self.allowed_state_codes))
                 message = (f"Go2の状態コードが許可範囲外です。"
@@ -907,9 +911,13 @@ def configured_network_interface():
 class Robot:
     """SDKの接続・状態受信・停止処理をまとめたクラスです。"""
 
-    def __init__(self, net_if, monitor_enabled=True, allowed_state_code=DEFAULT_STATE_CODE_PROFILE):
+    def __init__(self, net_if, monitor_enabled=True, allowed_state_code=DEFAULT_STATE_CODE_PROFILE,
+                 state_policy=None, log_dir=None, observe_only=False):
         if allowed_state_code is not None and allowed_state_code not in STATE_CODE_PROFILES:
             raise ValueError("状態コードの設定は0・100・1001・1002のいずれかにしてください。")
+        self.policy = StatePolicy.load(state_policy) if state_policy else None
+        self.telemetry = EventLog(log_dir or ROOT / 'logs' / 'yoshida_state')
+        print(f"実機ログ：{self.telemetry.path}", file=sys.stderr)
         self.io_lock = threading.RLock()
         self.client = None
         self.subscribers = []
@@ -947,12 +955,18 @@ class Robot:
             # 利用者の指定により既定で0・100・1001・1002を許可。値の意味や正常性は断定しません。
             # Noneは以前の呼出しとの互換性のため0のみ。明示した100・1001の許可集合も維持。
             allowed_codes = STATE_CODE_PROFILES[0 if allowed_state_code is None else allowed_state_code]
-            self.guard = SafetyGuard(state["position"], allowed_state_codes=allowed_codes)
-            self.guard.check(state, time.monotonic())
+            if self.policy:
+                allowed_codes = self.policy.codes
+            self.guard = SafetyGuard(state["position"], allowed_state_codes=allowed_codes,
+                                     state_validator=self.validate_state)
+            self.telemetry.write('connected', topic=self.topic, api_version=version,
+                                 net_if=net_if, state_policy=str(state_policy),
+                                 allowed_error_codes=sorted(allowed_codes))
+            if not observe_only:
+                self.guard.check(state, time.monotonic())
             if len(self.guard.allowed_state_codes) > 1:
                 allowed = "・".join(str(code) for code in sorted(self.guard.allowed_state_codes))
-                print(f"状態コードは{allowed}を許可します。0以外の値の意味は未確認です。"
-                      "許可値以外を受信した場合は停止を要求します。")
+                print(f"受信を許可する状態コード：{allowed}。動作許可は別途、実機照合済みの状態表で判定します。")
             print(f"Go2に接続しました。網カード：{net_if}、運動API：{version}")
             print("現在位置を基準にします。移動指令は起動中の合計25cmまでです。")
             # 音声認識・LLMの処理中にも状態を監視します。
@@ -960,16 +974,42 @@ class Robot:
             if monitor_enabled:
                 self.watchdog = threading.Thread(target=self.monitor, daemon=True)
                 self.watchdog.start()
-        except BaseException:
-            self.close()
+        except BaseException as exc:
+            try:
+                self.log_event('connection_failed', error=repr(exc))
+            finally:
+                self.close()
             raise
 
     def receive(self, message, topic):
         state = {"received": time.monotonic(), "position": list(message.position),
                  "velocity": list(message.velocity), "mode": message.mode,
-                 "error_code": message.error_code, "yaw_speed": message.yaw_speed}
+                 "error_code": message.error_code, "yaw_speed": message.yaw_speed,
+                 "body_height": getattr(message, 'body_height', None),
+                 "progress": getattr(message, 'progress', None),
+                 "gait_type": getattr(message, 'gait_type', None)}
         with self.lock:
             self.states[topic] = state
+        try:
+            self.telemetry.state(topic, state)
+        except (OSError, ValueError):
+            # DDSコールバックを落とさず、監視側と次の送信側で停止させる。
+            if self.guard:
+                self.guard.tripped = True
+
+    def validate_state(self, state):
+        if self.telemetry.failed:
+            raise SafetyError('ログ保存が失敗したため停止します。')
+        if self.policy:
+            try:
+                self.policy.check(state)
+            except ValueError as exc:
+                raise SafetyError(str(exc)) from exc
+
+    def log_event(self, event, **data):
+        logger = getattr(self, 'telemetry', None)
+        if logger:
+            logger.write(event, **data)
 
     def state(self):
         with self.lock:
@@ -979,11 +1019,38 @@ class Robot:
         return state
 
     def request(self, method, *values):
-        # 監視側の停止とMove送信を直列化。停止判定後のMove再送を防ぐ。
+        # 停止は状態表・ログ保存失敗によって妨げない。
+        stopping = method.__name__ == 'StopMove'
         with self.io_lock:
-            if method.__name__ in ("Move", "BalanceStand", "StandUp", "StandDown", "Sit", "Hello"):
-                self.guard.check(self.state(), time.monotonic())
-            code = method(*values)
+            try:
+                if not stopping:
+                    self.guard.check(self.state(), time.monotonic())
+                    if getattr(self, 'policy', None) is None or self.policy.active is None:
+                        raise SafetyError('動作ごとの状態許可がありません。--state-policyで実機照合済みの状態表を指定してください。')
+                if not stopping:
+                    allowed_methods = {'forward': 'Move', 'backward': 'Move', 'left': 'Move', 'right': 'Move',
+                                       'stand': 'StandUp', 'sit': 'StandDown', 'sit_down': 'Sit', 'shake_hand': 'Hello'}
+                    if method.__name__ != allowed_methods.get(self.policy.action):
+                        raise SafetyError('選択したactionに対応しないSDK指令です。')
+                if method.__name__ == 'Move' and self.policy.check(self.state()) not in set(self.policy.active['allow_from'] + self.policy.active['complete']):
+                    raise SafetyError('遷移途中の状態ではMoveを送信しません。')
+                self.log_event('command_send', method=method.__name__, arguments=values, state=self.state())
+            except Exception as exc:
+                if not stopping:
+                    self.log_event('command_blocked', method=method.__name__, reason=str(exc))
+                    raise
+            try:
+                code = method(*values)
+            except BaseException as exc:
+                try:
+                    self.log_event('command_exception', method=method.__name__, error=repr(exc))
+                finally:
+                    raise
+            try:
+                self.log_event('command_result', method=method.__name__, return_code=code, state=self.state())
+            except Exception:
+                if not stopping:
+                    raise
             if code != 0:
                 raise RuntimeError(f"Go2の指令が失敗しました。API：{method.__name__}、応答コード：{code}")
 
@@ -1030,7 +1097,88 @@ class Robot:
             time.sleep(SEND_INTERVAL)
         raise SafetyError("低速度の継続を確認できません。次の動作は実行しません。")
 
+    def feedback(self, action, status, message):
+        result = {'action': action, 'status': status, 'message': message}
+        print('[Go2] ' + ' '.join(message.splitlines()), file=sys.stderr, flush=True)
+        self.last_feedback = result
+        try:
+            self.log_event('action_feedback', **result)
+        except (OSError, ValueError):
+            pass  # ログ不良は送信前の安全監視で拒否する。案内と停止要求は妨げない。
+        return result
+
     def execute_action(self, action):
+        name = action['action']
+        if name == 'stop':
+            try:
+                self.log_event('action_selected', action=action, state=self.state())
+            except Exception:
+                pass  # 停止を依頼された場合、ログ保存の失敗で送信を妨げない。
+            self._execute_action(action)
+            return self.feedback(name, 'completed', '停止指令を送信し、低速度の継続を確認しました。')
+        self.log_event('action_selected', action=action, state=self.state())
+        # stopとwaitは姿勢を変更しない。状態表が未設定でも停止は可能。
+        if name == 'wait':
+            self.feedback(name, 'accepted', '停止した状態で待機します。')
+            self._execute_action(action)
+            return self.feedback(name, 'completed', '待機が完了しました。')
+        policy = getattr(self, 'policy', None)
+        entered = False
+        try:
+            self.guard.check(self.state(), time.monotonic())
+            if policy is None:
+                raise SafetyError('状態表が未設定です。まず--checkで観測し、実機照合済みの--state-policyを指定してください。')
+            decision, current = policy.begin(name, self.state())
+            self.log_event('action_decision', action=name, decision=decision, current_state=current)
+            if decision == 'skip':
+                self.confirm_stopped()
+                self.log_event('action_skipped', action=name, reason='すでに指定された状態です。')
+                message = {'stand': 'すでに立っています。立ち上がり動作を省略します。',
+                           'sit': 'すでに伏せています。伏せる動作を省略します。',
+                           'sit_down': 'すでに座っています。お座り動作を省略します。'}.get(
+                               name, f'すでに指定された状態です。{LABELS.get(name, name)}の動作を省略します。')
+                return self.feedback(name, 'skipped', message)
+            self.feedback(name, 'accepted', f'{LABELS.get(name, name)}は現在の状態で許可されています。指令を送信します。')
+            entered = True
+            self._execute_action(action)
+            self.confirm_action_state(policy.active)
+            self.log_event('action_finished', action=name, state=self.state())
+            return self.feedback(name, 'completed', f'{LABELS.get(name, name)}の指令送信と状態確認が完了しました。')
+        except BaseException as exc:
+            status = 'failed' if entered else 'rejected'
+            message = (f'{LABELS.get(name, name)}の処理を中断します。理由：{exc}' if entered else
+                       f'その動作は許可されていません。{LABELS.get(name, name)}は実行しません。理由：{exc}')
+            exc.feedback = self.feedback(name, status, message)
+            self.log_event('action_rejected_or_failed', action=name, error=repr(exc))
+            raise
+        finally:
+            try:
+                if not entered:
+                    self.stop()
+            finally:
+                if policy:
+                    policy.active = None
+                    policy.action = None
+
+    def confirm_action_state(self, rule):
+        deadline = time.monotonic() + rule['timeout_s']
+        since, previous = None, None
+        while time.monotonic() < deadline:
+            state = self.state()
+            self.guard.check(state, time.monotonic())
+            if state['received'] != previous:
+                previous = state['received']
+                if self.policy.check(state) in rule['complete']:
+                    since = state['received'] if since is None else since
+                    if state['received'] - since >= 0.3:
+                        return
+                else:
+                    since = None
+            time.sleep(SEND_INTERVAL)
+        self.guard.tripped = True
+        raise SafetyError('指定した完了状態の継続を確認できません。次の動作は実行しません。')
+
+    def _execute_action(self, action):
         name, params = action["action"], action["params"]
         if name == "stop":
             self.stop()
@@ -1054,9 +1202,8 @@ class Robot:
                     time.sleep(min(SEND_INTERVAL, max(0.0, deadline-time.monotonic())))
             elif name in ("stand", "sit"):
                 self.request(self.client.StandUp if name == "stand" else self.client.StandDown)
-                if name == "stand":
-                    time.sleep(1.0)
-                    self.request(self.client.BalanceStand)
+                # 姿勢変更の途中でStopMoveを割り込ませない。固定1秒待ちから受信状態の確認へ。
+                self.confirm_action_state(self.policy.active)
             elif name == "wait":
                 self.stop()
                 self.confirm_stopped()
@@ -1072,7 +1219,7 @@ class Robot:
                     self.guard.remaining = max(0.0, self.guard.remaining - distance)
                 x = params.get("speed_mps", 0.0) * {"forward": 1, "backward": -1}.get(name, 0)
                 yaw = params.get("angular_speed_rad_s", 0.0) * {"left": 1, "right": -1}.get(name, 0)
-                self.request(self.client.BalanceStand)
+                # 現在の状態表が許可した立位からのみ移動。毎回の姿勢切替は行わない。
                 deadline = time.monotonic() + params["duration_s"]
                 while time.monotonic() < deadline:
                     self.request(self.client.Move, x, 0.0, yaw)
@@ -1090,6 +1237,10 @@ class Robot:
         for sub in self.subscribers:
             sub.Close()
         self.subscribers.clear()
+        try:
+            self.log_event('session_end', stop_failed=self.stop_failed)
+        finally:
+            self.telemetry.close()
 
 
 
@@ -1138,13 +1289,17 @@ def execute_real(plan, args):
     try:
         prepare_sdk(args.sdk_path)
         interface = network_interface(args.net_if if args.net_if is not None else configured_network_interface())
-        robot = Robot(interface, allowed_state_code=args.allow_state_code)
+        robot = Robot(interface, allowed_state_code=args.allow_state_code,
+                      state_policy=getattr(args, 'state_policy', None), log_dir=getattr(args, 'log_dir', None),
+                      observe_only=all(a['action'] == 'stop' for a in checked['actions']))
         for index, action in enumerate(checked["actions"], 1):
-            robot.execute_action(action)
+            outcome = robot.execute_action(action)
             events.append({"index": index, "action": action["action"],
                            "event": ("sdk_gesture_accepted_low_velocity_observed"
                                      if action["action"] in ("sit_down", "shake_hand")
-                                     else "sdk_action_completed_low_velocity_observed")})
+                                     else "sdk_action_completed_low_velocity_observed"),
+                           **({"event": "action_skipped" if outcome["status"] == "skipped" else "action_completed",
+                               "feedback": outcome} if isinstance(outcome, dict) else {})})
     finally:
         if robot is not None:
             try:
@@ -1152,19 +1307,33 @@ def execute_real(plan, args):
             finally:
                 robot.close()
     gesture = checked["actions"][0]["action"] in ("sit_down", "shake_hand")
-    return {**plan, "status": "sdk_gesture_request_accepted" if gesture else "sdk_commands_completed",
+    all_skipped = bool(events) and all(event["event"] == "action_skipped" for event in events)
+    return {**plan, "status": "actions_skipped" if all_skipped else ("sdk_gesture_request_accepted" if gesture else "sdk_commands_completed"),
             "backend": "unitree_sdk2", "real_robot_enabled": True, "events": events,
+            "feedback": [event["feedback"] for event in events if "feedback" in event],
+            "log_file": str(robot.telemetry.path) if getattr(robot, "telemetry", None) else None,
             "gesture_completion_verified": False if gesture else None,
-            "note": ("SDK受理・固定5秒の監視・低速度を確認。お手／お座りの姿勢完成は確認していません。"
-                     if gesture else "SDK応答と低速度の継続を確認。目標距離・角度への到達は保証しません。")}
+            "note": ("すでに指定された状態のため、動作指令を省略しました。" if all_skipped else
+                     "SDK受理・固定5秒の監視・低速度を確認。お手／お座りの姿勢完成は確認していません。" if gesture else
+                     "SDK応答と低速度の継続を確認。目標距離・角度への到達は保証しません。")}
 
 
 def check_connection(args):
     prepare_sdk(args.sdk_path)
     robot = Robot(network_interface(args.net_if if args.net_if is not None else configured_network_interface()),
-                  monitor_enabled=False, allowed_state_code=args.allow_state_code)
+                  monitor_enabled=False, allowed_state_code=args.allow_state_code,
+                  state_policy=getattr(args, 'state_policy', None), log_dir=getattr(args, 'log_dir', None), observe_only=True)
     try:
-        return {"status": "connected", "state": robot.state(), "motion_commands_sent": False}
+        deadline = time.monotonic() + getattr(args, 'observe_seconds', 0)
+        while time.monotonic() < deadline:
+            time.sleep(min(SEND_INTERVAL, max(0, deadline-time.monotonic())))
+            if robot.telemetry.failed:
+                raise SafetyError('観測ログの保存に失敗しました。')
+            if time.monotonic() - robot.state()['received'] > STATE_MAX_AGE:
+                robot.log_event('state_receive_timeout', state=robot.state())
+                raise SafetyError('状態の受信が途切れました。動作指令は送信していません。')
+        return {"status": "connected", "state": robot.state(), "log_file": str(robot.telemetry.path),
+                "motion_commands_sent": False}
     finally:
         robot.close()
 
@@ -1198,10 +1367,15 @@ def main(argv=None):
     parser.add_argument("--allow-state-code", type=int, choices=tuple(STATE_CODE_PROFILES),
                         default=DEFAULT_STATE_CODE_PROFILE,
                         help="1002は状態コード0・100・1001・1002を許可（既定）。1001は0・100・1001、100は0・100、0は0のみ許可。SDKのAPI応答判定は変更しない")
+    parser.add_argument('--state-policy', type=Path, help='実機照合済みの状態・動作許可表JSON。姿勢変更・移動に必須')
+    parser.add_argument('--log-dir', type=Path, help='実機JSONLログの保存先。既定logs/yoshida_state')
+    parser.add_argument('--observe-seconds', type=float, default=0, help='--checkで状態変化だけ記録する秒数（0〜600）')
     parser.add_argument("--check", action="store_true", help="接続と状態受信のみ。動作指令は送信しない")
     args = parser.parse_args(argv)
     inspection_requested = False
     try:
+        if not math.isfinite(args.observe_seconds) or not 0 <= args.observe_seconds <= 600:
+            raise CommandError('--observe-secondsは0〜600秒で指定してください。')
         if args.check:
             with redirect_stdout(sys.stderr):
                 result = check_connection(args)
@@ -1274,6 +1448,7 @@ def main(argv=None):
         return 0
     except (CommandError, OSError, RuntimeError, ValueError, ImportError) as exc:
         print(json.dumps({"status": "rejected", "error": str(exc),
+                          "feedback": getattr(exc, "feedback", None),
                           "real_robot_enabled": args.mode == "real",
                           "motion_may_have_occurred": args.mode == "real" and not inspection_requested,
                           "note": "実機モードで失敗した場合、停止到達は保証できません。状態を確認してください。" if args.mode == "real" and not inspection_requested else "動作指令の送信なし"}, ensure_ascii=False), file=sys.stderr)
