@@ -40,7 +40,13 @@ def robot(clock, moving=False, stale=False):
     bot.guard = app.SafetyGuard([0, 0, 0])
     bot.state = lambda: {'received': 0 if stale else clock.now, 'position': [0, 0, 0],
                          'velocity': [.1 if moving else 0, 0, 0], 'yaw_speed': 0,
-                         'error_code': 0}
+                         'error_code': 0, 'mode': 0}
+    from go2_runtime_Yoshida import StatePolicy
+    # 過去の数値・送信・停止テスト用の架空の確認済み機体。実機の番号表ではない。
+    rule = dict(allow_from=['test'], skip_from=[], transient=[], complete=['test'], timeout_s=1)
+    bot.policy = StatePolicy(dict(verified_on_robot=True, robot_firmware='test-only',
+        states={'test': {'mode': [0], 'error_code': [0,100,1001,1002]}},
+        actions={name: dict(rule) for name in ['forward','backward','left','right','stand','sit','sit_down','shake_hand']}))
     return bot
 
 
@@ -120,7 +126,7 @@ class RealTests(unittest.TestCase):
         original_state = bot.state
         bot.state = lambda: {**original_state(), 'error_code': 1001}
         bot.execute_action(plan('立ち上がって')['actions'][0])
-        self.assertEqual(bot.client.calls, [('StandUp',), ('BalanceStand',), ('StopMove',)])
+        self.assertEqual(bot.client.calls, [('StandUp',), ('StopMove',)])
 
     def test_stand_stops_if_state_changes_from_1001_to_unallowed_1003(self):
         bot = robot(self.clock)

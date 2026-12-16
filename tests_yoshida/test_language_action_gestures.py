@@ -72,7 +72,7 @@ class GestureTests(unittest.TestCase):
             result = original()
             now = self.clock.now
             bot.state = lambda: {'received':now,'position':[0,0,0], 'velocity':[0,0,0],
-                                 'yaw_speed':0,'error_code':0}
+                                 'yaw_speed':0,'error_code':0,'mode':0}
             return result
         bot.client.Hello = Hello
         with self.assertRaises(app.SafetyError):
