@@ -99,6 +99,8 @@ class PipelineTests(unittest.TestCase):
             folder=root/'make_code/navigation';folder.mkdir(parents=True)
             (folder/'map.json').write_text(json.dumps({'机':{'x':1,'y':2,'yaw':0}}))
             (folder/'goto.py').write_text('raise RuntimeError("実機用を起動した")')
+            perception = root/'make_code/perception'; perception.mkdir(parents=True)
+            (perception/'mode3.py').write_text('raise RuntimeError("認識用を起動した")')
             (root/'go2_voice_Yoshida.py').write_bytes((ROOT/'go2_voice_Yoshida.py').read_bytes())
             args=self.args('--text','机に行って');args.project_root=root
             self.reply('goto_location',{'location':'机'})

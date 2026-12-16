@@ -133,3 +133,9 @@ Whisperの録音/音声ファイル引き渡しと失敗処理も代替データ
 Yoshidaの実機action経路で姿勢変更・移動を行うには、確認済みの状態表が必要です。`--state-policy`と`--log-dir`をvoice_client.pyまたはserver.pyに渡せます。まず読み取り専用の観測で実機の番号を照合してください。
 
 [変更内容と観測手順](../docs/yoshida_language_actions/状態ログと動作許可_20261216.html)
+
+## 目的地移動とMode 3の連携（2026-12-16）
+
+このブランチはローカルWhisper＋Ollamaで指示を解釈します。`goto_location("位置A")`は`perceptin_machida`のgoto.pyとmode3.pyを1ジョブとして起動します。Mode 3の画像認識にはOpenRouterを使います。
+
+[移動とMode 3の連携](../docs/yoshida_language_actions/目的地移動とMode3の連携_20261216.html) / [OpenRouter版との比較・計測方法](../docs/yoshida_language_actions/OpenRouter版とWhisper版の比較_20261216.html)

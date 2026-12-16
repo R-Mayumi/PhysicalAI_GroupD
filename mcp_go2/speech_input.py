@@ -15,6 +15,9 @@ def legacy(root):
     path = Path(root)/'go2_voice_Yoshida.py'
     spec = importlib.util.spec_from_file_location('go2_voice_backend', path)
     module = importlib.util.module_from_spec(spec)
+    parent = str(Path(root).resolve())
+    if parent not in sys.path:
+        sys.path.insert(0, parent)
     spec.loader.exec_module(module)
     return module
 

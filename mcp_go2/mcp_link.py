@@ -17,6 +17,10 @@ async def connection(args):
         value = getattr(args, key, None)
         if value:
             command += [flag, str(value.expanduser().resolve())]
+    if getattr(args, 'perception_python', None):
+        command += ['--perception-python', args.perception_python]
+    if getattr(args, 'mode3_config', None):
+        command += ['--mode3-config', str(args.mode3_config.expanduser().resolve())]
     if args.net_if:
         command += ['--net-if', args.net_if]
     if args.lidar_calibration:
