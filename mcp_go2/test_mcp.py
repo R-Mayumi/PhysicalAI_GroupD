@@ -21,6 +21,12 @@ class RoutingTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        navigation = self.root/'make_code/navigation'
+        navigation.mkdir(parents=True)
+        (navigation/'map.json').write_text(json.dumps({'desk':{'x':1,'y':2,'yaw':0}}))
+        perception = self.root/'make_code/perception'
+        perception.mkdir(parents=True)
+        (perception/'mode3.py').write_text('raise RuntimeError("mockで認識を起動した")')
         self.routes = Routes(self.root)
         self.jobs = Jobs(self.routes, sys.executable, 5)
         self.addCleanup(self.jobs.close)
@@ -53,10 +59,12 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(args[args.index('--state-policy')+1], str(self.routes.state_policy.resolve()))
         self.assertEqual(args[args.index('--log-dir')+1], str(self.routes.log_dir.resolve()))
         # 他担当の経路へYoshida用の設定を混入させない。
+        self.script('make_code/navigation/goto.py')
         self.assertNotIn('--state-policy', self.routes.goto_location('desk')[1])
 
     def test_named_and_coordinate_navigation_routes(self):
-        self.assertEqual(self.routes.goto_location('desk')[0].name, 'goto.py')
+        self.script('make_code/navigation/goto.py')
+        self.assertEqual(self.routes.goto_location('desk')[0].name, 'navigation_session.py')
         script,args,_ = self.routes.goto_pose(-1,2,.3)
         self.assertEqual(script.name, 'go2_goto.py')
         self.assertEqual(args, ['--','-1','2','0.3'])
@@ -86,9 +94,9 @@ class RoutingTests(unittest.TestCase):
 
     def test_real_route_executes_registered_python_with_literal_arguments(self):
         self.routes.mode = 'real'
-        self.script('make_code/navigation/goto.py','import sys,json; print(json.dumps(sys.argv[1:]))')
-        result = self.finished(self.jobs.start(self.routes.goto_location('desk; echo not-a-command')))
-        self.assertEqual(json.loads(result['output_tail']),['desk; echo not-a-command'])
+        self.script('make_code/navigation/go2_goto.py','import sys,json; print(json.dumps(sys.argv[1:]))')
+        result = self.finished(self.jobs.start(self.routes.goto_pose(-1,2,.3)))
+        self.assertEqual(json.loads(result['output_tail']),['--','-1','2','0.3'])
 
     def test_action_payload_preserves_unspecified_values(self):
         self.script('go2_voice_Yoshida.py', 'import sys,json; from pathlib import Path; print(Path(sys.argv[-1]).read_text())')
@@ -98,10 +106,10 @@ class RoutingTests(unittest.TestCase):
 
     def test_only_one_running_job_and_interrupt(self):
         self.routes.mode='real'
-        self.script('make_code/navigation/goto.py', 'import time; time.sleep(30)')
-        job=self.jobs.start(self.routes.goto_location('desk'))
+        self.script('make_code/navigation/go2_goto.py', 'import time; time.sleep(30)')
+        job=self.jobs.start(self.routes.goto_pose(1,2,0))
         with self.assertRaises(ValueError):
-            self.jobs.start(self.routes.goto_location('desk'))
+            self.jobs.start(self.routes.goto_pose(1,2,0))
         self.jobs.stop(job['job_id'])
         result=self.finished(job)
         self.assertEqual(result['stop_requested'],'user')
@@ -109,9 +117,9 @@ class RoutingTests(unittest.TestCase):
 
     def test_deadline_requests_interrupt_without_status_polling(self):
         self.routes.mode='real'
-        self.script('make_code/navigation/goto.py','import time; time.sleep(30)')
+        self.script('make_code/navigation/go2_goto.py','import time; time.sleep(30)')
         self.jobs.timeout=.1
-        result=self.finished(self.jobs.start(self.routes.goto_location('desk')))
+        result=self.finished(self.jobs.start(self.routes.goto_pose(1,2,0)))
         self.assertEqual(result['stop_requested'],'timeout')
 
 
@@ -145,7 +153,7 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_stdio_navigation_uses_both_original_entry_points(self):
         async with self.connect() as client:
-            for tool,args,file in [('goto_location',{'location':'desk'},'goto.py'),
+            for tool,args,file in [('goto_location',{'location':'位置A'},'goto.py'),
                                    ('goto_pose',{'x':-1.0,'y':2.0},'go2_goto.py')]:
                 reply=await client.call_tool(tool,args)
                 self.assertFalse(reply.is_error)

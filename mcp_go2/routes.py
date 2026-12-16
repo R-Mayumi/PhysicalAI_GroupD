@@ -16,6 +16,8 @@ FIELDS = {
     'wait': ('duration_s',),
     **{name: () for name in ('stop', 'stand', 'sit', 'sit_down', 'shake_hand', 'inspect_surroundings')},
 }
+NAVIGATION_SESSION = Path(__file__).with_name('navigation_session.py')
+
 FEATURES = {
     'camera_view': ('camera/go2_camera.py', []),
     'camera_check': ('camera/go2_camera.py', ['--check']),
@@ -42,6 +44,9 @@ class Routes:
     state_policy: Path | None = None
     log_dir: Path | None = None
 
+    perception_python: str | None = None
+    mode3_config: Path | None = None
+
     def connection(self):
         return ['--net-if', self.net_if] if self.net_if else []
 
@@ -63,9 +68,16 @@ class Routes:
         return self.root/'go2_voice_Yoshida.py', args, document
 
     def goto_location(self, location):
-        if not isinstance(location, str) or not location.strip() or len(location) > 80 or location.startswith('-'):
-            raise ValueError('登録済みの目的地名を指定してください。')
-        return self.root/'make_code/navigation/goto.py', [*self.connection(), location], None
+        from navigation_targets import validate_destination
+        validate_destination(self.root, location)
+        for relative in ('make_code/navigation/goto.py','make_code/perception/mode3.py'):
+            if not (self.root/relative).is_file():
+                raise ValueError(f'呼び出し先がありません：{relative}')
+        args = ['--project-root', str(self.root), '--mode', self.mode, '--location', location, *self.connection()]
+        for flag, value in (('--perception-python', self.perception_python), ('--mode3-config', self.mode3_config), ('--log-dir', self.log_dir)):
+            if value:
+                args += [flag, str(value)]
+        return NAVIGATION_SESSION, args, None
 
     def goto_pose(self, x, y, yaw):
         x, y, yaw = (finite(v) for v in (x, y, yaw))
@@ -88,6 +100,8 @@ class Routes:
         if document is not None:
             request_file.write_text(json.dumps(document, allow_nan=False), encoding='utf-8')
             return [str(script), *args, '--input-json', str(request_file)]
+        if script == NAVIGATION_SESSION:
+            return [str(script), *args]  # 内部でmockを処理し、2つの起動予定を返す。
         if self.mode == 'mock':
             return [str(Path(__file__).with_name('mock_action.py')), str(script), *args]
         return [str(script), *args]

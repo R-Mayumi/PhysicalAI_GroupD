@@ -4,6 +4,7 @@ import asyncio
 import json
 from pathlib import Path
 import sys
+import time
 from jsonschema.exceptions import ValidationError
 from mcp.shared.exceptions import MCPError
 from mcp_link import connection, execute
@@ -15,13 +16,16 @@ from openrouter_api import choose_tool as choose_remote, settings as remote_sett
 
 
 async def run(args):
+    started = time.perf_counter()
     requested_model = args.model
     text = await asyncio.to_thread(read_text, args)
+    input_seconds = time.perf_counter() - started
     print('認識した指示：'+text, file=sys.stderr, flush=True)
     # 停止はOllamaを待たない。否定・質問等の既存検査も維持する。
     stopped = legacy(args.project_root).precheck_text(text)
     async with connection(args) as client:
         definitions = tool_definitions((await client.list_tools()).tools)
+        interpretation_started = time.perf_counter()
         if stopped is not None:
             name, arguments = 'stop', {}
         else:
@@ -35,14 +39,19 @@ async def run(args):
                 name, arguments = await asyncio.to_thread(
                     choose_tool, text, definitions, args.project_root, locations,
                     args.model, args.ollama_url, args.ollama_timeout)
+        interpretation_seconds = 0.0 if stopped is not None else time.perf_counter() - interpretation_started
         print('選択したツール：'+json.dumps({'name': name, 'arguments': arguments}, ensure_ascii=False),
               file=sys.stderr, flush=True)
+        execution_started = time.perf_counter()
         job = await execute(client, name, arguments, args.job_timeout)
+        execution_seconds = time.perf_counter() - execution_started
     return {'version': '0.7.0', 'text': text, 'tool': name, 'arguments': arguments,
             'input_source': 'text' if args.text is not None else args.speech_engine,
             'interpreter': 'stop_override' if stopped is not None else args.interpreter,
             'model_requested': None if stopped is not None else requested_model,
-            'mcp_used': True, 'job': job, 'feedback': job.get('feedback', []),
+            'mcp_used': True, 'job': job,
+            'timings': {'input_seconds': input_seconds, 'interpretation_seconds': interpretation_seconds,
+                        'execution_seconds': execution_seconds, 'total_seconds': time.perf_counter()-started}, 'feedback': job.get('feedback', []),
             'summary': ('Pythonが正常終了しました。実際の到達・姿勢完成は実機とログで確認してください。'
                         if job.get('exit_code') == 0 else 'Pythonが失敗または中断しました。ログを確認してください。')}
 
@@ -60,6 +69,8 @@ def parser():
     p.add_argument('--ollama-timeout', type=float, default=120)
     p.add_argument('--job-timeout', type=float, default=150)
     p.add_argument('--net-if')
+    p.add_argument('--perception-python', help='Mode 3の依存が入ったPython。省略時はrobot-python')
+    p.add_argument('--mode3-config', type=Path)
     p.add_argument('--state-policy', type=Path)
     p.add_argument('--log-dir', type=Path)
     p.add_argument('--lidar-calibration', type=Path)
@@ -70,6 +81,8 @@ def main(argv=None):
     args = parser().parse_args(argv)
     try:
         args.project_root = args.project_root.expanduser().resolve()
+        if args.perception_python and '/' in args.perception_python:
+            args.perception_python = str(Path(args.perception_python).expanduser().resolve())
         if '/' in args.robot_python:
             args.robot_python = str(Path(args.robot_python).expanduser().resolve())
         if not 0 < finite(args.seconds) <= 30 or not 0 <= args.countdown <= 10:

@@ -145,3 +145,11 @@ python mcp_go2/voice_client.py --voice --speech-engine openrouter --interpreter 
 ```
 
 [設定・モデル・変更点・検証範囲の説明](../docs/yoshida_language_actions/OpenRouterへの切替_20261216.html)
+
+## 目的地移動とMode 3の連携（2026-12-16）
+
+`goto_location("位置A")`は、`perceptin_machida`の`goto.py`と`mode3.py`を1ジョブとして起動します。有効な認識を確認してから移動し、終了・中断時には両方へ終了を要求します。Mode 3は独立したMCPツールとして公開しません。
+
+[連携の構造・準備・実行・検証範囲](../docs/yoshida_language_actions/目的地移動とMode3の連携_20261216.html)
+
+[OpenRouter版とWhisper＋Ollama版の比較・計測方法](../docs/yoshida_language_actions/OpenRouter版とWhisper版の比較_20261216.html)

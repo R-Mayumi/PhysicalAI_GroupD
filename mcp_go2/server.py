@@ -53,7 +53,7 @@ def build_server(routes, python, timeout=150):
     @mcp.tool()
     @tool_errors
     def goto_location(location: str) -> dict[str, object]:
-        """goto.pyを呼び、map.jsonに登録した目的地名へ移動。外部で地図とLocalizationの準備が必要。"""
+        """goto.pyとmode3.pyを1組で起動。Mode 3の認識開始後に登録済み目的地へ移動し、終了時に両方を終了する。外部で地図とLocalizationの準備が必要。"""
         return jobs.start(routes.goto_location(location))
 
     @mcp.tool()
@@ -91,6 +91,8 @@ def main():
     parser.add_argument('--robot-python', default=sys.executable, help='ROS/SDKが入ったPythonの絶対パス')
     parser.add_argument('--mode', choices=['mock', 'real'], default='mock')
     parser.add_argument('--net-if')
+    parser.add_argument('--perception-python', help='Mode 3の依存が入ったPython。省略時はrobot-python')
+    parser.add_argument('--mode3-config', type=Path)
     parser.add_argument('--state-policy', type=Path)
     parser.add_argument('--log-dir', type=Path)
     parser.add_argument('--lidar-calibration', type=Path)
@@ -100,7 +102,8 @@ def main():
         parser.error('--job-timeoutは1〜600秒です。')
     routes = Routes(args.project_root.expanduser().resolve(), args.mode, args.net_if,
                     args.lidar_calibration.expanduser().resolve() if args.lidar_calibration else None,
-                    args.state_policy, args.log_dir)
+                    args.state_policy, args.log_dir,
+                    args.perception_python, args.mode3_config.expanduser().resolve() if args.mode3_config else None)
     build_server(routes, args.robot_python, args.job_timeout).run(transport='stdio')
 
 
