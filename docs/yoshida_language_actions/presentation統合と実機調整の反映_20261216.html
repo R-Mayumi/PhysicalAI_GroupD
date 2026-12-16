@@ -1,0 +1,24 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>presentation統合と実機調整の反映</title><style>body{font:16px/1.9 system-ui,sans-serif;max-width:1000px;margin:40px auto;padding:0 24px;background:#f4faf8;color:#16333a}section{padding:24px;background:white;border:1px solid #d6e5df;border-radius:12px;margin:24px 0}table{border-collapse:collapse;width:100%}td,th{padding:10px;border:1px solid #d6e5df;text-align:left}pre{padding:18px;background:#14353d;color:#e2f9ee;white-space:pre-wrap;border-radius:8px}code{overflow-wrap:anywhere}a{color:#087962}</style><h1>presentation統合と実機調整の反映</h1><p>2026-12-16 / 対象ブランチ：<strong>feature/go2-presentation-gui</strong></p><p><a href="常駐GUIとここだよ監視_20261216.html">UI・距離監視の詳しい説明</a> / <a href="../../mcp_go2/README.md">起動手順</a></p>
+<section><h2>何を統合したか</h2><p>実機調整済みの <code>feature/yoshida-openrouter</code>（e8429d5）と、表示・呼びかけの <code>feature/go2-presentation-gui</code>（edd9aa0）を組み合わせました。OpenRouter版の音声認識・指示解釈、MCP、Yoshida動作本体、ナビゲーション、登録地点の地図、認識モジュールとテストを含みます。元のOpenRouterブランチとmasterは変更しません。</p><pre>robot_app.py（指示を繰り返し受け付ける）
+ ├ 音声 → Whisper / OpenRouter → Ollama / OpenRouter
+ │        → 検査 → MCP → 各動作Python
+ │                  └ goto_location("位置A") → navigation_session.py → goto.py
+ └ 常駐サービス
+     ├ 状態UI ← Go2実測 / カメラ / 指示 / 実行イベント
+     └ UWB距離監視 → 条件成立時「ここだよ」</pre><p><strong>今回の最新版では、地点への移動にMode3を同時起動しません。</strong>実機調整版のgoto単独動作を維持しています。認識コード自体は残しています。</p></section>
+<section><h2>実機調整を戻さないための整理</h2><table><tr><th>処理</th><th>統合後</th></tr><tr><td>姿勢変更</td><td>立つ・伏せる・お座りが正常終了した後に、不要なStopMoveで姿勢を戻さない修正を維持。</td></tr><tr><td>状態判定</td><td>CheckModeでmcfと識別できた場合に内蔵ルールを選ぶ。カスタム表も指定可能。状態番号とSDKの応答コードは別物で、SDKは0のみ成功。</td></tr><tr><td>すでにその姿勢</td><td>「すでに立っています」等を返して省略する実機調整版の処理を維持。</td></tr><tr><td>音声・実行待ち</td><td>録音の残り時間、AI処理中、子プログラムの進捗表示を維持。UIには解釈した指示を日本語で表示。</td></tr><tr><td>OpenRouter</td><td>接続先の互換性を妨げるparallel_tool_callsを送らない修正と、1ツールのみ受理する検査を維持。</td></tr><tr><td>認識の音声</td><td>環境説明の受理と繰り返し警告の調整を維持。「ここだよ」との音声接続の重複をロックで抑制。</td></tr></table></section>
+<section><h2>起動</h2><p>以下はリポジトリ直下で実行します。MCP用Pythonと、実機用のSDK・ROSが使えるPythonを用意します。Pythonの仮想環境ディレクトリ自体はコピーせず、各requirementsから作ります。既存の実機用環境も利用できます。</p><pre># MCPのライブラリ（Python 3.11以上）
+python -m pip install -r mcp_go2/requirements.txt
+
+# 画面と継続入力の模擬確認
+python mcp_go2/robot_app.py --keyboard --mode mock
+
+# 実機・OpenRouterによる音声認識と指示解釈
+python mcp_go2/robot_app.py --voice --mode real \
+  --speech-engine openrouter --interpreter openrouter \
+  --robot-python /absolute/path/to/robot-env/bin/python \
+  --perception-python /absolute/path/to/speaker-env/bin/python \
+  --net-if eth0 --job-timeout 240</pre><p>ブラウザで <a href="http://127.0.0.1:8765/">http://127.0.0.1:8765/</a> を開きます。Enterで録音、qで終了。Whisper/Ollamaを使う場合はspeech-engine・interpreterの指定を省きます。既定はmockです。</p><p>APIキーはGit対象外のプロジェクト直下 <code>.env</code> の <code>OPENROUTER_API_KEY</code>。Go2音声用に <code>UNITREE_ROBOT_IP</code> と機体が要求するAES鍵も設定します。必要な依存は <code>make_code/perception/src/owner_call_requirements.txt</code> と <code>make_code/perception/src/requirements.txt</code> を参照。Open JTalk等の音声合成も必要です。既存の <code>prepare_open_jtalk.py</code> でUbuntu向け音声資産を準備できます。</p><p><strong>常駐版では、ペアリング済み小型リモコンのUWB距離を有効に受信できる必要があります。</strong>監視が起動していない・距離を受信できない場合は移動を拒否します。3m以上が5秒続くと「ここだよ」、2m以内で再通知可能。常駐はこのアプリの起動中です。</p></section>
+<section><h2>位置Aへの移動</h2><p>現在の <code>make_code/navigation/map.json</code> に登録されている名前は <strong>位置A</strong>・位置B・スタート地点です。「位置Aに行って」と指示します。「地点A」という別名は未登録です。</p><p>処理は <code>goto_location(location="位置A")</code> → <code>navigation_session.py</code> → <code>make_code/navigation/goto.py</code>。地図上の座標・SLAM・Localization・ROSナビゲーションが実機で準備されている必要があります。登録済みの数値は今回再計測していません。Yoshida音声動作の25cm制限はこのナビゲーション経路には適用されません。</p></section>
+<section><h2>コードを読む場所</h2><p>この統合版の行番号です。</p><table><tr><th>ファイル・行</th><th>内容</th></tr><tr><td>mcp_go2/robot_app.py 51行目</td><td>MCP接続と常駐サービスを維持しながら指示を繰り返す。</td></tr><tr><td>mcp_go2/voice_client.py 53行目</td><td>実機調整版の処理に接続再利用・UIへの通知を追加。</td></tr><tr><td>mcp_go2/navigation_session.py 17行目・51行目</td><td>goto.pyの起動命令を作り、1つの移動ジョブとして管理。Mode3は起動しない。</td></tr><tr><td>mcp_go2/background_services.py 73行目・126行目</td><td>UIと距離監視の起動、監視の有効性による動作許可。</td></tr><tr><td>go2_runtime_Yoshida.py 100行目</td><td>実機調整版の制御系別状態ルール。</td></tr><tr><td>mcp_go2/python_runtime.py 5行目</td><td>仮想環境のPythonパスを保持。重複していたruntime_paths.pyは統合して不要にした。</td></tr></table></section>
+<section><h2>含めないものと検証</h2><p>APIキー・実機の.env・Python仮想環境・音声合成バイナリのコピー・生成済み音声・実行ログは含めません。ソースと依存設定・音声資産の準備スクリプトを利用します。</p><p>MCP関連83件、従来音声操作19件、認識系39件が成功。Yoshida系107件は98件成功、音声関連ライブラリ不足の9件をスキップしました。実際のローカルHTTP・stdio MCP・GUI子プロセスを利用する試験を含みます。今回の統合版自体はGo2実機・実音声再生では未確認です。</p></section></html>

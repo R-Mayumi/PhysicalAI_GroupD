@@ -1,0 +1,152 @@
+{
+  "verified_on_robot": false,
+  "robot_firmware": "",
+  "note": "全番号は架空です。実機でmode/error_code/体高を照合し、遷移途中と停止指令後の状態も記録してください。値と範囲を実機に合わせて置換するまで有効化しないでください。",
+  "states": {
+    "standing": {
+      "mode": [
+        999
+      ],
+      "error_code": [
+        90001
+      ],
+      "body_height_m": [
+        0.2,
+        0.5
+      ]
+    },
+    "lying": {
+      "mode": [
+        999
+      ],
+      "error_code": [
+        90002
+      ]
+    },
+    "raising": {
+      "mode": [
+        999
+      ],
+      "error_code": [
+        90003
+      ]
+    },
+    "sitting": {
+      "mode": [
+        999
+      ],
+      "error_code": [
+        90004
+      ]
+    },
+    "waving": {
+      "mode": [
+        999
+      ],
+      "error_code": [
+        90005
+      ]
+    }
+  },
+  "actions": {
+    "forward": {
+      "allow_from": [
+        "standing"
+      ],
+      "skip_from": [],
+      "transient": [],
+      "complete": [
+        "standing"
+      ],
+      "timeout_s": 10
+    },
+    "backward": {
+      "allow_from": [
+        "standing"
+      ],
+      "skip_from": [],
+      "transient": [],
+      "complete": [
+        "standing"
+      ],
+      "timeout_s": 10
+    },
+    "left": {
+      "allow_from": [
+        "standing"
+      ],
+      "skip_from": [],
+      "transient": [],
+      "complete": [
+        "standing"
+      ],
+      "timeout_s": 10
+    },
+    "right": {
+      "allow_from": [
+        "standing"
+      ],
+      "skip_from": [],
+      "transient": [],
+      "complete": [
+        "standing"
+      ],
+      "timeout_s": 10
+    },
+    "stand": {
+      "allow_from": [
+        "lying",
+        "sitting"
+      ],
+      "skip_from": [
+        "standing"
+      ],
+      "transient": [
+        "raising"
+      ],
+      "complete": [
+        "standing"
+      ],
+      "timeout_s": 10
+    },
+    "sit": {
+      "allow_from": [
+        "standing"
+      ],
+      "skip_from": [
+        "lying"
+      ],
+      "transient": [],
+      "complete": [
+        "lying"
+      ],
+      "timeout_s": 10
+    },
+    "sit_down": {
+      "allow_from": [
+        "standing"
+      ],
+      "skip_from": [
+        "sitting"
+      ],
+      "transient": [],
+      "complete": [
+        "sitting"
+      ],
+      "timeout_s": 10
+    },
+    "shake_hand": {
+      "allow_from": [
+        "standing"
+      ],
+      "skip_from": [],
+      "transient": [
+        "waving"
+      ],
+      "complete": [
+        "standing"
+      ],
+      "timeout_s": 10
+    }
+  }
+}

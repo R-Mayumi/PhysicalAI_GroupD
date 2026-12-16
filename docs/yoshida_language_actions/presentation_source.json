@@ -1,0 +1,22 @@
+{
+  "branch": "feature/go2-presentation-gui",
+  "commit": "edd9aa0bdabc8d6388765480f6ee606191e1ee27",
+  "files": [
+    "go2_presentation.py",
+    "go2_owner_call.py",
+    "make_code/presentation.html",
+    "make_code/presentation_events.py",
+    "make_code/perception/src/owner_call_audio.py",
+    "make_code/perception/src/owner_call_requirements.txt",
+    "make_code/perception/src/tts.py"
+  ],
+  "integration_base": {
+    "branch": "feature/yoshida-openrouter",
+    "commit": "e8429d56ab9ad4e7fa194d910c60f458d979477c"
+  },
+  "excluded_runtime_artifacts": [
+    ".venv-mcp/",
+    "make_code/perception/data/",
+    "make_code/perception/logs/"
+  ]
+}
