@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""日本語の音声 → Whisper → Ollama → Go2。実行に必要な自作コードはこの1ファイルです。"""
+"""日本語の音声 → Whisper → Ollama → Go2。"""
 
 # このプログラムは、次の順番で動きます。
 # ① マイクで録音  ② Whisperで文字起こし  ③ Ollamaで指示を分類
@@ -19,6 +19,8 @@ import sys
 import threading
 import time
 import unicodedata
+
+from make_code.presentation_events import publish
 
 # すでに保存されているWhisperモデルだけを利用します。
 os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
@@ -198,14 +200,16 @@ class Robot:
             raise SafetyError("Go2の状態がありません。")
         return state
 
-    def request(self, method, *values):
+    def request(self, method, *values, voice=False):
+        if voice:
+            publish("sdk", function=method.__name__)
         code = method(*values)
         if code != 0:
             raise RuntimeError(f"Go2の指令が失敗しました。API：{method.__name__}、応答コード：{code}")
 
-    def stop(self):
+    def stop(self, *, voice=False):
         if self.client is not None:
-            self.request(self.client.StopMove)
+            self.request(self.client.StopMove, voice=voice)
 
     def monitor(self):
         while not self.watchdog_end.wait(0.05):
@@ -214,6 +218,7 @@ class Robot:
             except Exception as exc:
                 self.guard.tripped = True
                 print(f"\n安全監視：{exc}", flush=True)
+                publish("event", message=f"音声操作の安全監視：{exc}")
                 # 通信異常の場合、停止要求自体も届かない可能性があります。
                 # 数回試行した後は自動で動作を再開しません。
                 for _ in range(3):
@@ -227,19 +232,19 @@ class Robot:
 
     def execute(self, intent):
         if intent == "stop":
-            self.stop()
+            self.stop(voice=True)
             print("停止要求が成功しました。")
             return
         self.guard.check(self.state(), time.monotonic())
         if intent in ("stand", "sit"):
             try:
-                self.request(self.client.StandUp if intent == "stand" else self.client.StandDown)
+                self.request(self.client.StandUp if intent == "stand" else self.client.StandDown, voice=True)
                 if intent == "stand":
                     time.sleep(1.0)
                     self.guard.check(self.state(), time.monotonic())
-                    self.request(self.client.BalanceStand)
+                    self.request(self.client.BalanceStand, voice=True)
             finally:
-                self.stop()
+                self.stop(voice=True)
             print("姿勢の変更要求が成功しました。実際の姿勢を確認してください。")
             return
         if intent not in ("forward", "backward", "left", "right"):
@@ -250,16 +255,16 @@ class Robot:
         before = self.state()
         print(f"実行：{LABELS[intent]}、直進速度 {x:g} m/s、旋回速度 {yaw:g} rad/s、{duration:.2f}秒")
         try:
-            self.request(self.client.BalanceStand)
+            self.request(self.client.BalanceStand, voice=True)
             deadline = time.monotonic() + duration
             while time.monotonic() < deadline:
                 self.guard.check(self.state(), time.monotonic())
                 # Moveの成功は「送信成功」であり、実際の移動成功ではありません。
-                self.request(self.client.Move, x, 0.0, yaw)
+                self.request(self.client.Move, x, 0.0, yaw, voice=True)
                 time.sleep(min(SEND_INTERVAL, max(0.0, deadline - time.monotonic())))
         finally:
             # 正常終了・エラー・Ctrl+Cのいずれの場合も停止を要求します。
-            self.stop()
+            self.stop(voice=True)
         time.sleep(0.3)
         after = self.state()
         self.guard.check(after, time.monotonic())
@@ -406,6 +411,7 @@ def main(argv=None):
                 "" if args.once else input("\n指示 / Enterで録音 / qで終了：").strip())
             if text.lower() == "q":
                 break
+            input_source = "テキスト入力" if text else "マイク入力"
             if not text:
                 if whisper is None:
                     from faster_whisper import WhisperModel
@@ -420,14 +426,20 @@ def main(argv=None):
                                                 vad_filter=True, condition_on_previous_text=False)
                 text = "".join(segment.text for segment in segments).strip()
                 print("文字起こし：" + (text or "音声を認識できませんでした。"))
+            publish("transcript", text=text[:1000], source=input_source)
             if text:
                 intent = classify(text, args.model)
                 print("解釈した指示：" + LABELS[intent])
+                publish("intent", label=LABELS[intent], dry_run=args.dry_run)
                 if robot is not None:
                     robot.execute(intent)
+                    publish("event", message=f"「{LABELS[intent]}」の指令処理が完了")
             if args.text is not None or args.once:
                 break
         return 0
+    except Exception as exc:
+        publish("event", message=f"音声操作の処理を中断：{exc}"[:1000])
+        raise
     finally:
         if robot is not None:
             try:

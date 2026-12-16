@@ -4,7 +4,38 @@ Go2のカメラ・音声・LiDARなどを内部PCの変更なしで外部から�
 
 Whisperで音声を日本語のテキストにし、OllamaでGo2への指示に分類します。Pythonが速度と時間を決め、公式SDKのDDS通信でGo2に送信します。WebRTCのデバイスキーは使いません。
 
-音声操作の自作コードは `go2_voice.py` の1ファイルです。以前のデモやヘルパーファイルは読み込みません。カメラ表示は別の `make_code/go2_camera.py` で実行します。
+音声操作は `go2_voice.py`、カメラ単体表示は `make_code/camera/go2_camera.py` で実行します。
+
+## プレゼン用ライブモニター
+
+このリポジトリのルートで起動し、端末に表示されたURLをブラウザで開きます。モニターは `127.0.0.1` で待ち受けます。
+
+```bash
+python3 go2_presentation.py --demo
+```
+
+実機では、Go2接続用のPython環境を使い、`--demo` を外します。NIC名は実機を接続した側のものを指定します。
+
+```bash
+export GO2_NET_IF=enx...
+.venv/bin/python go2_presentation.py
+```
+
+モニターはGo2の運動状態と前方カメラを取得します。移動・旋回・静止は計測速度で判定します。音声と離隔の欄を更新するには、音声操作と呼びかけ機能を使う各端末で、モニターの起動時に表示される `export GO2_PRESENTATION_SOCKET=...` の行を実行してから、次のコマンドをそれぞれ起動します。モニターを再起動したら、新しく表示された `export` の行を使います。
+
+```bash
+# 音声操作の端末。Enterで録音します。
+.venv/bin/python go2_voice.py
+
+# 呼びかけの端末。UWBの受信と離隔判定を確認します。
+.venv/bin/python go2_owner_call.py --net-if enx... --dry-run
+```
+
+呼びかけ音声も確認する場合、PC再生では `--dry-run` を `--speaker pc` に置き換えます。Open JTalkまたはeSpeak NGで音声合成し、PCの音声出力で再生します。Go2本体から再生する場合は、Go2用SDKが使える仮想環境に `make_code/perception/src/owner_call_requirements.txt` の依存関係を追加し、`--dry-run` を `--ip <Go2のIPv4アドレス>` に置き換えます。機体がAES鍵を要求する場合は、その端末で `UNITREE_GO2_AES_KEY` を設定します。
+
+Ubuntuで音声合成環境が必要な場合は `python3 make_code/perception/src/prepare_open_jtalk.py` でOpen JTalkをリポジトリ内に展開できます。
+
+離隔判定の既定条件は、推定距離3 m以上を最初に観測してから5秒以上が経過し、直近5秒の欠測時間が50%以下で、新しい有効な距離が届いていることです。2 m以内に戻ると再度呼びかけできるようになります。最後に発声した音声は、Go2本体またはPCへの再生処理が完了したときに更新します。音声指示のSDK関数欄は、実際に呼び出した関数を順に表示し、連続する同じ関数呼び出しはまとめて表示します。
 
 ## カメラ映像を取得・表示する
 
@@ -16,13 +47,13 @@ Go2とPCを有線で接続し、PCのGo2側NICに `192.168.123.99/24` などGo2�
 
 ```bash
 cd ~/pyhai_go2_workspace
-.venv/bin/python make_code/go2_camera.py --check
+.venv/bin/python make_code/camera/go2_camera.py --check
 ```
 
 続けてブラウザへの映像配信を起動します。
 
 ```bash
-.venv/bin/python make_code/go2_camera.py
+.venv/bin/python make_code/camera/go2_camera.py
 ```
 
 端末に表示される `http://127.0.0.1:8080/?token=...` をこのPCのブラウザで開いてください。Go2から画像を繰り返し取得してMJPEGとして配信します。ページ内に受信状態やエラーを表示し、受信エラー時は再試行します。終了は端末で `Ctrl+C` です。ロボットの動作指令は送りません。
@@ -30,7 +61,7 @@ cd ~/pyhai_go2_workspace
 NICやポートを明示する例：
 
 ```bash
-.venv/bin/python make_code/go2_camera.py --net-if enx9c69d351a4cf --port 8081
+.venv/bin/python make_code/camera/go2_camera.py --net-if enx9c69d351a4cf --port 8081
 ```
 
 別のPCやスマートフォンからは、同じLANにつなぎ、表示URLの `127.0.0.1` を配信PCのLAN側IPに置き換えます。IPは `hostname -I` で確認してください。既定では `0.0.0.0` で待ち受け、URLのトークンが必要です。このPCだけで見る場合は `--host 127.0.0.1` を指定できます。

@@ -1,0 +1,3 @@
+cyclonedds==0.10.2
+python-dotenv>=1,<2
+unitree_webrtc_connect==2.3.0

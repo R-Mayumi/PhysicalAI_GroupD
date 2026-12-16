@@ -28,6 +28,8 @@ if [[ "$source_dir" != "$target_dir" ]]; then
     for filename in go2_voice.py requirements.txt dependencies.lock.json README.md setup.sh; do
         cp "$source_dir/$filename" "$target_dir/$filename"
     done
+    mkdir -p "$target_dir/make_code"
+    cp "$source_dir/make_code/presentation_events.py" "$target_dir/make_code/"
 fi
 
 # 接続先の個別設定は既存の.envを上書きしません。
