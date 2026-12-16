@@ -1,0 +1,27 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Go2 OpenRouterへの切替</title><style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:40px auto;padding:0 24px;line-height:1.85;color:#173043}h1,h2{line-height:1.4}h2{margin-top:2em}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:24px;background:#e7f4f1;border-radius:16px}.flow span{padding:12px;background:white;border-radius:8px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbcbd0;padding:12px;text-align:left}th{background:#e7f4f1}pre{padding:18px;background:#edf2f7;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#006d86}</style><h1>音声認識・指示解釈をOpenRouterへ切り替える</h1>
+<p>2026-12-16 / feature/yoshida-openrouter / 有料API・実機は未接続</p>
+<div class="flow"><span>マイク・保存音声</span> → <span>OpenRouter<br>文字起こし</span> → <span>OpenRouter<br>Tool Calling</span> → <span>Pythonの検査</span> → <span>MCP</span> → <span>Go2用Python</span></div>
+<p>音声認識はaudio/transcriptions、指示の選択はchat/completionsを使う別々の処理。音声モデルとTool Calling対応の文字モデルを1つずつ指定する。OpenRouterはモデルへの接続窓口であり、Ollamaのローカルモデルをそのまま動かすものではない。</p>
+<p>OpenRouter版は<strong>feature/yoshida-openrouter</strong>で開発する。従来版のfeature/yoshida-language-actions-v0.3.0は変更せず、状態ログ等を追加したecd0086を共通の出発点として分ける。OpenRouterを使うには本ページの切替オプションを指定する。</p><h2>1. APIキーを入れる場所</h2>
+<p>プロジェクト直下、go2_voice_Yoshida.pyと同じ階層の<strong>.env</strong>に設定する。.env.exampleはチーム共有用の空欄見本。本物のキーは.env.exampleやPythonに書かない。今回、キーが空欄の.envを用意した（既存ファイルがある場合は上書きしない）。</p>
+<pre>OPENROUTER_API_KEY=ここを自分のキーに置き換える
+OPENROUTER_STT_MODEL=openai/whisper-1
+OPENROUTER_CHAT_MODEL=openai/gpt-4o-mini</pre>
+<p>既存のGO2_NET_IF等の設定は残して、この3項目を追記する。環境変数に同名の設定がある場合は環境変数を優先する。値はシェルとして実行しない。.envがGit対象外であることを確認済み。キーを引数、ログ、MCPの返り値に含めない。APIエラーの本文も表示しない。利用者自身のキーでの認証と残高・モデル利用可否は未確認。</p>
+<h2>2. まず文字から確認する</h2><p>プロジェクトのフォルダで、MCPの依存が入ったPythonを使う。既存の.venv-mcpなどを利用できる場合、pythonをそのPythonのパスに置き換える。</p>
+<pre>python mcp_go2/voice_client.py --text "お手" --interpreter openrouter --mode mock</pre>
+<p>文字→OpenRouter→MCP→Pythonの模擬実行まで進む。mockでもOpenRouterへの通信・API料金は発生する。Go2への指令送信は行わない。</p>
+<h2>3. 音声と指示解釈の両方をOpenRouterへ</h2>
+<pre>python mcp_go2/voice_client.py --voice --speech-engine openrouter --interpreter openrouter --mode mock</pre>
+<p>3秒のカウントダウン後、5秒録音する。マイクは既存の選択処理を使う。必要なら--device 3などで指定。--secondsで録音時間（0秒超〜30秒）、--countdownで準備時間（0〜10秒）を変更できる。録音には既存のnumpy・sounddevice・scipyが必要。録音した16kHzモノラル音声を無音検査後、PCM16 WAVにして送る。ローカルWhisperモデルは読み込まない。</p>
+<pre>python mcp_go2/voice_client.py --audio-file /実際の場所/command.wav --speech-engine openrouter --interpreter openrouter --mode mock</pre>
+<p>保存音声を直接送る場合はローカルのWhisper・音声デコードライブラリを使用しない。対応拡張子はwav/mp3/flac/m4a/ogg/webm/aac。空ファイルと25MiB超は送信前に拒否する。音声自体が正しいかの判定はAPI側でも行われる。</p>
+<h2>4. モデルと処理を選ぶ</h2><table><tr><th>指定</th><th>役割</th></tr><tr><td>--speech-engine openrouter</td><td>音声→文字をOpenRouterへ。省略時は従来のwhisper。</td></tr><tr><td>--interpreter openrouter</td><td>文字→MCPツールの選択をOpenRouterへ。省略時は従来のollama。</td></tr><tr><td>--stt-model モデルID</td><td>音声認識モデルを明示。.envより優先。既定openai/whisper-1。</td></tr><tr><td>--openrouter-chat-model モデルID</td><td>指示解釈モデルを明示。.envより優先。既定openai/gpt-4o-mini。Tool Calling対応が必要。</td></tr><tr><td>--openrouter-timeout 60</td><td>各OpenRouterリクエストの待ち時間。0秒超〜120秒、既定60秒。</td></tr></table>
+<p>既存の--modelと--ollama-urlはOllama専用。たとえば音声をローカルWhisper、解釈だけOpenRouterにする場合は--voice --interpreter openrouter。音声だけOpenRouterにする場合は--voice --speech-engine openrouterとする。今回の切替はmcp_go2/voice_client.pyの入口に追加した。go2_voice_Yoshida.pyを直接起動する入口は従来のまま。</p>
+<h2>5. 実機へ進む場合</h2><pre>python mcp_go2/voice_client.py --voice --speech-engine openrouter --interpreter openrouter --mode real --net-if eth0 --state-policy /実際の場所/確認済み状態表.json</pre>
+<p>前回追加した状態表とログを使う。eth0は実際の接続名へ変更。実機状態が許可しなければ動かさず、立位等が確認できて同じ姿勢を要求した場合は省略し、日本語の案内を返す。</p>
+<h2>6. 変わること・維持すること</h2><table><tr><th>項目</th><th>説明</th></tr><tr><td>PCの負荷</td><td>両方をOpenRouterにすれば、ローカルのWhisper・Ollamaモデルは動かさない。録音、検査、MCP、制御はPC上。</td></tr><tr><td>通信と費用</td><td>音声、文字の指示、利用可能なツールの定義、登録済み目的地名がOpenRouter経由で提供元へ送られる。インターネットとAPI料金が必要。</td></tr><tr><td>動作の許可</td><td>AIは候補を返すだけ。公開ツールのSchema、既存の数値補完と上限、状態表はPythonが検査。複数候補、未知の動作、座標の推測は拒否。</td></tr><tr><td>異常時</td><td>401はキー、402は残高・上限、429は頻度制限の案内。通信失敗、不完全な回答、空の文字起こしでは動作を開始しない。ローカルモデルへの自動切替やAPIの自動再送は行わない。</td></tr><tr><td>停止</td><td>文字化された停止指示は、従来どおり指示解釈AIを呼ばずMCPへ。音声の文字起こし自体には通信が必要なため、クラウド音声を緊急停止の唯一の手段にしない。実機の停止・状態監視は既存のローカル処理。</td></tr></table>
+<h2>7. 変更箇所</h2><ul><li><a href="../../mcp_go2/openrouter_api.py">openrouter_api.py</a>：21行目〜キー読込、57行目〜HTTPS通信、87行目〜Tool Calling、109行目〜文字起こし。新規。</li><li><a href="../../mcp_go2/speech_input.py">speech_input.py</a>：41行目〜音声認識の切替、57行目〜子Pythonへの設定の引き渡し。</li><li><a href="../../mcp_go2/voice_client.py">voice_client.py</a>：29行目〜指示解釈の切替、41行目〜結果に実際に選んだ経路を表示。</li><li><a href="../../mcp_go2/ollama_tools.py">ollama_tools.py</a>：候補の検査を共通関数へ分離し、両経路で利用。</li><li><a href="../../.env.example">.env.example</a>：空欄キーとモデル名の見本。</li></ul>
+<h2>8. 検証範囲</h2><p>MCP全44件の自動検証に成功（OpenRouter追加18件・既存26件）。OpenRouterの応答を代替したテストと、実際のstdio MCP→子Pythonの模擬実行で確認。実キーを利用した有料API通信、実モデルによる日本語認識精度、マイク・実機動作は未検証。テストのキー・音声は架空のデータを使用。</p>
+<h2>公式資料</h2><p><a href="https://openrouter.ai/docs/guides/overview/multimodal/stt">音声認識API</a> · <a href="https://openrouter.ai/docs/guides/features/tool-calling">Tool Calling</a> · <a href="状態ログと動作許可_20261216.html">状態表とログの手順</a></p>
+</html>
