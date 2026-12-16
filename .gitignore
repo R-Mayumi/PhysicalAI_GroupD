@@ -4,3 +4,7 @@ __pycache__/
 physical_ai/models/faster-whisper-*/
 
 logs/yoshida_state/
+
+logs/mcp_navigation/
+
+logs/comparison/
