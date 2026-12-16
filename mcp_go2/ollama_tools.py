@@ -39,8 +39,12 @@ def choose_tool(text, definitions, root, locations, model='qwen2.5:3b',
     if not isinstance(calls, list) or len(calls) != 1 or not isinstance(calls[0], dict):
         raise ValueError('ツールを1つに特定できませんでした。指示を1動作にして確認してください。')
     function = calls[0].get('function')
+    return validate_function(function, text, definitions, root, locations)
+
+
+def validate_function(function, text, definitions, root, locations):
     if not isinstance(function, dict):
-        raise ValueError('Ollamaのツール指定が不正です。')
+        raise ValueError('AIのツール指定が不正です。')
     arguments = function.get('arguments')
     if isinstance(arguments, str):
         arguments = strict_json(arguments)

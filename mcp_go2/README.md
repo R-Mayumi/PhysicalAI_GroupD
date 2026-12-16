@@ -133,3 +133,15 @@ Whisperの録音/音声ファイル引き渡しと失敗処理も代替データ
 Yoshidaの実機action経路で姿勢変更・移動を行うには、確認済みの状態表が必要です。`--state-policy`と`--log-dir`をvoice_client.pyまたはserver.pyに渡せます。まず読み取り専用の観測で実機の番号を照合してください。
 
 [変更内容と観測手順](../docs/yoshida_language_actions/状態ログと動作許可_20261216.html)
+
+## OpenRouterへの切替（2026-12-16）
+
+開発ブランチ：`feature/yoshida-openrouter`。従来のYoshidaブランチから分けて管理します。
+
+音声認識と指示解釈をそれぞれOpenRouterへ切り替えられます。キーはプロジェクト直下のGit対象外の`.env`の`OPENROUTER_API_KEY`に記入します。音声・指示は外部APIへ送信され、mockでもAPI料金が発生します。
+
+```bash
+python mcp_go2/voice_client.py --voice --speech-engine openrouter --interpreter openrouter --mode mock
+```
+
+[設定・モデル・変更点・検証範囲の説明](../docs/yoshida_language_actions/OpenRouterへの切替_20261216.html)

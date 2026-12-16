@@ -1,4 +1,4 @@
-"""Whisper→Ollama→検査→MCP→各Pythonを、1回の指示でつなぐ入口。既定mock。"""
+"""音声認識→AIの指示解釈→検査→MCP→各Python。Whisper/OllamaとOpenRouterを切替。既定mock。"""
 import argparse
 import asyncio
 import json
@@ -11,9 +11,11 @@ from ollama_tools import choose_tool
 from speech_input import add_input_arguments, legacy, read_text
 from tool_policy import destinations, tool_definitions
 from routes import finite
+from openrouter_api import choose_tool as choose_remote, settings as remote_settings, DEFAULT_CHAT
 
 
 async def run(args):
+    requested_model = args.model
     text = await asyncio.to_thread(read_text, args)
     print('認識した指示：'+text, file=sys.stderr, flush=True)
     # 停止はOllamaを待たない。否定・質問等の既存検査も維持する。
@@ -24,16 +26,22 @@ async def run(args):
             name, arguments = 'stop', {}
         else:
             locations = destinations(args.project_root)
-            name, arguments = await asyncio.to_thread(
-                choose_tool, text, definitions, args.project_root, locations,
-                args.model, args.ollama_url, args.ollama_timeout)
+            if args.interpreter == 'openrouter':
+                requested_model = args.openrouter_chat_model or remote_settings(args.project_root).get('OPENROUTER_CHAT_MODEL') or DEFAULT_CHAT
+                name, arguments = await asyncio.to_thread(
+                    choose_remote, text, definitions, args.project_root, locations,
+                    requested_model, args.openrouter_timeout)
+            else:
+                name, arguments = await asyncio.to_thread(
+                    choose_tool, text, definitions, args.project_root, locations,
+                    args.model, args.ollama_url, args.ollama_timeout)
         print('選択したツール：'+json.dumps({'name': name, 'arguments': arguments}, ensure_ascii=False),
               file=sys.stderr, flush=True)
         job = await execute(client, name, arguments, args.job_timeout)
     return {'version': '0.7.0', 'text': text, 'tool': name, 'arguments': arguments,
-            'input_source': 'text' if args.text is not None else 'whisper',
-            'interpreter': 'stop_override' if stopped is not None else 'ollama',
-            'model_requested': None if stopped is not None else args.model,
+            'input_source': 'text' if args.text is not None else args.speech_engine,
+            'interpreter': 'stop_override' if stopped is not None else args.interpreter,
+            'model_requested': None if stopped is not None else requested_model,
             'mcp_used': True, 'job': job, 'feedback': job.get('feedback', []),
             'summary': ('Pythonが正常終了しました。実際の到達・姿勢完成は実機とログで確認してください。'
                         if job.get('exit_code') == 0 else 'Pythonが失敗または中断しました。ログを確認してください。')}
@@ -45,6 +53,8 @@ def parser():
     p.add_argument('--project-root', type=Path, default=Path(__file__).resolve().parents[1])
     p.add_argument('--robot-python', default=sys.executable, help='Whisper/ROS/SDKが入った既存Python')
     p.add_argument('--mode', choices=['mock', 'real'], default='mock')
+    p.add_argument('--interpreter', choices=['ollama', 'openrouter'], default='ollama')
+    p.add_argument('--openrouter-chat-model', help='OpenRouterのTool Calling対応モデルID')
     p.add_argument('--model', default='qwen2.5:3b')
     p.add_argument('--ollama-url', default='http://127.0.0.1:11434/api/chat')
     p.add_argument('--ollama-timeout', type=float, default=120)
@@ -66,6 +76,8 @@ def main(argv=None):
             raise ValueError('録音時間またはカウントダウンが範囲外です。')
         if not 0 < finite(args.ollama_timeout) <= 600 or not 1 <= finite(args.job_timeout) <= 600:
             raise ValueError('Ollama待ちは0秒超〜600秒、処理期限は1〜600秒です。')
+        if not 0 < finite(args.openrouter_timeout) <= 120:
+            raise ValueError('OpenRouterの待ち時間は0秒超〜120秒です。')
         result = asyncio.run(run(args))
         print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
         return 0 if result['job'].get('exit_code') == 0 else 1
