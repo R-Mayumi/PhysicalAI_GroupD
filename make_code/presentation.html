@@ -67,7 +67,7 @@
     <div class="grid">
       <div class="column">
         <section class="panel motion padded">
-          <div><h2>現在の動作</h2><p id="motion">受信待ち</p></div>
+          <div><h2>現在の動作</h2><p id="motion" aria-live="polite">受信待ち</p><span class="detail">速度からの推定。姿勢の確定ではありません。</span></div>
           <span class="detail" id="motion-code"></span>
         </section>
         <section class="panel">
@@ -81,19 +81,24 @@
       <div class="column">
         <section class="panel padded ranging">
           <div><h2>リモコンとの推定距離</h2><p class="measure" id="distance">—</p></div>
-          <div><h2>飼い主との離隔判定</h2><p class="measure" id="separation">受信待ち</p></div>
+          <div><h2>リモコンとの離隔判定</h2><p class="measure" id="separation">受信待ち</p></div>
         </section>
         <section class="panel padded">
-          <h2>最後に発声した音声</h2>
+          <h2>「ここだよ」の常駐監視</h2>
+          <p class="speech" id="guardian" aria-live="polite">受信待ち</p>
+          <p class="detail" id="guardian-detail">使用者が小型リモコンを携帯している前提です。</p>
+        </section>
+        <section class="panel padded">
+          <h2>最後に送信した音声</h2>
           <p class="speech" id="speech">—</p>
           <p class="detail" id="speech-detail"></p>
         </section>
         <section class="panel padded">
-          <div class="voice-head"><h2>音声入力の文字起こし</h2><span class="detail" id="input-source"></span></div>
+          <div class="voice-head"><h2>受け取った指示</h2><span class="detail" id="input-source"></span></div>
           <p class="transcript" id="transcript">—</p>
           <dl>
             <dt>解釈した指示</dt><dd id="intent">—</dd>
-            <dt>呼び出したSDK関数</dt><dd id="functions">—</dd>
+            <dt>呼び出した処理・指令</dt><dd id="functions">—</dd>
           </dl>
         </section>
         <section class="panel padded">
@@ -105,7 +110,7 @@
   </main>
   <script>
     const byId = id => document.getElementById(id);
-    const setText = (id, value) => { byId(id).textContent = value; };
+    const setText = (id, value) => { if (byId(id).textContent !== value) byId(id).textContent = value; };
     const clock = new Intl.DateTimeFormat('ja-JP', { timeStyle: 'medium' });
     let cameraReady = false;
     let demo = false;
@@ -138,10 +143,10 @@
       demo = state.demo;
       cameraReady = state.camera.ready;
       const connection = byId('connection');
-      connection.dataset.state = demo ? 'demo' : 'live';
-      connection.textContent = demo ? 'デモデータ' : 'ライブ表示';
+      connection.dataset.state = demo ? 'demo' : (state.robot_connected ? 'live' : 'error');
+      connection.textContent = demo ? 'デモデータ（実機への送信なし）' : (state.robot_connected ? 'Go2データを受信中' : 'Go2の受信待ち');
       setText('motion', state.motion.label);
-      setText('motion-code', state.motion.code ? `状態コード ${state.motion.code}` : '');
+      setText('motion-code', state.motion.code !== null ? `状態コード ${state.motion.code}` : '');
       byId('camera-status').dataset.state = cameraReady ? connection.dataset.state : '';
       setText('camera-status', cameraReady ? (demo ? 'シミュレーション画像' : '受信中') : '映像なし');
       setText('camera-placeholder', state.camera.error || 'カメラの映像を待っています');
@@ -150,6 +155,8 @@
       setText('distance', state.uwb.distance === null ? '—' : `${state.uwb.distance.toFixed(2)} m`);
       byId('separation').dataset.state = state.uwb.label === '離れた' ? 'far' : '';
       setText('separation', state.uwb.label);
+      setText('guardian', state.services?.owner?.label ?? '受信待ち');
+      setText('guardian-detail', state.services?.owner?.detail ?? '使用者が小型リモコンを携帯している前提です。');
       setText('speech', state.speech?.text ?? '—');
       setText('speech-detail', state.speech ? `${state.speech.target} · ${clock.format(new Date(state.speech.time))}` : '');
       setText('transcript', state.voice.text ?? '—');
@@ -159,11 +166,11 @@
       if (state.voice.functions.length) {
         functions.replaceChildren(...state.voice.functions.map(name => {
           const code = document.createElement('code');
-          code.textContent = `${name}()`;
+          code.textContent = name.endsWith('.py') || name.includes('/') ? name : `${name}()`;
           return code;
         }));
       } else {
-        functions.textContent = state.voice.dry_run ? '解析のみ' : '—';
+        functions.textContent = state.voice.dry_run ? '実機への送信なし' : '—';
       }
       renderEvents(state.events);
     }
@@ -182,6 +189,7 @@
         setText('motion-code', '');
         setText('distance', '—');
         setText('separation', '受信待ち');
+        setText('guardian', 'モニターとの接続待ち');
         byId('separation').dataset.state = '';
         setText('camera-status', '映像なし');
         setText('camera-placeholder', 'モニターとの接続を待っています');
