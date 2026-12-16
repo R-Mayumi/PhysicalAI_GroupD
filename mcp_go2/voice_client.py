@@ -34,7 +34,7 @@ async def run(args):
             'input_source': 'text' if args.text is not None else 'whisper',
             'interpreter': 'stop_override' if stopped is not None else 'ollama',
             'model_requested': None if stopped is not None else args.model,
-            'mcp_used': True, 'job': job,
+            'mcp_used': True, 'job': job, 'feedback': job.get('feedback', []),
             'summary': ('Pythonが正常終了しました。実際の到達・姿勢完成は実機とログで確認してください。'
                         if job.get('exit_code') == 0 else 'Pythonが失敗または中断しました。ログを確認してください。')}
 
@@ -50,6 +50,8 @@ def parser():
     p.add_argument('--ollama-timeout', type=float, default=120)
     p.add_argument('--job-timeout', type=float, default=150)
     p.add_argument('--net-if')
+    p.add_argument('--state-policy', type=Path)
+    p.add_argument('--log-dir', type=Path)
     p.add_argument('--lidar-calibration', type=Path)
     return p
 

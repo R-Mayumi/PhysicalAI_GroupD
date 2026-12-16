@@ -39,6 +39,9 @@ class Routes:
     net_if: str | None = None
     calibration: Path | None = None
 
+    state_policy: Path | None = None
+    log_dir: Path | None = None
+
     def connection(self):
         return ['--net-if', self.net_if] if self.net_if else []
 
@@ -52,6 +55,9 @@ class Routes:
         document = {'schema_version': '1.0', 'actions': [
             {'action': name, 'params': {field: params.get(field) for field in FIELDS[name]}}]}
         args = ['--mode', self.mode, *self.connection()]
+        for flag, value in (('--state-policy', self.state_policy), ('--log-dir', self.log_dir)):
+            if value:
+                args += [flag, str(value.expanduser().resolve())]
         if self.calibration:
             args += ['--lidar-calibration', str(self.calibration)]
         return self.root/'go2_voice_Yoshida.py', args, document

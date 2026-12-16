@@ -91,13 +91,16 @@ def main():
     parser.add_argument('--robot-python', default=sys.executable, help='ROS/SDKが入ったPythonの絶対パス')
     parser.add_argument('--mode', choices=['mock', 'real'], default='mock')
     parser.add_argument('--net-if')
+    parser.add_argument('--state-policy', type=Path)
+    parser.add_argument('--log-dir', type=Path)
     parser.add_argument('--lidar-calibration', type=Path)
     parser.add_argument('--job-timeout', type=float, default=150)
     args = parser.parse_args()
     if not 1 <= finite(args.job_timeout) <= 600:
         parser.error('--job-timeoutは1〜600秒です。')
     routes = Routes(args.project_root.expanduser().resolve(), args.mode, args.net_if,
-                    args.lidar_calibration.expanduser().resolve() if args.lidar_calibration else None)
+                    args.lidar_calibration.expanduser().resolve() if args.lidar_calibration else None,
+                    args.state_policy, args.log_dir)
     build_server(routes, args.robot_python, args.job_timeout).run(transport='stdio')
 
 

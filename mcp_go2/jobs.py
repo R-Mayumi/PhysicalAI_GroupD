@@ -59,6 +59,7 @@ class Jobs:
                     'exit_code': code, 'mode': self.routes.mode, 'command': entry['command'],
                     'stop_requested': entry['stop_reason'], 'output_tail': output,
                     'output_truncated': truncated, 'physical_stop_verified': False,
+                    'feedback': [line.removeprefix('[Go2] ') for line in output.splitlines() if line.startswith('[Go2] ')],
                     'note': 'exitedはPythonの終了。実機の到達・停止保証ではありません。'}
 
     def stop(self, job=None, reason='user'):

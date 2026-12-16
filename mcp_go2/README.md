@@ -127,3 +127,9 @@ Whisperの録音/音声ファイル引き渡しと失敗処理も代替データ
 ローカル作業版・未push。masterと動作本体v0.5.0は変更していません。
 公式資料: https://docs.ollama.com/capabilities/tool-calling
 公式MCP SDK: https://py.sdk.modelcontextprotocol.io/
+
+## 状態ログと姿勢による動作許可（2026-12-16）
+
+Yoshidaの実機action経路で姿勢変更・移動を行うには、確認済みの状態表が必要です。`--state-policy`と`--log-dir`をvoice_client.pyまたはserver.pyに渡せます。まず読み取り専用の観測で実機の番号を照合してください。
+
+[変更内容と観測手順](../docs/yoshida_language_actions/状態ログと動作許可_20261216.html)

@@ -13,6 +13,10 @@ async def connection(args):
     command = [str(Path(__file__).with_name('server.py')), '--project-root', str(args.project_root),
                '--mode', args.mode, '--robot-python', args.robot_python,
                '--job-timeout', str(args.job_timeout)]
+    for flag, key in (('--state-policy', 'state_policy'), ('--log-dir', 'log_dir')):
+        value = getattr(args, key, None)
+        if value:
+            command += [flag, str(value.expanduser().resolve())]
     if args.net_if:
         command += ['--net-if', args.net_if]
     if args.lidar_calibration:

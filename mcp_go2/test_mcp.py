@@ -40,6 +40,21 @@ class RoutingTests(unittest.TestCase):
             time.sleep(.02)
         self.fail('子プロセスが終了しない')
 
+    def test_feedback_from_child_is_returned_in_job_status(self):
+        self.script('go2_voice_Yoshida.py', 'print("[Go2] すでに立っています。立ち上がり動作を省略します。", flush=True)')
+        result = self.finished(self.jobs.start(self.routes.action('stand', {})))
+        self.assertEqual(result['feedback'], ['すでに立っています。立ち上がり動作を省略します。'])
+
+    def test_state_configuration_reaches_action_child(self):
+        self.routes.state_policy = self.root/'policy.json'
+        self.routes.log_dir = self.root/'records'
+        script, args, _ = self.routes.action('stand', {})
+        self.assertEqual(script.name, 'go2_voice_Yoshida.py')
+        self.assertEqual(args[args.index('--state-policy')+1], str(self.routes.state_policy.resolve()))
+        self.assertEqual(args[args.index('--log-dir')+1], str(self.routes.log_dir.resolve()))
+        # 他担当の経路へYoshida用の設定を混入させない。
+        self.assertNotIn('--state-policy', self.routes.goto_location('desk')[1])
+
     def test_named_and_coordinate_navigation_routes(self):
         self.assertEqual(self.routes.goto_location('desk')[0].name, 'goto.py')
         script,args,_ = self.routes.goto_pose(-1,2,.3)
