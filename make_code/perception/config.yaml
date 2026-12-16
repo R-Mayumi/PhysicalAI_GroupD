@@ -1,0 +1,15 @@
+model: google/gemini-3.1-flash-lite
+speech_connection: persistent
+speech_volume: 10  # 全モード共通。0〜10。null で本体の現在の音量を使用。
+announce_api_cost: true
+warning_cooldown_seconds: 0  # 0なら同じ警告も繰り返し発話。25なら同じ警告を25秒抑制。
+
+mode2:
+  frames: 10
+  capture_fps: 1
+  inference_interval_seconds: 6
+
+mode3:
+  frames: 4
+  capture_fps: 2
+  inference_interval_seconds: 2
