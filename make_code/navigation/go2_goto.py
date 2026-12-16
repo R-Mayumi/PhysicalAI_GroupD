@@ -117,6 +117,11 @@ class Go2Navigator(Node):
     def send(self, command):
         # std_msgs/String.dataにはコマンドそのものを格納する。
         self.pub.publish(String(data=command))
+        try:
+            from make_code.presentation_events import publish
+            publish('command',command=command)
+        except ImportError:
+            pass  # 単独配置でも、状態表示だけを省略してナビゲーションを維持。
         print("SENT:", command, flush=True)
 
     def drain_logs(self):
