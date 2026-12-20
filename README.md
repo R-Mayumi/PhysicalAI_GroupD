@@ -1,21 +1,33 @@
-# Unitree Go2 第四部の仮想認知行動原型
+# DF-RT 第四部 Rev0.4｜独立再現入口
 
-D班の開発用に、同一MuJoCoセッションの観測、ローカルLLMの技能選択、独立Gate、既存0.5 m技能、実測結果に基づく再判断をつなぐ。対象は固定の仮想前進・停止タスク。
+[第四部Rev0.4 PPT](docs/Part04_Rev0.4.pptx) · [設計MD](docs/DF-RT_Part04_Rev0.4.md) · [発表用録画の入手先](docs/VIDEO.md)
 
-1. Windows上のWSL2 Ubuntu 22.04 x86_64、ROS 2 Humble、Viewer、ローカルWindows推論を準備する。第三部の基準はRAM 16 GB、SSD空き30 GBが目安。モデルと実測証拠用の空きも確認する。
-2. 第三部Rev1.1の構築・検収を先に行う。承認済みパッケージ、配布先、SHA-256は大学OneDriveのD班限定案内から受け取る。[第三部の固定利用入口](https://github.com/R-Mayumi/PhysicalAI_GroupD/tree/08fc7d725a66be8d106b6e7fa6c017e6e2f46817)
-3. 第四部の承認済み実行資産と照合表を同じ限定経路から受け取り、[個人PC環境再現 Codex施工手順](<Project 04：Unitree Go2_第四部：個人PC環境再現_Codex施工手順.md>)をCodexへ渡す。受領したパッケージの保存場所とSHA-256を伝える。
-4. 構築と事前照合が済んだら、Windowsローカルの PROTOTYPE_VERIFY.ps1 で閉ループを検収する。単独起動は PROTOTYPE_START.ps1、停止は別PowerShellから PROTOTYPE_STOP.ps1 -Session セッション名を使用する。
-5. 対象PCの実測値、Gate判定、終了状態と証拠保存先を記録し、班指定の提出先へ共有する。
+## 1. 仮想環境のセットアップ
 
-固定基準機のL07では3/3回で完全閉ループが成立した。L07-G04はFAIL。汎用Admissionによる自然言語の移動禁止判定と完了済みタスクへの再要求拒否は未対応。自然発生するROS状態受信途絶の原因は未特定。異常時の物理停止、連続技能、別PCでの通し再現は未検証。第三部の共通契約は班承認前の提案版で、担当ノード統合も未完了。
+1. Ubuntu 22.04 WSL2／WSLg、ROS 2 Humble、既設の第三部固定MuJoCo＋Controllerを用意する。大学PCのUbuntu Native／Condaは別途互換検証する。
+2. 第三部・B03・B02観測契約は [固定依存](docs/DEPENDENCIES.md) に従い共有元から受領する。同ページのG03・G04固定コミットを取得する。
+3. Open JTalk、PulseAudio／WSLg、Whisper-small CT2、MCP用Python 3.11以上を用意する。local.env.exampleをlocal.envにコピーして自分のPCの絶対パスを設定する。
+4. Qwen3.5-4B Q4_K_Mを [固定依存](docs/DEPENDENCIES.md) の設定でlocalhostのllama-serverに起動する。WSLからWindows側loopbackを利用する場合はlocal.envのDFRT_CURLを設定する。
 
-この公開候補は利用入口と施工手順を収録する。第四部実行資産の限定配布版、対象PC差分と検収は別途確定する。現時点で資産が不足する場合は事前診断まで進め、構築をBLOCKEDと記録する。
+## 2. 通常起動と独立検証
 
-### Rev0.3 設計補正（2026-12-08）：考える仕組みと機体を守る仕組み
+| 手順 | 検証 |
+|---|---|
+| **./RUN.sh classroom** | http://127.0.0.1:8765/ で通常、障害物追加、全経路遮断。NO_ROUTE後の発行0を確認しCtrl+Cで終了。公開例は独自地図 |
+| **./RUN.sh** | 同じURLとMuJoCo Viewerを開く。端末で「前に50センチ進んで」と入力し、実測Feedback、停止・立位、TTS成功通知を確認 |
+| 同じ指示を再入力 | NO_ACTION／ALREADY_COMPLETEDと追加発行0を確認 |
+| :new の後に :tts | 新しいセッションの初期立位を待つ。Open JTalk生成WAV→Whisper→MCP→実測とTTS通知 |
+| :new の後に「動かないでください。」 | 拒否、技能起動0、TTS拒否通知 |
+| q またはCtrl+C | 所有プロセス、終了コード、UDP残留なしを確認 |
 
-本研究では、AIが「次に何をするか」を考え、登録された技能を使ってロボットを動かす。一方、歩行中に突然障害物が現れた場合、AIの次の判断を待ってから回避するのでは遅いことがある。そのため、機体側が外部AIや外部PCの応答を待たずに、運動を制限・中断し、局部回避や保護停止を優先できる構成を全体システムの設計要求とする。
+オフラインの計画計算は python3 -B classroom.py --check。文字1回の自動実測は ./RUN.sh --verify。
 
-外部の実行許可と機体側の物理保護は別の役割である。仮想実験で用いた0.6秒は外部観測の鮮度条件であり、機体の回避制御周期や停止応答時間ではない。
+講義由来の元の教室は、許諾済みの2ノートブックをinput/に配置し、形式計画専用環境を用意して ./RUN.sh reference。続いて mkdir -p evidence/classroom と python3 -B dynamic_paths.py で残余探索・遮断を再現する。公開例を講義教室の実測に代用しない。
 
-Go2 EDUの純正回避機能がこの要求をどこまで満たすかは、第七部で調査・実測する。対象機の制御モード、SDK経路、回避の応答時間、停止距離、通信断時の挙動を確認する。現時点では実機の独立保護が成立したとは判定しない。第四部の既存仮想実証結果及び適用範囲は変更しない。
+## 3. 判定と証拠
+
+上位鮮度5.0秒、目標0.50m、許容0.40〜0.60m。停止・立位と同一request_idを照合する。既存低位監視を変更しない。オドメトリ途絶はFAIL、必要依存の不足はBLOCKED。本工程はTTSのみ使用する。
+
+実行時ログはsim/runs/、基準機の記録は [実測報告](docs/G06_REPORT.md)、[検収表](docs/ACCEPTANCE_MATRIX.md)、[失敗・終了処理](docs/DIAGNOSIS.md)。G06はPARTIAL、直接LTLfの意味適合6/14、別文字試行の受信途絶FAIL。異常時物理停止、多方向物理技能、実機安全、大学PCでの独立再現は未検証。
+
+N02別作業コピーの公開候補で入口を実行した結果は [Rev0.4統合検収](docs/INTEGRATION_VERIFICATION.md)。当該試行の低位オドメトリ途絶FAILを保全した。

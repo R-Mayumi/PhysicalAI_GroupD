@@ -1,0 +1,8 @@
+flloat==0.3.0
+graphviz==0.21
+lark-parser==0.12.0
+pip==22.0.2
+pitct==1.0.8
+pythomata==0.3.2
+setuptools==59.6.0
+u-msgpack-python==2.9.0

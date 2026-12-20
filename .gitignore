@@ -1,0 +1,8 @@
+local.env
+sim/runs/
+evidence/
+input/
+__pycache__/
+*.pyc
+*.gguf
+*.pcap

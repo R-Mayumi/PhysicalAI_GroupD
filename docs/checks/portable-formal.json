@@ -1,0 +1,61 @@
+{
+  "task_id": "3bf7505649964b6d80a0415e643a50ac",
+  "original": "前に50センチ進んで。",
+  "goals": [
+    "at_goal"
+  ],
+  "order": [],
+  "forbidden": [
+    "collide"
+  ],
+  "allowed_skills": [
+    "FORWARD_050"
+  ],
+  "end_conditions": [
+    "observed_goal",
+    "measured_stop",
+    "fixed_stand"
+  ],
+  "revision": "3f1cb274c3d541388d3287d149f14bfa",
+  "justification": "G06 independent fixed-skill contract",
+  "translation": "direct_ltlf",
+  "formula": "F at_goal & G !collide",
+  "status": "FAILED",
+  "reason": "FORMAL_TRANSITION_ENABLED",
+  "session": "g05-149c1f4e",
+  "map_revision": "g06-g05-rev03-fixed-scene",
+  "origin": {
+    "x": -0.06951393932104111,
+    "y": -9.235668403562158e-05,
+    "z": 0.38733112812042236
+  },
+  "observation_age_s": 0.076602361,
+  "plan": [
+    [
+      "FORWARD_050",
+      "goal"
+    ]
+  ],
+  "dfa_residual": "('&', ('F', ('atom', 'at_goal')), ('G', ('!', ('atom', 'collide'))))",
+  "measured_delta_x_m": null,
+  "accepted": false,
+  "actual_labels": [],
+  "result": {
+    "clock": "system",
+    "distance_m": null,
+    "elapsed_s": 11.004467478999999,
+    "frame_id": "odom",
+    "measured_pose": {
+      "x_m": 0.4594500660896301,
+      "y_m": 0.037580881267786026,
+      "yaw_rad": -0.0013883228472063385
+    },
+    "profile": "simulation",
+    "reason": "ODOMETER FEEDBACK TIMEOUT",
+    "request_id": "g05-149c1f4e:fixed",
+    "schema_version": "1.0",
+    "status": "FAILED",
+    "stop_confirmed": null,
+    "timestamp_ns": 1797766852205816741
+  }
+}

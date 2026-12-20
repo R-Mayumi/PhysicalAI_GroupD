@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>Go2 G06 classroom abstraction</title>
+<style>body{margin:32px;background:#101820;color:#e4f0ed;font:22px system-ui} small{color:#c0d2d0} #grid{display:grid;gap:5px;max-width:780px}.cell{display:flex;align-items:center;justify-content:center;min-height:70px;background:#263843;border-radius:8px;text-align:center}.seen{background:#1a6873}.here{background:#157253;font-weight:bold}.denied{background:#783b3f}.warn{color:#ffda8a} button{font:inherit;padding:8px 16px;margin-bottom:8px}</style>
+<h1>G06 形式計画 · 教室</h1><p class=warn>公開例の抽象経路 / 物理運動なし</p><p id=formula></p>
+<button onclick="step=0; mode='nominal'">通常経路</button> <button onclick="step=0; mode='disturbed'">障害物追加</button>
+<button onclick="step=0; mode='sealed'">全経路遮断</button><p id=status></p><div id=grid></div><script>
+let mode='nominal',step=0;
+async function update(){
+const d=await (await fetch('/state')).json();
+let route=d[mode], t=Math.min(step++,route.length-1), map=new Map(d.labels.map(([c,l])=>[c.join(),l])), current=route[t].join(),seen=new Set(route.slice(0,t).map(c=>c.join()));
+document.querySelector('#formula').textContent=d.formula;
+let stage=['教卓','座席','出入口'], progressed=0;
+for(const c of route.slice(0,t+1)){const l=map.get(c.join())||[]; if(l.includes(['at_desk','at_seat','at_door'][progressed]))progressed++}
+document.querySelector('#status').textContent=(mode==='nominal'?'通常':'障害物 '+d.blocked.join(',')+'・残余探索')+' | '+t+'/'+(route.length-1)+' 手 | DFA目標 '+progressed+'/3';
+if(mode==='sealed')document.querySelector('#status').textContent='全経路遮断 | '+t+' 手 | '+(t===route.length-1?'NO_ROUTE · 遮断後の発行 0':'初期経路を再生');
+const g=document.querySelector('#grid');g.style.gridTemplateColumns='repeat('+d.width+',1fr)';g.replaceChildren();
+for(let y=d.height-1;y>=0;y--)for(let x=0;x<d.width;x++){let c=[x,y].join(),l=map.get(c)||[], n=document.createElement('div');n.className='cell';
+if(c===current)n.classList.add('here');else if((mode==='disturbed'&&t>=d.disturbance_step&&c===d.blocked.join())||(mode==='sealed'&&t>=d.disturbance_step&&d.sealed_cells.some(p=>p.join()===c))||l.includes('collide')||l.includes('near_board'))n.classList.add('denied');else if(seen.has(c))n.classList.add('seen');
+n.textContent=c===current?'Go2 '+c:l.filter(s=>s.startsWith('at_')).join(' ')||c;g.append(n)}
+}setInterval(update,380);update()</script>

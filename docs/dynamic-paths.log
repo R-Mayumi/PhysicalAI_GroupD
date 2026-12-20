@@ -1,0 +1,1 @@
+{"nominal": 30, "detour": 30, "obstacle": [7, 1], "event_cell": [7, 2], "retained_steps": 16, "residual_edges": 14, "blocked_edges": 3, "after_block_dispatches": 0}

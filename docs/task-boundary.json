@@ -1,0 +1,12 @@
+{
+  "completed_task_id": "9deab770e49c48b2abb2c2d9423fd06a",
+  "previous_session": "g05-f18965dc",
+  "duplicate": "ALREADY_COMPLETED",
+  "dispatch_count": 1,
+  "explicit_new_session": "g05-efd53639",
+  "new_session_dispatches": 0,
+  "new_session_initial_wait_passed": true,
+  "new_session_exit": 0,
+  "separate_tts_session": "g05-338bbd8e",
+  "separate_tts_task_id": "ea365a1bdb0540f8b2df43fce0850a31"
+}

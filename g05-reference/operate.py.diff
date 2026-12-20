@@ -1,0 +1,30 @@
+--- Rev0.2/operate.py
++++ Rev0.3/operate.py
+@@ -83,6 +83,7 @@
+         await asyncio.sleep(.1)
+
+ async def command(out,client,proc,text,tools,source="文字入力"):
++    write(out,"interface.json",dict(text=text,tool=None,source=source))
+     selected="stop" if allowed(text,"stop") else await asyncio.to_thread(call_model,out,text,tools)
+     write(out,"interface.json",dict(text=text,tool=selected,source=source))
+     if not allowed(text,selected):
+@@ -127,7 +128,18 @@
+                 text=await asyncio.to_thread(input,'指示（前方へ0.5m進んでください / 停止 / q）> ')
+                 if text.strip().lower()=="q":
+                     return 0
+-                if text.strip():
++                if text.strip()==":tts" or text.startswith(":tts "):
++                    path=(ROOT/"evidence/g05-command-open-jtalk.wav" if text.strip()==":tts" else Path(text[5:].strip())).resolve(strict=True)
++                    if path!=ROOT/"evidence/g05-command-open-jtalk.wav":
++                        print("このデモで生成したOpen JTalk WAVを指定してください。",flush=True)
++                        continue
++                    transcript=await asyncio.to_thread(subprocess.check_output,
++                      [sys.executable,"-B",str(ROOT/"execution/transcribe_file.py"),str(path)],text=True)
++                    record=json.loads(transcript)
++                    write(out,"asr.json",record)
++                    print(f"Whisper認識: {record['transcript']}",flush=True)
++                    await command(out,client,proc,record["transcript"],tools,source="Open JTalk WAV → Whisper")
++                elif text.strip():
+                     await command(out,client,proc,text,tools)
+
+ def main():
