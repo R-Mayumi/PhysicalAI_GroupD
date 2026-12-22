@@ -1,9 +1,38 @@
+# Local credentials; keep shareable examples visible.
 .env
-.venv/
-__pycache__/
-/artifacts/university_pc_reproduction/
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+local.env
+local.env.*
+!local.env.example
 
-# Keep downloaded models and generated perception environments local.
-physical_ai/models/faster-whisper-*/
-make_code/perception/data/
-make_code/perception/logs/
+# Python environments and generated caches.
+.venv*/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# Local investigation originals, workspaces, downloads, and runtime logs.
+# Curated investigation reports and evidence are committed under docs/.
+/artifacts/
+/logs/
+/make_code/perception/logs/
+
+# Downloaded speech runtimes and generated state/audio.
+# Existing package manifests remain tracked on their owning branches.
+/make_code/perception/data/
+
+# Downloaded model weights; configurations and provenance stay visible.
+/physical_ai/models/**/model.bin
+/physical_ai/models/**/*.gguf
+/physical_ai/models/**/*.onnx
+/physical_ai/models/**/*.safetensors
+/physical_ai/models/**/*.pt
+/physical_ai/models/**/*.pth
