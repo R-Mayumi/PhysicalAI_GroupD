@@ -1,0 +1,74 @@
+--- a/sim/execution/play_demo_wav.py
++++ b/sim/execution/play_demo_wav.py
+@@ -1,5 +1,6 @@
+ """Play a local synthesized clip and drain PulseAudio before reporting completion."""
+ import ctypes as ct
++import os
+ from pathlib import Path
+ import sys
+ import wave
+@@ -7,6 +8,18 @@
+ 
+ class SampleSpec(ct.Structure):
+     _fields_ = [("format", ct.c_int), ("rate", ct.c_uint32), ("channels", ct.c_uint8)]
++
++
++def pulse_target():
++    """Explicit DFRT settings override the session; otherwise use local defaults."""
++    wslg = Path("/mnt/wslg/PulseServer").is_socket()
++    server = os.environ.get("DFRT_PULSE_SERVER", os.environ.get("PULSE_SERVER"))
++    sink = os.environ.get("DFRT_PULSE_SINK", os.environ.get("PULSE_SINK"))
++    if server is None and wslg:
++        server = "unix:/mnt/wslg/PulseServer"
++        if sink is None:
++            sink = "RDPSink"
++    return server.encode() if server else None, sink.encode() if sink else None
+ 
+ 
+ def play(source):
+@@ -25,8 +38,9 @@
+     pulse.pa_simple_drain.argtypes = [ct.c_void_p, ct.POINTER(ct.c_int)]
+     pulse.pa_simple_free.argtypes = [ct.c_void_p]
+     pulse.pa_simple_free.restype = None
+-    connection = pulse.pa_simple_new(b"unix:/mnt/wslg/PulseServer", b"DF-RT G06", 1,
+-                                     b"RDPSink", b"TTS feedback", ct.byref(spec),
++    server, sink = pulse_target()
++    connection = pulse.pa_simple_new(server, b"DF-RT G06", 1,
++                                     sink, b"TTS feedback", ct.byref(spec),
+                                      None, None, ct.byref(error))
+     if not connection:
+         raise RuntimeError(f"PulseAudio connection failed ({error.value})")
+--- a/sim/execution/supervisor.sh
++++ b/sim/execution/supervisor.sh
+@@ -151,9 +151,19 @@
+   sleep .05
+ done
+ [[ -s $out/snapshot.json ]]
+-export SDL_VIDEODRIVER=x11 PULSE_SERVER=unix:/mnt/wslg/PulseServer
++export SDL_VIDEODRIVER=x11
++if [[ ${DFRT_PULSE_SERVER+x} ]]; then
++  if [[ -n $DFRT_PULSE_SERVER ]]; then export PULSE_SERVER="$DFRT_PULSE_SERVER"; else unset PULSE_SERVER; fi
++elif [[ -z ${PULSE_SERVER:-} && -S /mnt/wslg/PulseServer ]]; then
++  export PULSE_SERVER=unix:/mnt/wslg/PulseServer
++fi
++if [[ ${DFRT_PULSE_SINK+x} ]]; then
++  if [[ -n $DFRT_PULSE_SINK ]]; then export PULSE_SINK="$DFRT_PULSE_SINK"; else unset PULSE_SINK; fi
++fi
+ export PYGAME_HIDE_SUPPORT_PROMPT=1
+-if [[ -S /mnt/wslg/PulseServer ]]; then export SDL_AUDIODRIVER=pulseaudio; fi
++if [[ -S /mnt/wslg/PulseServer || -S ${XDG_RUNTIME_DIR:-/nonexistent}/pulse/native ]]; then
++  export SDL_AUDIODRIVER=pulseaudio
++fi
+ printf '%s\n' 'Viewer ready in FIXEDSTAND' > "$out/owner-ready.log"
+ v="$DFRT_G03_ROOT"
+ PYTHONPATH="$v:$root/upstream/unitree_sdk2_python" "$root/envs/go2_sim/bin/python" -B "$g05/execution/owner.py" "$out/owner-ready.log" > "$out/owner.log" 2>&1 &
+--- a/local.env.example
++++ b/local.env.example
+@@ -10,3 +10,7 @@
+ # Windows llama-server under WSL NAT may require the Windows curl executable:
+ # DFRT_CURL=/mnt/c/Windows/System32/curl.exe
+ # DFRT_FORMAL_PYTHON="$HOME/df-rt-venvs/formal/bin/python"
++# Native PulseAudio/PipeWire default server and sink (explicit empty values):
++# DFRT_PULSE_SERVER=""
++# DFRT_PULSE_SINK=""
++# Set absolute unix: socket and a sink name here only when overriding defaults.

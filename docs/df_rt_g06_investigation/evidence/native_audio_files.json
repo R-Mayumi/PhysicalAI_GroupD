@@ -1,0 +1,17 @@
+[
+  {
+    "path": "sim/execution/play_demo_wav.py",
+    "source_sha256": "36f1503def74be12f24445c907a98d1130415d672b9a502e84079605607ac97d",
+    "working_sha256": "931208a214b73d2ca6f7c7bc8320b72eec3e14e5247076ada3362698f8e1faa7"
+  },
+  {
+    "path": "sim/execution/supervisor.sh",
+    "source_sha256": "bd3657f289eb988925e135ed9fd87d47e8835be89f809cbf11785c11e2b071fb",
+    "working_sha256": "e5ece97bca91f3bfa99f41c466e92b36ed13e7d77cb7a89707b6909008c2d8c2"
+  },
+  {
+    "path": "local.env.example",
+    "source_sha256": "22972aa7e1dc5980f0d5e26a53316b9940588ba2db862ca742d130106b4f1511",
+    "working_sha256": "d7b318f28a843a2f266036d33266af1b84fa6f7889436d07ad5cdebd0e89c8d5"
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "date_jst": "2026-12-22",
+  "source_repository": "https://github.com/R-Mayumi/PhysicalAI_GroupD",
+  "source_commits": {
+    "G06": "93337e65da3ba821b9e4aaa48cdfdd139b0d281e",
+    "G03": "5594d611cc24fc56dcebb58f909f9df4bbe90e7a",
+    "G04": "1247763d575ab5eed52ac0bf8487baabd7622def",
+    "Whisper_metadata": "2fd4e6d83fbc42dce3abdbb41a8ec2b5c812e11b"
+  },
+  "search": {
+    "remote_branches": 14,
+    "combined_history_commits": 101,
+    "local_files_hashed": 122458,
+    "archive_locations_including_nested": 80,
+    "media_paths": 593,
+    "media_regular_files_hashed": 588,
+    "media_archives_identical_to_previously_scanned": 7
+  },
+  "missing_assets": {
+    "gateway.py": "49da273795d2a1c8fa2c9cbef76e848905b789516dc7dc47eae134babfca8c9b",
+    "B02_INTERFACE.schema.json": "3fe426e2ebc66fbc84bc7e2403758bf40c489b2952862da124fbbe9fa74a4ea7",
+    "nl2fl_grid.ipynb": "182a28d741ca645f87f200f8f7f85326c9a69656d71657999ce9007d9803dc5f",
+    "nl2fl_classroom.ipynb": "8e32a2294daede6d08e7232c7ebf296c828065cdbfb4a151b0e81875eb60d527",
+    "G06_DEMO.mp4": "50c95d275984fbe3c729d586d9fe4750e25932c452e1b6e189bee46e8d5bcb3d"
+  },
+  "verified_components": {
+    "formal": {
+      "status": "PASS",
+      "versions": {
+        "flloat": "0.3.0",
+        "graphviz": "0.21",
+        "lark-parser": "0.12.0",
+        "pip": "22.0.2",
+        "pitct": "1.0.8",
+        "pythomata": "0.3.2",
+        "setuptools": "59.6.0",
+        "u-msgpack-python": "2.9.0"
+      },
+      "language_traces": 340,
+      "native_pitct_counts": {
+        "PLANT": 4,
+        "SPEC": 1,
+        "PRODUCT": 4,
+        "TRIMMED": 3
+      },
+      "scope": "component fixture, not the licensed lecture notebooks"
+    },
+    "asr": {
+      "status": "PASS",
+      "faster_whisper": "1.2.1",
+      "ctranslate2": "4.9.2",
+      "pyav": "17.1.0",
+      "transcript": "前に50センチ進んでください。",
+      "source": "original G04 saved-audio entry",
+      "network": "private namespace, local files only"
+    },
+    "native_audio": {
+      "status": "PASS",
+      "pulse_target": "native defaults",
+      "wav_duration_s": 2.915,
+      "write_and_drain_elapsed_s": 3.0617069200015976,
+      "stream_released": true,
+      "listening_verified": false,
+      "microphone_used": false
+    },
+    "llm_comparison": {
+      "source": "28 new CPU responses",
+      "counts": {
+        "direct": {
+          "total": 14,
+          "syntax": 14,
+          "semantic": 6
+        },
+        "structured": {
+          "total": 14,
+          "syntax": 11,
+          "semantic": 6
+        }
+      },
+      "retries": 0,
+      "corrections": 0,
+      "model_sha256": "25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418c",
+      "runtime": {
+        "device": "CPU",
+        "threads": 4,
+        "gpu_layers": 0,
+        "context": 4096,
+        "parallel": 1,
+        "reasoning": "off"
+      }
+    }
+  },
+  "limitations": {
+    "target_pc_physical_closed_loop": "BLOCKED",
+    "physical_trials": 0,
+    "lecture_notebooks_available": false,
+    "sharepoint_anonymous_http_status": 403,
+    "sharepoint_contents_read": false,
+    "ppts_fully_rendered": false,
+    "wslg_and_integrated_owner_regression": false
+  },
+  "publication_scope": "selected summary, experiment outputs, locks and patch; original logs, media, models, venvs and private links remain local"
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "archive": "NO1_RECREATE_NATIVE_INPUTS_R2.tar.gz",
+    "bytes": 363467306,
+    "sha256": "f6e2d0a04d1030fb1eb4fcb021dbe72b81afe98f64dade0510c3ee599314b261",
+    "identical_to_previously_scanned": true
+  },
+  {
+    "archive": "sim-to-real.zip",
+    "bytes": 35631,
+    "sha256": "3693fc3d8c873ddefda0ea89ffb28bc128689aabb94336e5a0b52eabb923bfc1",
+    "identical_to_previously_scanned": true
+  },
+  {
+    "archive": "DTEAM_GO2_STANDARD_Rev1.1.zip",
+    "bytes": 296562587,
+    "sha256": "a43fa2f5940e97c53f4c3c520ebe2d3aae84c12bd37ef7c8a9d25d124c2ba39b",
+    "identical_to_previously_scanned": true
+  },
+  {
+    "archive": "Recreate_SIM_20261213.zip",
+    "bytes": 9665046,
+    "sha256": "fe48704f4d7bc336eb9c05a52377f02b786de775c0d79d97398aa9dc22c4bdb2",
+    "identical_to_previously_scanned": true
+  },
+  {
+    "archive": "cyclonedds-11.0.1-backup-20261101.zip",
+    "bytes": 7946300,
+    "sha256": "6d03e88f486026c69b086c870a7a268f65417d000f55429488dd5d2392aa423c",
+    "identical_to_previously_scanned": true
+  },
+  {
+    "archive": "python-packages-before.tar.gz",
+    "bytes": 3934970,
+    "sha256": "839575d728cfcc07855c3a26f64cc2a4e4bc3302038effa924fca97ba733bd1e",
+    "identical_to_previously_scanned": true
+  },
+  {
+    "archive": "scripts-before.tar.gz",
+    "bytes": 20946,
+    "sha256": "8caedd810a45b8d0ba112674c784f83328ac2dfad0139afa1f16870ccf2a72bb",
+    "identical_to_previously_scanned": true
+  }
+]

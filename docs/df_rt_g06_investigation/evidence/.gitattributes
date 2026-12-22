@@ -1,0 +1,2 @@
+# Unified-diff context lines may contain a required leading space on blank lines.
+*.patch -whitespace
