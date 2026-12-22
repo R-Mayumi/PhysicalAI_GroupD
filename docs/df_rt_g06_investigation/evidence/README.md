@@ -6,6 +6,7 @@
 |---|---|
 | [SUMMARY.json](SUMMARY.json) | 採用commit、探索範囲、部品検証、新規LLM比較と未検証範囲 |
 | [ARCHIVE_IDENTITIES.json](ARCHIVE_IDENTITIES.json) | 外部媒体7書庫の全体SHAと、探索済み原本との一致 |
+| [development-records-summary.json](development-records-summary.json) | 新規開発記録ZIPの9ファイル、SHA、未発見品、版差、教室画像からの補助計算 |
 | [comparison-results.jsonl](comparison-results.jsonl) | このPCで新規測定した14入力×2方式の28応答・判定・反例 |
 | [requirements-formal.lock.txt](requirements-formal.lock.txt) | 形式計画環境の最終10パッケージと取得wheelのSHA |
 | [requirements-asr.lock.txt](requirements-asr.lock.txt) | ASR環境の最終23パッケージと取得wheelのSHA。PyAV17.1.0を含む |
@@ -45,6 +46,7 @@ Nativeの通知WAV書込み・drain・解放、Python構文、Supervisorのbash�
 | `artifacts/df_rt_g06_investigation/20261221T173241+0900_completeness_audit/` | 網羅性点検・実ブラウザ・音声接続 |
 | `artifacts/df_rt_g06_investigation/20261221T174413+0900_asset_search/` | Git／ローカル探索・Whisper復元 |
 | `artifacts/df_rt_g06_investigation/20261222T105553+0900_external_media/` | 外部媒体探索・専用環境・Native音声・新規比較 |
+| `artifacts/df_rt_g06_investigation/20261222T151525+0900_development_records/` | 新規開発記録ZIPの受領・本文／ノート・埋込み検査・教室画像の補助計算 |
 
 公開対象は上の表にある要約ファイル等。モデル・venv・配布ZIP・PPT原本・録音録画・全生ログ・PCAP・共有URL・認証情報は含めていない。共有資料の受領と照合条件は [追加提供資料一覧](../REQUIRED_MATERIALS.md) を参照。
 

@@ -70,8 +70,23 @@ DF_RT_BODY_INTERFACE_B03/
 
 GitHub14ブランチ・PR・ローカルreflogを含む101commit、Linux側約12万ファイル、内包を含む80書庫位置、再接続した外部媒体593パスと7書庫を確認した。上記の主要不足品は探索範囲で未発見。
 
+追加の `01_開発記録.zip`（MD2本・PPT7本）も本文・ノート・埋込みまで確認したが、不足5ファイルのSHA一致は0件。[開発記録の調査書](DEVELOPMENT_RECORDS_REPORT.md) に保存先の手掛かりと版の違いをまとめた。
+
 外部媒体に大学SharePointへの参照があったが、匿名取得は403で共有内容は未確認。資料がここにあるかどうかも、読取り権限のある大学アカウントで確認する必要がある。共有URLや認証情報はGitへ記載していない。
 
 資料が揃った後に、受領SHA・依存配置を照合し、講義版の計算と隔離MuJoCoの文字／TTS・禁止・重複・終了を新規に検証する。現時点の**大学PCのG06閉ループ判定はBLOCKED**。
 
-[詳細な不足品・不明点](MISSING_ITEMS_AND_OPEN_QUESTIONS.md) / [最新調査報告](EXTERNAL_MEDIA_REPORT.md) / [公開用の要約証跡・差分](evidence/README.md)
+## 6. 新しい開発記録から分かった探し方・参考資料
+
+12/21全体MDは、N02実測の保存先を **`DTEAM_G06/Rev0.3/`** と記している。OneDrive等を探す際はこの名前が手掛かりになる。ただし具体的な共有URLや階層はない。同所に挙げられた報告・検収・時刻表のMD3点は公開G06の `docs/` で既取得であり、映像原本は引き続き不足している。
+
+| 追加で所在確認したい参考資料 | 確認目的 |
+|---|---|
+| `DF-RT_Part07_Rev0.2.md` | 第七部PPTの評価表・根拠・正本の版。同梱PPTはファイル名Rev0.1／表紙Rev0.2 |
+| 第二部Rev0.3の正本MD | 全体MDの参照版と、同梱PPT Rev0.2との要求・評価条件の対応 |
+| `B05/evidence/BUSINESS_ACCEPTANCE.md` | 実機の読取り・SDK原文照合の原記録 |
+| `B06/T01_RUN/REPORT.md`、`T01_MEASURED_FIELDS.json` | 実機の現地単発SITの測定原本 |
+
+これらは報告・版照合の参考資料であり、現在の仮想G06を起動するB02/B03依存とは別。B05/B06の記録が見つかってもB02/B03の代用にはならない。今後の研究案 `WORLD_MODEL_COMPARISON.md`、`ALTERNATIVE_ARCHITECTURES.md` も参照されているが、現行再現の必須資料には加えない。
+
+[詳細な不足品・不明点](MISSING_ITEMS_AND_OPEN_QUESTIONS.md) / [開発記録ZIPの最新調査](DEVELOPMENT_RECORDS_REPORT.md) / [外部媒体の調査](EXTERNAL_MEDIA_REPORT.md) / [公開用の要約証跡・差分](evidence/README.md)

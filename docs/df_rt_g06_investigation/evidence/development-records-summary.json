@@ -1,0 +1,591 @@
+{
+  "date_jst": "2026-12-22",
+  "input": {
+    "filename": "01_開発記録.zip",
+    "bytes": 5740228,
+    "sha256": "a3abb5935e4ca1a4d4ca1803795a68c625b3c398cfa0aafb23d05dd57066373c",
+    "zip_crc": "PASS",
+    "files": 9,
+    "expanded_bytes": 5738096
+  },
+  "files": [
+    {
+      "file": "Project 04：Unitree Go2_★全体イメージ_20261202更新.md",
+      "bytes": 12548,
+      "sha256": "f55feec7299a983285506a2a229c4f5254eba282cfe569c23709dfe5a39d03a6",
+      "expected_asset_match": null,
+      "text_lines": 311
+    },
+    {
+      "file": "Project 04：Unitree Go2_★全体イメージ_20261221改訂.md",
+      "bytes": 28309,
+      "sha256": "82341fda07672b2dc0db4f7442a54bc86b081fb5b931206d0eab1fa724184a4f",
+      "expected_asset_match": null,
+      "text_lines": 403
+    },
+    {
+      "file": "第一部_社会実装・事業性評価_Rev1.0.pptx",
+      "bytes": 593551,
+      "sha256": "34db922b1e52f95b55a1b18a0a50133f86937aa660c31d27d6156b334fefb674",
+      "expected_asset_match": null,
+      "slides": 11,
+      "notes": 11
+    },
+    {
+      "file": "第七部_システム統合・技術実証評価 Rev0.1.pptx",
+      "bytes": 1839855,
+      "sha256": "c79ffed13c65bcb7b79b8918a9f6da5a6b7869bb556cccf70cddfb4b8471bb1e",
+      "expected_asset_match": null,
+      "slides": 13,
+      "notes": 1
+    },
+    {
+      "file": "第三部_開発・実行環境構築 Rev1.1.pptx",
+      "bytes": 1104334,
+      "sha256": "8b4521e66e4d4ce15ad3b3802209b6521366e99905ce18d1817080f57852b39b",
+      "expected_asset_match": null,
+      "slides": 8,
+      "notes": 8
+    },
+    {
+      "file": "第二部_要求機能・実証範囲定義_Rev0.2.pptx",
+      "bytes": 307739,
+      "sha256": "16e04a655796778d3cae7cf72ecc2bded53e6f31d15826f021fd23a19b148695",
+      "expected_asset_match": null,
+      "slides": 7,
+      "notes": 7
+    },
+    {
+      "file": "第五部_検知システム設計.pptx",
+      "bytes": 564772,
+      "sha256": "771cfba8a6f363702c69cb349028f799fba6cb6dbdd95f92446681fd199fb2cf",
+      "expected_asset_match": null,
+      "slides": 9,
+      "notes": 9
+    },
+    {
+      "file": "第六部_アクションシステム設計 Rev0.2.pptx",
+      "bytes": 431549,
+      "sha256": "7298a99a81aedd8215aca16d50b64b9e0564f097fdd218e6698615b5525fdf99",
+      "expected_asset_match": null,
+      "slides": 9,
+      "notes": 9
+    },
+    {
+      "file": "第四部_全体システムロジック設計 Rev0.4.pptx",
+      "bytes": 855439,
+      "sha256": "a29f11bb366ed4a14f9c48b4d9362c58c7568649a7f4972a82fd7f2d4244ff0f",
+      "expected_asset_match": null,
+      "slides": 13,
+      "notes": 13
+    }
+  ],
+  "ppt_slides": 70,
+  "ppt_note_xml_parts_including_page_numbers": 58,
+  "embedded_check": {
+    "counts": {
+      "members_hashed": 640,
+      "xlsx_members": 5
+    },
+    "exact_asset_matches": [],
+    "non_http_external_targets": 0,
+    "shape_metadata_asset_hints": 0
+  },
+  "missing_required_assets": [
+    "B02_INTERFACE.schema.json",
+    "B03 package including gateway.py and nonmotion/",
+    "nl2fl_grid.ipynb",
+    "nl2fl_classroom.ipynb",
+    "G06_DEMO.mp4"
+  ],
+  "new_reference_paths": {
+    "reported_n02_g06_root": "DTEAM_G06/Rev0.3/",
+    "already_available_in_public_g06_docs": [
+      "G06_REPORT.md",
+      "ACCEPTANCE_MATRIX.md",
+      "G06_DEMO_TIMELINE.md"
+    ],
+    "not_received_reference_materials": [
+      "DF-RT_Part07_Rev0.2.md",
+      "Part02 Rev0.3 canonical MD",
+      "B05/evidence/BUSINESS_ACCEPTANCE.md",
+      "B06/T01_RUN/REPORT.md",
+      "T01_MEASURED_FIELDS.json"
+    ],
+    "future_research_not_required_for_g06": [
+      "WORLD_MODEL_COMPARISON.md",
+      "ALTERNATIVE_ARCHITECTURES.md"
+    ],
+    "new_onedrive_sharing_url_found": false
+  },
+  "version_differences": {
+    "Part02": {
+      "overview_reference": "Rev0.3",
+      "ppt_filename_and_cover": "Rev0.2"
+    },
+    "Part07": {
+      "ppt_filename": "Rev0.1",
+      "cover_and_internal_references": "Rev0.2"
+    },
+    "Part04": "byte-identical to previously examined Downloads PPT"
+  },
+  "github_branches_recheck": {
+    "earlier_branch_count": 14,
+    "current_branch_count": 14,
+    "unchanged": true,
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "grid_analysis": {
+    "provenance": "manual transcription from Part07 slide8 images; not notebook reproduction",
+    "image_sha256": {
+      "image13.jpg": "b03d06a53e3672c2c6e8d867d46251b24ca07a98d276059d7f083a1da51df39c",
+      "image14.jpg": "6d4fd5adb736b000a170d17f89f8489d41b1b5b2f3e8753384117c64f6efda52",
+      "image15.jpg": "c60cff116bbd21cc4f3279547f4496f2dad595891314717fd356fd83f3791d64"
+    },
+    "assumptions": [
+      "4-neighbour unit-cost moves",
+      "all red cells impassable",
+      "start (0,0)",
+      "ordered desk, seat, door goals",
+      "original collide/near_board labels unavailable"
+    ],
+    "width": 8,
+    "height": 6,
+    "red_cells": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "start": [
+      0,
+      0
+    ],
+    "ordered_goals": [
+      [
+        7,
+        5
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "nominal": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "nominal_state_count": 30,
+    "nominal_move_count": 29,
+    "prefix_state_count": 16,
+    "prefix_move_count": 15,
+    "event_cell": [
+      7,
+      2
+    ],
+    "blocked_next": [
+      7,
+      1
+    ],
+    "residual_goal_stage": 1,
+    "tail": [
+      [
+        7,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "tail_move_count": 14,
+    "rerouted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "rerouted_state_count": 30,
+    "sealed_cells": [
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        3
+      ]
+    ],
+    "sealed_status": "NO_ROUTE",
+    "dispatch_count_measured": false,
+    "physical_motion_tested": false
+  },
+  "university_pc_g06_closed_loop": "BLOCKED",
+  "boundaries": {
+    "dotenv_contents_read": false,
+    "hardware_contacted": false,
+    "external_inference_used": false,
+    "new_mujoco_loop_run": false,
+    "original_notebooks_run": false,
+    "video_decoded": false,
+    "ppt_all_slides_rendered": false,
+    "all_images_visually_inspected": false,
+    "social_statistics_legal_or_business_claims_externally_verified": false
+  }
+}
